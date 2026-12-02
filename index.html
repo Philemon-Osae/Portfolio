@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="en" data-theme="dark">
 <head>
@@ -11,16 +10,12 @@
 
 <meta property="og:title" content="Philemon Osae-Hienno Kodua | Full-Stack Developer" />
 <meta property="og:description" content="Philemon Osae-Hienno Kodua is an emerging full-stack developer in Ghana, a GCTU student, Software Development Intern and GSTEP Youth Steering Group Communications Coordinator." />
-
 <meta property="og:url" content="https://philemon-portfolio-ten.vercel.app/" />
 <meta property="og:type" content="website" />
-
 <meta property="og:image" content="https://philemon-portfolio-ten.vercel.app/og-image.jpg" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="https://philemon-portfolio-ten.vercel.app/og-image.jpg" />
-
   <link rel="canonical" href="https://philemon-portfolio-ten.vercel.app/">
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -718,6 +713,52 @@
       transform: none;
     }
 
+    /* --- COOKIE BANNER STYLES --- */
+    .cookie-banner {
+      position: fixed;
+      left: 20px;
+      right: 20px;
+      bottom: 20px;
+      max-width: 500px;
+      z-index: 999;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: none;
+    }
+    .cookie-banner.show { display: block; }
+    .cookie-banner p {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: .88rem;
+      line-height: 1.55;
+    }
+    .cookie-banner p strong { color: var(--text); }
+    .cookie-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .cookie-btn {
+      min-height: 42px;
+      padding: 0 18px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: .85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .cookie-btn.primary {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+
     [hidden] { display: none !important; }
 
     @media (max-width: 900px) {
@@ -752,6 +793,7 @@
         align-items: start;
         flex-direction: column;
       }
+      .cookie-banner { left: 12px; right: 12px; bottom: 12px; }
     }
 
     @media (max-width: 440px) {
@@ -1361,6 +1403,15 @@
 
   <button class="back-top" id="backTop" type="button" aria-label="Back to top">↑</button>
 
+  <!-- COOKIE BANNER -->
+  <div id="cookieBanner" class="cookie-banner" role="dialog" aria-live="polite" aria-label="Cookie consent">
+    <p><strong>We use cookies.</strong> I use cookies to remember your theme preference and to understand how visitors use this site. No personal data is sold.</p>
+    <div class="cookie-actions">
+      <button type="button" class="cookie-btn primary" id="acceptCookies">Accept all</button>
+      <button type="button" class="cookie-btn" id="declineCookies">Decline</button>
+    </div>
+  </div>
+
   <script>
     (() => {
       const root = document.documentElement;
@@ -1456,6 +1507,36 @@
         sections.forEach(section => observer.observe(section));
       }
     })();
+  </script>
+
+  <!-- COOKIE LOGIC -->
+  <script>
+    function setCookie(name, value, days) {
+      const d = new Date();
+      d.setTime(d.getTime() + (days * 24 * 60 * 60 * 1000));
+      document.cookie = name + "=" + value + ";expires=" + d.toUTCString() + ";path=/;SameSite=Lax";
+    }
+    function getCookie(name) {
+      const cookies = document.cookie.split(';');
+      for (let c of cookies) {
+        c = c.trim();
+        if (c.startsWith(name + "=")) return c.substring(name.length + 1);
+      }
+      return null;
+    }
+    function acceptCookies() {
+      setCookie("cookieConsent", "accepted", 365);
+      document.getElementById("cookieBanner").classList.remove("show");
+    }
+    function declineCookies() {
+      setCookie("cookieConsent", "declined", 365);
+      document.getElementById("cookieBanner").classList.remove("show");
+    }
+    document.getElementById("acceptCookies").addEventListener("click", acceptCookies);
+    document.getElementById("declineCookies").addEventListener("click", declineCookies);
+    if (!getCookie("cookieConsent")) {
+      document.getElementById("cookieBanner").classList.add("show");
+    }
   </script>
 </body>
 </html>
