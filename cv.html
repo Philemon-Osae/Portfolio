@@ -4,507 +4,193 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Professional Curriculum Vitae of Philemon Osae-Hienno Kodua">
-
-<title>Curriculum Vitae | Philemon Osae-Hienno Kodua</title>
-
-<style>
-:root {
-  --ink: #20251f;
-  --muted: #626960;
-  --green: #355c35;
-  --line: #d9ded6;
-  --soft: #f3f6f1;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-@page {
-  size: A4;
-  margin: 14mm 16mm;
-}
-
-body {
-  margin: 0;
-  background: #e9ece7;
-  color: var(--ink);
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 10pt;
-  line-height: 1.48;
-}
-
-.sheet {
-  width: 210mm;
-  min-height: 297mm;
-  margin: 25px auto;
-  padding: 14mm 16mm;
-  background: white;
-  box-shadow: 0 5px 30px rgba(0,0,0,.09);
-}
-
-header {
-  border-bottom: 3px solid var(--green);
-  padding-bottom: 17px;
-  margin-bottom: 17px;
-}
-
-h1 {
-  margin: 0;
-  font-size: 25pt;
-  line-height: 1.15;
-  letter-spacing: -.7px;
-  font-weight: 800;
-}
-
-.headline {
-  margin-top: 7px;
-  color: var(--green);
-  font-size: 10pt;
-  font-weight: bold;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-}
-
-.contact {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px 18px;
-  margin-top: 12px;
-  color: var(--muted);
-  font-size: 9pt;
-}
-
-section {
-  margin-top: 17px;
-  break-inside: auto;
-}
-
-h2 {
-  margin: 0 0 9px;
-  padding-bottom: 5px;
-  color: var(--green);
-  border-bottom: 1px solid var(--line);
-  font-size: 10pt;
-  font-weight: 800;
-  letter-spacing: 1.1px;
-  text-transform: uppercase;
-}
-
-p {
-  margin: 0;
-}
-
-.summary {
-  text-align: justify;
-}
-
-.entry {
-  margin-bottom: 12px;
-  break-inside: avoid;
-}
-
-.entry-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 12px;
-}
-
-h3 {
-  margin: 0;
-  font-size: 10pt;
-  font-weight: 700;
-}
-
-.date {
-  flex-shrink: 0;
-  color: var(--muted);
-  font-size: 8.5pt;
-  font-weight: 600;
-}
-
-.sub {
-  margin-top: 2px;
-  color: var(--muted);
-  font-size: 9pt;
-  font-style: italic;
-}
-
-ul {
-  margin: 5px 0 0;
-  padding-left: 18px;
-}
-
-li {
-  margin: 2px 0;
-  padding-left: 2px;
-}
-
-.skills {
-  display: grid;
-  grid-template-columns: 105px 1fr;
-  gap: 6px 12px;
-}
-
-.skill-label {
-  color: var(--green);
-  font-weight: bold;
-}
-
-.project {
-  margin-bottom: 11px;
-  break-inside: avoid;
-}
-
-.project p {
-  margin-top: 3px;
-  text-align: justify;
-}
-
-.stack {
-  margin-top: 3px;
-  color: var(--muted);
-  font-size: 8.5pt;
-}
-
-.reference {
-  background: var(--soft);
-  padding: 10px 13px;
-  border-left: 3px solid var(--green);
-}
-
-.reference strong {
-  display: block;
-  margin-bottom: 2px;
-}
-
-footer {
-  margin-top: 18px;
-  padding-top: 8px;
-  border-top: 1px solid var(--line);
-  color: var(--muted);
-  font-size: 8pt;
-  text-align: center;
-}
-
-@media screen and (max-width: 760px) {
-  body {
-    background: white;
-  }
-
-  .sheet {
-    width: 100%;
-    min-height: auto;
-    margin: 0;
-    padding: 25px 20px;
-    box-shadow: none;
-  }
-
-  h1 {
-    font-size: 22pt;
-  }
-
-  .entry-header {
-    flex-direction: column;
-    gap: 1px;
-  }
-
-  .skills {
-    grid-template-columns: 1fr;
-    gap: 2px;
-  }
-
-  .skill-label {
-    margin-top: 5px;
-  }
-}
-
-@media print {
-  body {
-    background: white;
-    font-size: 9pt;
-  }
-
-  .sheet {
-    width: auto;
-    min-height: auto;
-    margin: 0;
-    padding: 0;
-    box-shadow: none;
-  }
-
-  header,
-  h2 {
-    break-after: avoid;
-  }
-
-  .entry,
-  .project,
-  .reference {
-    break-inside: avoid;
-  }
-
-  section {
-    margin-top: 13px;
-  }
-
-  footer {
-    margin-top: 12px;
-  }
-}
-</style>
+<meta name="description" content="Professional CV of Philemon Osae-Hienno Kodua">
+<title>CV | Philemon Osae-Hienno Kodua</title>
+<link rel="stylesheet" href="style.css">
 </head>
 
 <body>
+<main class="cv">
 
-<main class="sheet">
-
-<header>
-  <h1>Philemon Osae-Hienno Kodua</h1>
-
-  <div class="headline">
-    Emerging Full-Stack Developer | Web & Mobile Applications
-  </div>
-
-  <div class="contact">
-    <span>Accra, Ghana</span>
-    <span>+233 20 683 4470</span>
-    <span>philemonosae1@gmail.com</span>
-  </div>
+<header class="header">
+    <h1>Philemon Osae-Hienno Kodua</h1>
+    <p class="headline">EMERGING FULL-STACK DEVELOPER | WEB & MOBILE APPLICATIONS</p>
+    <div class="contact">
+        <span>Accra, Ghana</span>
+        <span>+233 20 683 4470</span>
+        <span>philemonosae1@gmail.com</span>
+    </div>
 </header>
 
 <section>
-  <h2>Professional Summary</h2>
-
-  <p class="summary">
-    An emerging full-stack developer and BSc Web Application
-    Development student at Ghana Communication Technology University
-    (GCTU), with a passion for building practical web and mobile
-    applications. Began software development training in 2023 and
-    currently serves as a Software Development Intern at Techten
-    Planets. Experienced in developing responsive websites, booking
-    platforms and database-driven applications using HTML, CSS,
-    JavaScript, React Native, Node.js and Supabase. Also served as an
-    Eastern Region Youth Ambassador and Communications Coordinator
-    with the GSTEP Youth Steering Group. Interested in software
-    engineering, problem-solving, accessible user experiences and
-    continuous professional development.
-  </p>
+<h2>Professional Summary</h2>
+<p>
+BSc Web Application Development student at Ghana Communication Technology
+University (GCTU), with hands-on experience building responsive websites,
+booking platforms and database-driven applications. Develops with HTML,
+CSS, JavaScript, React Native, Node.js and Supabase. Building practical
+skills through software development training, internships and independent
+projects. Also served as an Eastern Region Youth Ambassador and
+Communications Coordinator with the GSTEP Youth Steering Group.
+Interested in software engineering, problem-solving and accessible
+user experiences.
+</p>
 </section>
 
 <section>
-  <h2>Professional Experience & Leadership</h2>
+<h2>Professional Experience & Leadership</h2>
 
-  <div class="entry">
-    <div class="entry-header">
-      <h3>Techten Planets — Software Development Intern</h3>
-      <span class="date">2026 – Present</span>
-    </div>
-    <div class="sub">Accra, Ghana</div>
-    <ul>
-      <li>Progressed into an official software development internship after participating in the organisation's student training programme.</li>
-      <li>Continuing to develop practical software development skills through exposure to development workflows and application projects.</li>
-    </ul>
-  </div>
+<div class="entry">
+<div class="entry-heading">
+<h3>Techten Planets — Software Development Intern</h3>
+<span>2026 – Present</span>
+</div>
+<p class="sub">Accra, Ghana</p>
+<ul>
+<li>Progressed into a software development internship after participating in the organisation's student training programme.</li>
+<li>Continuing to develop practical software skills through exposure to development workflows and application projects.</li>
+</ul>
+</div>
 
-  <div class="entry">
-    <div class="entry-header">
-      <h3>GSTEP Youth Steering Group — Eastern Region Youth Ambassador & Communications Coordinator</h3>
-      <span class="date">2025</span>
-    </div>
-    <div class="sub">Ghana Science and Tech Explorer Prize (GSTEP) — Year 4 Youth Ambassadors Cohort</div>
-    <ul>
-      <li>Inducted in Koforidua as an Eastern Region representative in the 2025 Youth Ambassadors cohort.</li>
-      <li>Served as Communications Coordinator, supporting regional communications and STEM outreach activities.</li>
-      <li>Supported fellow student innovators and promoted STEM education in schools and communities.</li>
-      <li>Participated in professional development masterclasses covering public speaking, teamwork and entrepreneurship.</li>
-    </ul>
-  </div>
+<div class="entry">
+<div class="entry-heading">
+<h3>GSTEP Youth Steering Group — Eastern Region Youth Ambassador & Communications Coordinator</h3>
+<span>2025</span>
+</div>
+<p class="sub">GSTEP Year 4 Youth Ambassadors Cohort</p>
+<ul>
+<li>Inducted in Koforidua as an Eastern Region representative in the 2025 Youth Ambassadors cohort.</li>
+<li>Supported regional communications and STEM outreach activities.</li>
+<li>Participated in professional development masterclasses covering public speaking, teamwork and entrepreneurship.</li>
+</ul>
+</div>
 
-  <div class="entry">
-    <div class="entry-header">
-      <h3>Techten Planets — Student Trainee</h3>
-      <span class="date">2023 – 2026</span>
-    </div>
-    <div class="sub">Student Training Programme</div>
-    <ul>
-      <li>Commenced software development training in 2023 and continued learning during school vacations.</li>
-      <li>Received practical instruction in JavaScript, React Native and Expo.</li>
-      <li>Developed foundational experience in mobile application development and collaborative programming.</li>
-    </ul>
-  </div>
+<div class="entry">
+<div class="entry-heading">
+<h3>Techten Planets — Student Trainee</h3>
+<span>2023 – 2026</span>
+</div>
+<p class="sub">Student Training Programme</p>
+<ul>
+<li>Commenced software development training in 2023 and continued learning during school vacations.</li>
+<li>Received practical instruction in JavaScript, React Native and Expo.</li>
+<li>Developed foundational mobile application development skills.</li>
+</ul>
+</div>
 
-  <div class="entry">
-    <div class="entry-header">
-      <h3>Independent Learning & Project Development</h3>
-      <span class="date">2023 – Present</span>
-    </div>
-    <ul>
-      <li>Developed additional technical skills through independent learning and hands-on software projects.</li>
-      <li>Applied programming knowledge to websites, booking platforms and database-driven applications.</li>
-    </ul>
-  </div>
+<div class="entry">
+<div class="entry-heading">
+<h3>Independent Learning & Project Development</h3>
+<span>2023 – Present</span>
+</div>
+<ul>
+<li>Developed technical skills through independent learning and hands-on software projects.</li>
+<li>Applied programming knowledge to websites, booking platforms and database-driven applications.</li>
+</ul>
+</div>
 </section>
 
 <section>
-  <h2>Education</h2>
+<h2>Education</h2>
 
-  <div class="entry">
-    <div class="entry-header">
-      <h3>Ghana Communication Technology University (GCTU)</h3>
-      <span class="date">Oct 2026 – Present</span>
-    </div>
-    <div class="sub">Bachelor of Science (BSc) in Web Application Development — Level 100</div>
-  </div>
+<div class="entry">
+<div class="entry-heading">
+<h3>Ghana Communication Technology University (GCTU)</h3>
+<span>Oct 2026 – Present</span>
+</div>
+<p class="sub">Bachelor of Science (BSc) in Web Application Development — Level 100</p>
+</div>
 
-  <div class="entry">
-    <div class="entry-header">
-      <h3>Abomosu STEM Senior High School</h3>
-      <span class="date">Dec 2023 – Jun 2026</span>
-    </div>
-    <div class="sub">Engineering — STEM Programme</div>
-    <p>Practical exposure to C++ programming, Arduino programming and engineering projects.</p>
-  </div>
+<div class="entry">
+<div class="entry-heading">
+<h3>Abomosu STEM Senior High School</h3>
+<span>Dec 2023 – Jun 2026</span>
+</div>
+<p class="sub">Engineering — STEM Programme</p>
+<p>Practical exposure to C++ programming, Arduino programming and engineering projects.</p>
+</div>
 </section>
 
 <section>
-  <h2>Technical Skills</h2>
-
-  <div class="skills">
-    <div class="skill-label">Frontend</div>
-    <div>HTML5, CSS3, JavaScript, React fundamentals, Responsive Web Design</div>
-
-    <div class="skill-label">Mobile</div>
-    <div>React Native, Expo, React Navigation, Offline-first Application Concepts</div>
-
-    <div class="skill-label">Backend</div>
-    <div>Node.js, Express.js, REST API Fundamentals, Authentication Concepts</div>
-
-    <div class="skill-label">Databases</div>
-    <div>Supabase, PostgreSQL, Row Level Security (RLS), MySQL, Firebase</div>
-
-    <div class="skill-label">Engineering</div>
-    <div>C++ Fundamentals, Arduino Programming</div>
-
-    <div class="skill-label">Tools</div>
-    <div>Git, GitHub, Vercel, Netlify, Expo Go, Web Audio API</div>
-  </div>
+<h2>Technical Skills</h2>
+<div class="skills">
+<div><strong>Frontend</strong><p>HTML5, CSS3, JavaScript, React fundamentals, Responsive Web Design</p></div>
+<div><strong>Mobile</strong><p>React Native, Expo, React Navigation, Offline-first Application Concepts</p></div>
+<div><strong>Backend</strong><p>Node.js, Express.js, REST API Fundamentals, Authentication Concepts</p></div>
+<div><strong>Databases</strong><p>Supabase, PostgreSQL, Row Level Security (RLS), MySQL, Firebase</p></div>
+<div><strong>Engineering</strong><p>C++ Fundamentals, Arduino Programming</p></div>
+<div><strong>Tools</strong><p>Git, GitHub, Vercel, Netlify, Expo Go, Web Audio API</p></div>
+</div>
 </section>
 
 <section>
-  <h2>Selected Projects</h2>
+<h2>Selected Projects</h2>
 
-  <div class="project">
-    <h3>ClassHub — Class Resource Portal</h3>
-    <p>
-      Developed a student portal for accessing course materials,
-      past questions, announcements, timetables and student requests.
-      Implemented authentication, role-aware features, file storage
-      and database access policies.
-    </p>
-    <div class="stack">
-      Technologies: HTML, CSS, JavaScript, Supabase, PostgreSQL, Vercel
-    </div>
-  </div>
+<div class="project">
+<h3>ClassHub — Class Resource Portal</h3>
+<p>Built a student portal for accessing course materials, past questions, announcements, timetables and student requests. Implemented authentication, file storage and database access policies.</p>
+<p class="stack">Technologies: HTML, CSS, JavaScript, Supabase, PostgreSQL, Vercel</p>
+</div>
 
-  <div class="project">
-    <h3>Healthy Habits — Prenatal Wellness Application</h3>
-    <p>
-      Contributed to the development of a maternal wellness
-      application concept during the GSTEP 2023 challenge.
-      The team advanced to the finals and demonstrated the project
-      using Expo Go on mobile and Expo on the web.
-    </p>
-    <div class="stack">
-      Technologies: React Native, Expo, React Navigation
-    </div>
-  </div>
+<div class="project">
+<h3>Healthy Habits — Prenatal Wellness Application</h3>
+<p>Contributed to a maternal wellness application concept during the GSTEP 2023 challenge. The team advanced to the finals and demonstrated the project using Expo Go on mobile and Expo on the web.</p>
+<p class="stack">Technologies: React Native, Expo, React Navigation</p>
+</div>
 
-  <div class="project">
-    <h3>Phil Tech — Business Booking Website</h3>
-    <p>
-      Developed a business website presenting service packages
-      and providing customers with a convenient WhatsApp enquiry
-      and booking experience.
-    </p>
-    <div class="stack">
-      Technologies: HTML, CSS, JavaScript
-    </div>
-  </div>
+<div class="project">
+<h3>Phil Tech — Business Booking Website</h3>
+<p>Developed a business website presenting service packages and providing customers with a WhatsApp enquiry and booking experience.</p>
+<p class="stack">Technologies: HTML, CSS, JavaScript</p>
+</div>
 
-  <div class="project">
-    <h3>Phil Jazzy — Drummer Portfolio</h3>
-    <p>
-      Developed a musician portfolio website featuring booking
-      information and interactive browser-based audio experiences.
-    </p>
-    <div class="stack">
-      Technologies: HTML, CSS, JavaScript, Web Audio API
-    </div>
-  </div>
+<div class="project">
+<h3>Phil Jazzy — Drummer Portfolio</h3>
+<p>Developed a musician portfolio website featuring booking information and interactive browser-based audio experiences.</p>
+<p class="stack">Technologies: HTML, CSS, JavaScript, Web Audio API</p>
+</div>
 
-  <div class="project">
-    <h3>Kwamepapaa — Booking & Rental Website</h3>
-    <p>
-      Developed a booking and rental website with service
-      presentation, quotation calculation and WhatsApp enquiry
-      functionality.
-    </p>
-    <div class="stack">
-      Technologies: HTML, CSS, JavaScript
-    </div>
-  </div>
+<div class="project">
+<h3>Kwamepapaa — Booking & Rental Website</h3>
+<p>Developed a booking and rental website with service presentation, quotation calculation and WhatsApp enquiry functionality.</p>
+<p class="stack">Technologies: HTML, CSS, JavaScript</p>
+</div>
 
-  <div class="project">
-    <h3>Wedding Invitation GH — Digital Invitation Platform</h3>
-    <p>
-      Created digital wedding invitation experiences featuring
-      event information and guest-friendly planning details.
-    </p>
-    <div class="stack">
-      Technologies: HTML, CSS, JavaScript
-    </div>
-  </div>
+<div class="project">
+<h3>Wedding Invitation GH — Digital Invitation Platform</h3>
+<p>Created digital wedding invitation experiences featuring event information and guest-friendly planning details.</p>
+<p class="stack">Technologies: HTML, CSS, JavaScript</p>
+</div>
 
-  <div class="project">
-    <h3>Adom Trombonist — Musician Website</h3>
-    <p>
-      Developed a musician portfolio website designed to introduce
-      the performer and provide visitors with a way to connect.
-    </p>
-    <div class="stack">
-      Technologies: HTML, CSS, JavaScript
-    </div>
-  </div>
+<div class="project">
+<h3>Adom Trombonist — Musician Website</h3>
+<p>Developed a musician portfolio website introducing the performer and providing visitors with a way to connect.</p>
+<p class="stack">Technologies: HTML, CSS, JavaScript</p>
+</div>
 </section>
 
 <section>
-  <h2>Achievements & Professional Development</h2>
-
-  <ul>
-    <li><strong>GSTEP 2023 Finalist:</strong> Member of the Healthy Habits project team, which advanced to the final stage and demonstrated its application.</li>
-    <li><strong>GSTEP Youth Ambassador:</strong> Selected and inducted into the 2025 Year 4 Youth Ambassadors cohort, representing the Eastern Region.</li>
-    <li><strong>Communications Coordinator:</strong> Served on the GSTEP Youth Steering Group, supporting regional communications and STEM outreach.</li>
-    <li><strong>Professional Development:</strong> Participated in masterclasses on public speaking, teamwork and entrepreneurship.</li>
-  </ul>
+<h2>Achievements & Professional Development</h2>
+<ul>
+<li><strong>GSTEP 2023 Finalist:</strong> Member of the Healthy Habits project team, which advanced to the final stage and demonstrated its application.</li>
+<li><strong>GSTEP Youth Ambassador:</strong> Selected and inducted into the 2025 Year 4 Youth Ambassadors cohort, representing the Eastern Region.</li>
+<li><strong>Communications Coordinator:</strong> Served on the GSTEP Youth Steering Group, supporting regional communications and STEM outreach.</li>
+<li><strong>Professional Development:</strong> Participated in masterclasses on public speaking, teamwork and entrepreneurship.</li>
+</ul>
 </section>
 
 <section>
-  <h2>References</h2>
-
-  <div class="reference">
-    <strong>Techten Planets</strong>
-    <span>Contact: 0596905337</span>
-  </div>
+<h2>References</h2>
+<div class="reference">
+<strong>Techten Planets</strong>
+<p>Contact: 0596905337</p>
+</div>
 </section>
 
 <footer>
-  Curriculum Vitae — Philemon Osae-Hienno Kodua
+CURRICULUM VITAE | PHILEMON OSAE-HIENNO KODUA
 </footer>
 
 </main>
-
 </body>
 </html>
