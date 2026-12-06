@@ -1,180 +1,675 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>David Adjei - Professional Plumber in Accra</title>
+<meta name="description" content="Professional Curriculum Vitae of Philemon Osae-Hienno Kodua">
+
+<title>Curriculum Vitae | Philemon Osae-Hienno Kodua</title>
+
 <style>
-  *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-  body{background:#f4f6f8;color:#222}
-  header{background:#0a4a7a;color:white;padding:20px;text-align:center}
-  header h1{font-size:28px}
-  header p{margin-top:5px;opacity:0.9}
-  .hero{background:#fff;padding:20px;text-align:center}
-  .hero img{width:150px;height:150px;border-radius:50%;object-fit:cover;border:4px solid #0a4a7a}
-  .hero h2{margin:10px 0 5px}
-  .badge{background:#e6f2ff;color:#0a4a7a;padding:5px 12px;border-radius:20px;font-size:13px;font-weight:bold;display:inline-block;margin:2px}
-  .services{padding:20px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  .card{background:white;padding:15px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,0.08);text-align:center}
-  .card span{font-size:30px}
-  .card h3{font-size:16px;margin:8px 0 4px}
-  .card p{font-size:13px;color:#666}
-  .box{background:white;margin:0 20px 20px;padding:20px;border-radius:12px}
-  .box h3{margin-bottom:12px}
-  label{font-size:14px;font-weight:bold;display:block;margin-top:12px}
-  select, input, textarea{width:100%;padding:11px;margin-top:5px;border:1px solid #ccc;border-radius:8px;font-size:15px}
-  #result{background:#e6f7e6;padding:12px;border-radius:8px;margin-top:15px;font-weight:bold;text-align:center;display:none}
-  .btn-whatsapp{display:block;background:#25D366;color:white;text-align:center;padding:15px;margin:20px;border-radius:50px;font-size:18px;font-weight:bold;text-decoration:none}
-  .btn-call{display:block;background:#0a4a7a;color:white;text-align:center;padding:14px;margin:0 20px 20px;border-radius:50px;font-size:16px;font-weight:bold;text-decoration:none}
-  .btn-book{width:100%;padding:14px;margin-top:15px;background:#25D366;color:white;border:none;border-radius:8px;font-weight:bold;font-size:16px;cursor:pointer}
-  .reviews{background:white;margin:0 20px 20px;padding:20px;border-radius:12px}
-  .reviews p{font-size:14px;margin-bottom:10px;font-style:italic}
-  footer{text-align:center;padding:20px;font-size:13px;color:#888}
-</style>
-</head>
-<body>
-
-<header>
-  <h1>DAVID ADJEI PLUMBING</h1>
-  <p>Fast • Clean • Affordable - Accra, Ghana</p>
-</header>
-
-<div class="hero">
-  <img src="https://via.placeholder.com/300x300?text=David+Adjei" alt="David Adjei">
-  <h2>David Adjei</h2>
-  <span class="badge">✓ 5+ Years Experience</span>
-  <span class="badge">✓ Available 7 Days</span>
-  <p style="margin-top:10px">All kinds of plumbing work - Houses, Shops, Estates & Offices</p>
-</div>
-
-<div class="services">
-  <div class="card"><span>🚰</span><h3>Leak Repair</h3><p>Hidden leaks, pipe bursts</p></div>
-  <div class="card"><span>🚽</span><h3>WC & Bathroom</h3><p>Toilet, shower, basin install</p></div>
-  <div class="card"><span>🔥</span><h3>Water Heater</h3><p>Installation & repair</p></div>
-  <div class="card"><span>💧</span><h3>Borehole & Pump</h3><p>Polytank, pump setup</p></div>
-  <div class="card"><span>🏠</span><h3>Full House Piping</h3><p>New building & renovation</p></div>
-  <div class="card"><span>🛠️</span><h3>Blocked Pipes</h3><p>Drain & sewer unblocking</p></div>
-</div>
-
-<!-- PRICE ESTIMATOR -->
-<div class="box">
-  <h3>Quick Price Estimator</h3>
-  <label>What do you need?</label>
-  <select id="job">
-    <option value="150">Fix Leaking Pipe - from GH¢150</option>
-    <option value="350">Install WC / Toilet - from GH¢350</option>
-    <option value="300">Install Water Heater - from GH¢300</option>
-    <option value="500">Full Bathroom Piping - from GH¢500</option>
-    <option value="800">Borehole + Pump Setup - from GH¢800</option>
-  </select>
-  <label>Location in Accra</label>
-  <select id="area">
-    <option value="0">Dansoman / Kaneshie / Lapaz - No extra</option>
-    <option value="50">East Legon / Spintex - + GH¢50 transport</option>
-    <option value="80">Kasoa / Weija - + GH¢80 transport</option>
-  </select>
-  <div id="result"></div>
-  <button onclick="calculate()" style="width:100%;padding:12px;margin-top:12px;background:#0a4a7a;color:white;border:none;border-radius:8px;font-weight:bold">Check Price</button>
-</div>
-
-<!-- BOOKING FORM - NEW -->
-<div class="box" style="border:2px solid #25D366">
-  <h3>📅 Book David for a Date</h3>
-  <p style="font-size:13px;color:#666">Fill this form, it will send to David on WhatsApp.</p>
-
-  <label>Your Name *</label>
-  <input type="text" id="bName" placeholder="e.g. Ama Serwaa">
-
-  <label>Your Phone Number *</label>
-  <input type="tel" id="bPhone" placeholder="e.g. 024 123 4567">
-
-  <label>What work do you need? *</label>
-  <select id="bService">
-    <option>Fix Leaking Pipe</option>
-    <option>Install WC / Toilet</option>
-    <option>Install Water Heater</option>
-    <option>Full House Piping</option>
-    <option>Borehole & Pump Setup</option>
-    <option>Blocked Pipe / Drain</option>
-    <option>Other - I will explain</option>
-  </select>
-
-  <label>Preferred Date *</label>
-  <input type="date" id="bDate">
-
-  <label>Preferred Time *</label>
-  <select id="bTime">
-    <option>Morning (7am - 11am)</option>
-    <option>Afternoon (12pm - 4pm)</option>
-    <option>Evening (4pm - 7pm)</option>
-    <option>Emergency - Come Now</option>
-  </select>
-
-  <label>Your Location / Address *</label>
-  <input type="text" id="bLocation" placeholder="e.g. Dansoman, Near Keep Fit">
-
-  <label>Describe the problem (optional)</label>
-  <textarea id="bDesc" rows="3" placeholder="e.g. Water is leaking under my sink..."></textarea>
-
-  <button class="btn-book" onclick="bookNow()">Book on WhatsApp →</button>
-  <p style="font-size:12px;color:#888;text-align:center;margin-top:8px">After you click, WhatsApp will open with all your details ready. Just press Send.</p>
-</div>
-
-<div class="reviews">
-  <h3>What Customers Say</h3>
-  <p>"David fixed our hidden leak in 1 hour. Very neat work." - Ama, Dansoman</p>
-  <p>"He installed 3 water heaters for our hostel. Professional." - Mr. Mensah, Lapaz</p>
-  <p>"Affordable and honest. I recommend him." - Kofi, Kaneshie</p>
-</div>
-
-<!-- REPLACE 233550000000 WITH DAVID'S REAL NUMBER -->
-<a class="btn-whatsapp" href="https://wa.me/233550000000?text=Hello%20David,%20I%20found%20your%20website.%20I%20need%20a%20plumber.">Chat David on WhatsApp 💬</a>
-<a class="btn-call" href="tel:+233550000000">📞 Call David Now</a>
-
-<footer>
-  David Adjei Plumbing Services • Accra, Ghana<br>
-  Working Hours: Mon - Sat 7am - 7pm • Sun Emergency Only
-</footer>
-
-<script>
-function calculate(){
-  let job = parseInt(document.getElementById('job').value);
-  let area = parseInt(document.getElementById('area').value);
-  let total = job + area;
-  let result = document.getElementById('result');
-  result.style.display = 'block';
-  result.innerText = 'Estimated: GH¢' + total + ' - GH¢' + (total + 150) + ' (Final price after inspection)';
+:root {
+  --ink: #20251f;
+  --muted: #626960;
+  --green: #355c35;
+  --line: #d9ded6;
+  --soft: #f3f6f1;
 }
 
-function bookNow(){
-  let name = document.getElementById('bName').value;
-  let phone = document.getElementById('bPhone').value;
-  let service = document.getElementById('bService').value;
-  let date = document.getElementById('bDate').value;
-  let time = document.getElementById('bTime').value;
-  let location = document.getElementById('bLocation').value;
-  let desc = document.getElementById('bDesc').value;
+* {
+  box-sizing: border-box;
+}
 
-  if(!name || !phone || !date || !location){
-    alert('Please fill Name, Phone, Date and Location');
-    return;
+html {
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+@page {
+  size: A4;
+  margin: 14mm 16mm;
+}
+
+body {
+  margin: 0;
+  background: #e9ece7;
+  color: var(--ink);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 10pt;
+  line-height: 1.48;
+}
+
+/* PDF DOWNLOAD TOOLBAR */
+
+.pdf-toolbar {
+  width: 210mm;
+  margin: 20px auto 0;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.pdf-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 7px;
+  background: var(--green);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .2s ease, transform .2s ease;
+}
+
+.pdf-button:hover {
+  background: #244524;
+  transform: translateY(-1px);
+}
+
+.pdf-button:active {
+  transform: translateY(0);
+}
+
+.pdf-button svg {
+  flex-shrink: 0;
+}
+
+/* CV DOCUMENT */
+
+.sheet {
+  width: 210mm;
+  min-height: 297mm;
+  margin: 20px auto;
+  padding: 14mm 16mm;
+  background: #fff;
+  box-shadow: 0 5px 30px rgba(0,0,0,.09);
+}
+
+header {
+  border-bottom: 3px solid var(--green);
+  padding-bottom: 17px;
+  margin-bottom: 17px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 25pt;
+  line-height: 1.15;
+  letter-spacing: -.7px;
+  font-weight: 800;
+}
+
+.headline {
+  margin-top: 7px;
+  color: var(--green);
+  font-size: 10pt;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 18px;
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 9pt;
+}
+
+section {
+  margin-top: 17px;
+  break-inside: auto;
+}
+
+h2 {
+  margin: 0 0 9px;
+  padding-bottom: 5px;
+  color: var(--green);
+  border-bottom: 1px solid var(--line);
+  font-size: 10pt;
+  font-weight: 800;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+}
+
+p {
+  margin: 0;
+}
+
+.summary {
+  text-align: justify;
+}
+
+.entry {
+  margin-bottom: 12px;
+  break-inside: avoid;
+}
+
+.entry-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+h3 {
+  margin: 0;
+  font-size: 10pt;
+  font-weight: 700;
+}
+
+.date {
+  flex-shrink: 0;
+  color: var(--muted);
+  font-size: 8.5pt;
+  font-weight: 600;
+}
+
+.sub {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 9pt;
+  font-style: italic;
+}
+
+ul {
+  margin: 5px 0 0;
+  padding-left: 18px;
+}
+
+li {
+  margin: 2px 0;
+  padding-left: 2px;
+}
+
+.skills {
+  display: grid;
+  grid-template-columns: 105px 1fr;
+  gap: 6px 12px;
+}
+
+.skill-label {
+  color: var(--green);
+  font-weight: bold;
+}
+
+.project {
+  margin-bottom: 11px;
+  break-inside: avoid;
+}
+
+.project p {
+  margin-top: 3px;
+  text-align: justify;
+}
+
+.stack {
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 8.5pt;
+}
+
+.reference {
+  background: var(--soft);
+  padding: 10px 13px;
+  border-left: 3px solid var(--green);
+  break-inside: avoid;
+}
+
+.reference strong {
+  display: block;
+  margin-bottom: 2px;
+}
+
+footer {
+  margin-top: 18px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 8pt;
+  text-align: center;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media screen and (max-width: 760px) {
+  body {
+    background: white;
   }
 
-  // CHANGE THIS NUMBER TO DAVID'S REAL NUMBER
-  let davidNumber = '233550000000';
+  .pdf-toolbar {
+    width: 100%;
+    padding: 12px 20px;
+    margin: 0;
+  }
 
-  let message = `Hello David, I want to book plumbing work.%0A%0A` +
-  `Name: ${name}%0A` +
-  `Phone: ${phone}%0A` +
-  `Service: ${service}%0A` +
-  `Date: ${date}%0A` +
-  `Time: ${time}%0A` +
-  `Location: ${location}%0A` +
-  `Details: ${desc}`;
+  .pdf-button {
+    width: 100%;
+  }
 
-  window.open(`https://wa.me/${davidNumber}?text=${message}`, '_blank');
+  .sheet {
+    width: 100%;
+    min-height: auto;
+    margin: 0;
+    padding: 25px 20px;
+    box-shadow: none;
+  }
+
+  h1 {
+    font-size: 22pt;
+  }
+
+  .entry-header {
+    flex-direction: column;
+    gap: 1px;
+  }
+
+  .skills {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+
+  .skill-label {
+    margin-top: 5px;
+  }
 }
-</script>
+
+/* PRINT / SAVE AS PDF */
+
+@media print {
+  body {
+    background: #fff;
+    font-size: 9pt;
+  }
+
+  .pdf-toolbar {
+    display: none !important;
+  }
+
+  .sheet {
+    width: auto;
+    min-height: auto;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+  }
+
+  header,
+  h2 {
+    break-after: avoid;
+  }
+
+  .entry,
+  .project,
+  .reference {
+    break-inside: avoid;
+  }
+
+  section {
+    margin-top: 13px;
+  }
+
+  footer {
+    margin-top: 12px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PDF DOWNLOAD BUTTON -->
+
+<div class="pdf-toolbar">
+  <button class="pdf-button" type="button" onclick="window.print()">
+    <svg width="17" height="17"
+         viewBox="0 0 24 24"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="2"
+         stroke-linecap="round"
+         stroke-linejoin="round">
+      <path d="M12 3v12"/>
+      <path d="m7 10 5 5 5-5"/>
+      <path d="M5 17v4h14v-4"/>
+    </svg>
+    Save CV as PDF
+  </button>
+</div>
+
+<!-- CV DOCUMENT -->
+
+<main class="sheet">
+
+<header>
+  <h1>Philemon Osae-Hienno Kodua</h1>
+
+  <div class="headline">
+    Emerging Full-Stack Developer | Web & Mobile Applications
+  </div>
+
+  <div class="contact">
+    <span>Accra, Ghana</span>
+    <span>+233 20 683 4470</span>
+    <span>philemonosae1@gmail.com</span>
+  </div>
+</header>
+
+<!-- PROFESSIONAL SUMMARY -->
+
+<section>
+  <h2>Professional Summary</h2>
+
+  <p class="summary">
+    An emerging full-stack developer and BSc Web Application
+    Development student at Ghana Communication Technology University
+    (GCTU), with a passion for building practical web and mobile
+    applications. Began software development training in 2023 and
+    currently serves as a Software Development Intern at Techten
+    Planets. Experienced in developing responsive websites, booking
+    platforms and database-driven applications using HTML, CSS,
+    JavaScript, React Native, Node.js and Supabase. Also served as an
+    Eastern Region Youth Ambassador and Communications Coordinator
+    with the GSTEP Youth Steering Group. Interested in software
+    engineering, problem-solving, accessible user experiences and
+    continuous professional development.
+  </p>
+</section>
+
+<!-- EXPERIENCE AND LEADERSHIP -->
+
+<section>
+  <h2>Professional Experience & Leadership</h2>
+
+  <div class="entry">
+    <div class="entry-header">
+      <h3>Techten Planets — Software Development Intern</h3>
+      <span class="date">2026 – Present</span>
+    </div>
+
+    <div class="sub">Accra, Ghana</div>
+
+    <ul>
+      <li>Progressed into an official software development internship after participating in the organisation's student training programme.</li>
+      <li>Continuing to develop practical software development skills through exposure to development workflows and application projects.</li>
+    </ul>
+  </div>
+
+  <div class="entry">
+    <div class="entry-header">
+      <h3>GSTEP Youth Steering Group — Eastern Region Youth Ambassador & Communications Coordinator</h3>
+      <span class="date">2025</span>
+    </div>
+
+    <div class="sub">
+      Ghana Science and Tech Explorer Prize (GSTEP) — Year 4 Youth Ambassadors Cohort
+    </div>
+
+    <ul>
+      <li>Inducted in Koforidua as an Eastern Region representative in the 2025 Youth Ambassadors cohort.</li>
+      <li>Served as Communications Coordinator, supporting regional communications and STEM outreach activities.</li>
+      <li>Supported fellow student innovators and promoted STEM education in schools and communities.</li>
+      <li>Participated in professional development masterclasses covering public speaking, teamwork and entrepreneurship.</li>
+    </ul>
+  </div>
+
+  <div class="entry">
+    <div class="entry-header">
+      <h3>Techten Planets — Student Trainee</h3>
+      <span class="date">2023 – 2026</span>
+    </div>
+
+    <div class="sub">Student Training Programme</div>
+
+    <ul>
+      <li>Commenced software development training in 2023 and continued learning during school vacations.</li>
+      <li>Received practical instruction in JavaScript, React Native and Expo.</li>
+      <li>Developed foundational experience in mobile application development and collaborative programming.</li>
+    </ul>
+  </div>
+
+  <div class="entry">
+    <div class="entry-header">
+      <h3>Independent Learning & Project Development</h3>
+      <span class="date">2023 – Present</span>
+    </div>
+
+    <ul>
+      <li>Developed additional technical skills through independent learning and hands-on software projects.</li>
+      <li>Applied programming knowledge to websites, booking platforms and database-driven applications.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+
+<section>
+  <h2>Education</h2>
+
+  <div class="entry">
+    <div class="entry-header">
+      <h3>Ghana Communication Technology University (GCTU)</h3>
+      <span class="date">Oct 2026 – Present</span>
+    </div>
+
+    <div class="sub">
+      Bachelor of Science (BSc) in Web Application Development — Level 100
+    </div>
+  </div>
+
+  <div class="entry">
+    <div class="entry-header">
+      <h3>Abomosu STEM Senior High School</h3>
+      <span class="date">Dec 2023 – Jun 2026</span>
+    </div>
+
+    <div class="sub">Engineering — STEM Programme</div>
+
+    <p>
+      Practical exposure to C++ programming, Arduino programming
+      and engineering projects.
+    </p>
+  </div>
+</section>
+
+<!-- TECHNICAL SKILLS -->
+
+<section>
+  <h2>Technical Skills</h2>
+
+  <div class="skills">
+
+    <div class="skill-label">Frontend</div>
+    <div>
+      HTML5, CSS3, JavaScript, React fundamentals,
+      Responsive Web Design
+    </div>
+
+    <div class="skill-label">Mobile</div>
+    <div>
+      React Native, Expo, React Navigation,
+      Offline-first Application Concepts
+    </div>
+
+    <div class="skill-label">Backend</div>
+    <div>
+      Node.js, Express.js, REST API Fundamentals,
+      Authentication Concepts
+    </div>
+
+    <div class="skill-label">Databases</div>
+    <div>
+      Supabase, PostgreSQL, Row Level Security (RLS),
+      MySQL, Firebase
+    </div>
+
+    <div class="skill-label">Engineering</div>
+    <div>C++ Fundamentals, Arduino Programming</div>
+
+    <div class="skill-label">Tools</div>
+    <div>
+      Git, GitHub, Vercel, Netlify, Expo Go, Web Audio API
+    </div>
+
+  </div>
+</section>
+
+<!-- SELECTED PROJECTS -->
+
+<section>
+  <h2>Selected Projects</h2>
+
+  <div class="project">
+    <h3>ClassHub — Class Resource Portal</h3>
+
+    <p>
+      Developed a student portal for accessing course materials,
+      past questions, announcements, timetables and student requests.
+      Implemented authentication, role-aware features, file storage
+      and database access policies.
+    </p>
+
+    <div class="stack">
+      Technologies: HTML, CSS, JavaScript, Supabase, PostgreSQL, Vercel
+    </div>
+  </div>
+
+  <div class="project">
+    <h3>Healthy Habits — Prenatal Wellness Application</h3>
+
+    <p>
+      Contributed to the development of a maternal wellness
+      application concept during the GSTEP 2023 challenge.
+      The team advanced to the finals and demonstrated the project
+      using Expo Go on mobile and Expo on the web.
+    </p>
+
+    <div class="stack">
+      Technologies: React Native, Expo, React Navigation
+    </div>
+  </div>
+
+  <div class="project">
+    <h3>Phil Tech — Business Booking Website</h3>
+
+    <p>
+      Developed a business website presenting service packages
+      and providing customers with a convenient WhatsApp enquiry
+      and booking experience.
+    </p>
+
+    <div class="stack">
+      Technologies: HTML, CSS, JavaScript
+    </div>
+  </div>
+
+  <div class="project">
+    <h3>Phil Jazzy — Drummer Portfolio</h3>
+
+    <p>
+      Developed a musician portfolio website featuring booking
+      information and interactive browser-based audio experiences.
+    </p>
+
+    <div class="stack">
+      Technologies: HTML, CSS, JavaScript, Web Audio API
+    </div>
+  </div>
+
+  <div class="project">
+    <h3>Kwamepapaa — Booking & Rental Website</h3>
+
+    <p>
+      Developed a booking and rental website with service
+      presentation, quotation calculation and WhatsApp enquiry
+      functionality.
+    </p>
+
+    <div class="stack">
+      Technologies: HTML, CSS, JavaScript
+    </div>
+  </div>
+
+  <div class="project">
+    <h3>Wedding Invitation GH — Digital Invitation Platform</h3>
+
+    <p>
+      Created digital wedding invitation experiences featuring
+      event information and guest-friendly planning details.
+    </p>
+
+    <div class="stack">
+      Technologies: HTML, CSS, JavaScript
+    </div>
+  </div>
+
+  <div class="project">
+    <h3>Adom Trombonist — Musician Website</h3>
+
+    <p>
+      Developed a musician portfolio website designed to introduce
+      the performer and provide visitors with a way to connect.
+    </p>
+
+    <div class="stack">
+      Technologies: HTML, CSS, JavaScript
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+
+<section>
+  <h2>Achievements & Professional Development</h2>
+
+  <ul>
+    <li>
+      <strong>GSTEP 2023 Finalist:</strong>
+      Member of the Healthy Habits project team, which advanced
+      to the final stage and demonstrated its application.
+    </li>
+
+    <li>
+      <strong>GSTEP Youth Ambassador:</strong>
+      Selected and inducted into the 2025 Year 4 Youth Ambassadors
+      cohort, representing the Eastern Region.
+    </li>
+
+    <li>
+      <strong>Communications Coordinator:</strong>
+      Served on the GSTEP Youth Steering Group, supporting
+      regional communications and STEM outreach.
+    </li>
+
+    <li>
+      <strong>Professional Development:</strong>
+      Participated in masterclasses on public speaking,
+      teamwork and entrepreneurship.
+    </li>
+  </ul>
+</section>
+
+<!-- REFERENCES -->
+
+<section>
+  <h2>References</h2>
+
+  <div class="reference">
+    <strong>Techten Planets</strong>
+    <span>Contact: 0596905337</span>
+  </div>
+</section>
+
+<footer>
+  Curriculum Vitae — Philemon Osae-Hienno Kodua
+</footer>
+
+</main>
 
 </body>
 </html>
