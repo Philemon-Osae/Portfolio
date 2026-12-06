@@ -2,195 +2,1699 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Professional CV of Philemon Osae-Hienno Kodua">
-<title>CV | Philemon Osae-Hienno Kodua</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="David Adjei Plumbing Services offers professional plumbing, leak repairs, bathroom installations, water heaters and pump services across Accra, Ghana.">
+
+  <meta name="theme-color" content="#071b33">
+
+  <title>David Adjei | Professional Plumbing Services in Accra</title>
+
+  <style>
+    /* =================================
+       1. DESIGN SYSTEM
+    ================================= */
+
+    :root {
+      --primary: #0878d1;
+      --primary-dark: #0562ae;
+      --navy: #071b33;
+      --navy-light: #102b49;
+      --accent: #28b8f2;
+      --white: #ffffff;
+      --background: #f5f8fc;
+      --surface: #ffffff;
+      --text: #18283a;
+      --muted: #68788b;
+      --border: #e5ebf2;
+      --success: #16a66a;
+
+      --shadow:
+        0 12px 35px rgba(7, 27, 51, 0.07);
+
+      --radius: 16px;
+      --container: 1160px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 85px;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--background);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button,
+    select {
+      font: inherit;
+    }
+
+    button,
+    a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: min(92%, var(--container));
+      margin: auto;
+    }
+
+    .section {
+      padding: 85px 0;
+    }
+
+    .section-heading {
+      text-align: center;
+      max-width: 650px;
+      margin: 0 auto 45px;
+    }
+
+    .section-label {
+      color: var(--primary);
+      text-transform: uppercase;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 2px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(27px, 4vw, 39px);
+      line-height: 1.2;
+      margin: 12px 0;
+      color: var(--navy);
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    /* =================================
+       2. NAVIGATION
+    ================================= */
+
+    .navbar {
+      background: var(--navy);
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 3px 15px rgba(0,0,0,.12);
+    }
+
+    .nav-content {
+      min-height: 76px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .brand-icon {
+      width: 43px;
+      height: 43px;
+      background: var(--primary);
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 23px;
+    }
+
+    .brand h2 {
+      font-size: 17px;
+      line-height: 1.2;
+    }
+
+    .brand small {
+      display: block;
+      color: #a9c2dc;
+      font-size: 11px;
+      margin-top: 4px;
+      letter-spacing: 1px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 600;
+      color: #d9e6f3;
+      transition: .25s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .nav-cta {
+      background: var(--primary);
+      color: white !important;
+      padding: 11px 19px;
+      border-radius: 8px;
+    }
+
+    .nav-cta:hover {
+      background: var(--primary-dark);
+    }
+
+    .menu-toggle {
+      display: none;
+      border: 0;
+      background: transparent;
+      color: white;
+      font-size: 27px;
+      cursor: pointer;
+    }
+
+    /* =================================
+       3. HERO
+    ================================= */
+
+    .hero {
+      background:
+        radial-gradient(
+          circle at 85% 20%,
+          rgba(40,184,242,.17),
+          transparent 30%
+        ),
+        linear-gradient(120deg, #071b33, #10365d);
+
+      color: white;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero-content {
+      min-height: 590px;
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      align-items: center;
+      gap: 55px;
+      padding-top: 65px;
+      padding-bottom: 65px;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,.1);
+      border: 1px solid rgba(255,255,255,.15);
+      padding: 9px 15px;
+      border-radius: 30px;
+      color: #bdeaff;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .hero h1 {
+      font-size: clamp(38px, 5.3vw, 62px);
+      line-height: 1.12;
+      letter-spacing: -1.8px;
+      margin: 24px 0;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .hero-description {
+      color: #c2d1e0;
+      font-size: 16px;
+      max-width: 530px;
+      line-height: 1.9;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 13px;
+      margin-top: 30px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 14px 22px;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 700;
+      transition: .25s;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      border-color: rgba(255,255,255,.4);
+      color: white;
+    }
+
+    .btn-outline:hover {
+      background: white;
+      color: var(--navy);
+    }
+
+    .hero-visual {
+      position: relative;
+    }
+
+    .hero-image {
+      width: 100%;
+      height: 410px;
+      object-fit: cover;
+      border-radius: 22px;
+      border: 5px solid rgba(255,255,255,.12);
+      box-shadow: 0 25px 60px rgba(0,0,0,.25);
+      background: #193d60;
+    }
+
+    .hero-floating-card {
+      position: absolute;
+      bottom: 25px;
+      left: -30px;
+      background: white;
+      color: var(--text);
+      padding: 17px 21px;
+      border-radius: 13px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-floating-card strong {
+      display: block;
+      font-size: 20px;
+      color: var(--navy);
+    }
+
+    .hero-floating-card small {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* =================================
+       4. TRUST BAR
+    ================================= */
+
+    .trust-bar {
+      background: white;
+      box-shadow: var(--shadow);
+      position: relative;
+      z-index: 2;
+    }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 27px 0;
+      gap: 20px;
+    }
+
+    .trust-item {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 13px;
+      border-right: 1px solid var(--border);
+    }
+
+    .trust-item:last-child {
+      border: none;
+    }
+
+    .trust-icon {
+      font-size: 25px;
+    }
+
+    .trust-item strong {
+      display: block;
+      font-size: 14px;
+      color: var(--navy);
+    }
+
+    .trust-item small {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    /* =================================
+       5. SERVICES
+    ================================= */
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 27px;
+      transition: .3s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-7px);
+      box-shadow: var(--shadow);
+      border-color: #b8dafa;
+    }
+
+    .service-icon {
+      width: 58px;
+      height: 58px;
+      display: grid;
+      place-items: center;
+      background: #e9f5ff;
+      border-radius: 14px;
+      font-size: 27px;
+      margin-bottom: 20px;
+    }
+
+    .service-card h3 {
+      font-size: 17px;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .service-card p {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .service-link {
+      display: inline-block;
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 700;
+      margin-top: 17px;
+    }
+
+    /* =================================
+       6. ABOUT
+    ================================= */
+
+    .about {
+      background: white;
+    }
+
+    .about-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 65px;
+      align-items: center;
+    }
+
+    .about-visual {
+      position: relative;
+    }
+
+    .about-visual img {
+      width: 100%;
+      height: 430px;
+      object-fit: cover;
+      border-radius: 20px;
+      background: #e9f5ff;
+    }
+
+    .about-content h2 {
+      color: var(--navy);
+      font-size: clamp(29px, 4vw, 40px);
+      line-height: 1.2;
+      margin: 14px 0 18px;
+    }
+
+    .about-content p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 17px;
+    }
+
+    .check-list {
+      list-style: none;
+      display: grid;
+      gap: 13px;
+      margin: 24px 0;
+    }
+
+    .check-list li {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .check-list li span {
+      color: var(--success);
+      margin-right: 9px;
+    }
+
+    /* =================================
+       7. PRICE ESTIMATOR
+    ================================= */
+
+    .estimator-section {
+      background: #edf5fc;
+    }
+
+    .estimator {
+      max-width: 760px;
+      margin: auto;
+      background: white;
+      padding: 35px;
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .estimator h3 {
+      font-size: 23px;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .estimator-intro {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 24px;
+    }
+
+    .form-group {
+      margin-bottom: 19px;
+    }
+
+    .form-group label {
+      display: block;
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .form-group select {
+      width: 100%;
+      padding: 14px;
+      background: #fafcff;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      outline: none;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .form-group select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(8,120,209,.1);
+    }
+
+    .estimate-result {
+      display: none;
+      background: #eaf8f0;
+      border: 1px solid #c8ebd7;
+      border-radius: 12px;
+      padding: 20px;
+      margin-top: 20px;
+    }
+
+    .estimate-result h4 {
+      color: #137746;
+      font-size: 14px;
+    }
+
+    .estimate-price {
+      font-size: 27px;
+      font-weight: 800;
+      color: #12683f;
+      margin: 7px 0;
+    }
+
+    .estimate-result p {
+      font-size: 12px;
+      color: #547464;
+    }
+
+    .estimate-whatsapp {
+      margin-top: 16px;
+      width: 100%;
+    }
+
+    .full-width {
+      width: 100%;
+    }
+
+    /* =================================
+       8. WHY CHOOSE US
+    ================================= */
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .why-card {
+      text-align: center;
+      padding: 25px 15px;
+    }
+
+    .why-card span {
+      font-size: 32px;
+    }
+
+    .why-card h3 {
+      font-size: 15px;
+      color: var(--navy);
+      margin: 13px 0 7px;
+    }
+
+    .why-card p {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* =================================
+       9. TESTIMONIALS
+    ================================= */
+
+    .reviews {
+      background: white;
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .review-card {
+      padding: 25px;
+      background: #f8fafd;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+    }
+
+    .stars {
+      color: #f3ad27;
+      letter-spacing: 3px;
+      margin-bottom: 13px;
+    }
+
+    .review-card p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.9;
+      margin-bottom: 20px;
+    }
+
+    .reviewer {
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .reviewer small {
+      display: block;
+      font-weight: 400;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    /* =================================
+       10. CONTACT CTA
+    ================================= */
+
+    .contact-section {
+      background:
+        linear-gradient(120deg, #071b33, #104d7e);
+      color: white;
+      text-align: center;
+      padding: 75px 20px;
+    }
+
+    .contact-section h2 {
+      font-size: clamp(28px, 4vw, 42px);
+      margin-bottom: 12px;
+    }
+
+    .contact-section p {
+      color: #c5d9eb;
+      font-size: 14px;
+      margin-bottom: 25px;
+    }
+
+    .contact-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 13px;
+    }
+
+    /* =================================
+       11. FOOTER
+    ================================= */
+
+    footer {
+      background: #041426;
+      color: #aabbd0;
+      padding: 35px 0;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    footer strong {
+      color: white;
+    }
+
+    footer p {
+      font-size: 12px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      font-size: 12px;
+      transition: .2s;
+    }
+
+    .footer-links a:hover {
+      color: white;
+    }
+
+    /* =================================
+       12. WHATSAPP FLOATING BUTTON
+    ================================= */
+
+    .floating-whatsapp {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: #25d366;
+      color: white;
+      display: grid;
+      place-items: center;
+      font-size: 27px;
+      box-shadow: 0 5px 20px rgba(0,0,0,.2);
+      z-index: 999;
+      transition: .25s;
+    }
+
+    .floating-whatsapp:hover {
+      transform: scale(1.08);
+    }
+
+    /* =================================
+       13. ANIMATIONS
+    ================================= */
+
+    .reveal {
+      animation: fadeUp .7s ease both;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* =================================
+       14. RESPONSIVE DESIGN
+    ================================= */
+
+    @media (max-width: 850px) {
+
+      .nav-links {
+        gap: 15px;
+      }
+
+      .hero-content {
+        gap: 30px;
+      }
+
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .why-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .about-content {
+        gap: 35px;
+      }
+    }
+
+    @media (max-width: 650px) {
+
+      .section {
+        padding: 65px 0;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-content {
+        min-height: 68px;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        width: 100%;
+        background: var(--navy);
+        padding: 20px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 17px;
+        border-top: 1px solid rgba(255,255,255,.1);
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .nav-links a {
+        display: block;
+        padding: 7px;
+      }
+
+      .hero-content {
+        grid-template-columns: 1fr;
+        padding-top: 60px;
+        padding-bottom: 55px;
+      }
+
+      .hero h1 {
+        font-size: 43px;
+      }
+
+      .hero-visual {
+        margin: 10px 0 0;
+      }
+
+      .hero-image {
+        height: 310px;
+      }
+
+      .hero-floating-card {
+        left: 12px;
+        bottom: 12px;
+      }
+
+      .trust-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .trust-item {
+        justify-content: flex-start;
+        border: none;
+        padding-left: 15px;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-content {
+        grid-template-columns: 1fr;
+      }
+
+      .about-visual img {
+        height: 300px;
+      }
+
+      .estimator {
+        padding: 23px 18px;
+      }
+
+      .reviews-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .why-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-content {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .contact-actions {
+        flex-direction: column;
+      }
+
+      .contact-actions .btn {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+    }
+
+  </style>
 </head>
 
 <body>
-<main class="cv">
 
-<header class="header">
-    <h1>Philemon Osae-Hienno Kodua</h1>
-    <p class="headline">EMERGING FULL-STACK DEVELOPER | WEB & MOBILE APPLICATIONS</p>
-    <div class="contact">
-        <span>Accra, Ghana</span>
-        <span>+233 20 683 4470</span>
-        <span>philemonosae1@gmail.com</span>
+  <!-- NAVIGATION -->
+
+  <nav class="navbar">
+    <div class="container nav-content">
+
+      <a href="#home" class="brand">
+        <div class="brand-icon">🔧</div>
+
+        <div>
+          <h2>DAVID ADJEI</h2>
+          <small>PLUMBING SERVICES</small>
+        </div>
+      </a>
+
+      <button
+        class="menu-toggle"
+        id="menuToggle"
+        aria-label="Toggle navigation"
+        aria-expanded="false"
+        aria-controls="navLinks"
+      >
+        ☰
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#estimator">Price Estimate</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li>
+          <a href="#contact" class="nav-cta">Contact David</a>
+        </li>
+      </ul>
+
     </div>
-</header>
+  </nav>
 
-<section>
-<h2>Professional Summary</h2>
-<p>
-BSc Web Application Development student at Ghana Communication Technology
-University (GCTU), with hands-on experience building responsive websites,
-booking platforms and database-driven applications. Develops with HTML,
-CSS, JavaScript, React Native, Node.js and Supabase. Building practical
-skills through software development training, internships and independent
-projects. Also served as an Eastern Region Youth Ambassador and
-Communications Coordinator with the GSTEP Youth Steering Group.
-Interested in software engineering, problem-solving and accessible
-user experiences.
-</p>
-</section>
 
-<section>
-<h2>Professional Experience & Leadership</h2>
+  <!-- HERO -->
 
-<div class="entry">
-<div class="entry-heading">
-<h3>Techten Planets — Software Development Intern</h3>
-<span>2026 – Present</span>
-</div>
-<p class="sub">Accra, Ghana</p>
-<ul>
-<li>Progressed into a software development internship after participating in the organisation's student training programme.</li>
-<li>Continuing to develop practical software skills through exposure to development workflows and application projects.</li>
-</ul>
-</div>
+  <section class="hero" id="home">
 
-<div class="entry">
-<div class="entry-heading">
-<h3>GSTEP Youth Steering Group — Eastern Region Youth Ambassador & Communications Coordinator</h3>
-<span>2025</span>
-</div>
-<p class="sub">GSTEP Year 4 Youth Ambassadors Cohort</p>
-<ul>
-<li>Inducted in Koforidua as an Eastern Region representative in the 2025 Youth Ambassadors cohort.</li>
-<li>Supported regional communications and STEM outreach activities.</li>
-<li>Participated in professional development masterclasses covering public speaking, teamwork and entrepreneurship.</li>
-</ul>
-</div>
+    <div class="container hero-content">
 
-<div class="entry">
-<div class="entry-heading">
-<h3>Techten Planets — Student Trainee</h3>
-<span>2023 – 2026</span>
-</div>
-<p class="sub">Student Training Programme</p>
-<ul>
-<li>Commenced software development training in 2023 and continued learning during school vacations.</li>
-<li>Received practical instruction in JavaScript, React Native and Expo.</li>
-<li>Developed foundational mobile application development skills.</li>
-</ul>
-</div>
+      <div class="reveal">
 
-<div class="entry">
-<div class="entry-heading">
-<h3>Independent Learning & Project Development</h3>
-<span>2023 – Present</span>
-</div>
-<ul>
-<li>Developed technical skills through independent learning and hands-on software projects.</li>
-<li>Applied programming knowledge to websites, booking platforms and database-driven applications.</li>
-</ul>
-</div>
-</section>
+        <span class="hero-tag">
+          ✓ PROFESSIONAL PLUMBING SERVICES IN ACCRA
+        </span>
 
-<section>
-<h2>Education</h2>
+        <h1>
+          Reliable Plumbing.
+          <span>Quality You Can Trust.</span>
+        </h1>
 
-<div class="entry">
-<div class="entry-heading">
-<h3>Ghana Communication Technology University (GCTU)</h3>
-<span>Oct 2026 – Present</span>
-</div>
-<p class="sub">Bachelor of Science (BSc) in Web Application Development — Level 100</p>
-</div>
+        <p class="hero-description">
+          From emergency leak repairs to complete plumbing
+          installations, David Adjei delivers dependable,
+          clean and affordable plumbing solutions for homes,
+          offices and commercial properties.
+        </p>
 
-<div class="entry">
-<div class="entry-heading">
-<h3>Abomosu STEM Senior High School</h3>
-<span>Dec 2023 – Jun 2026</span>
-</div>
-<p class="sub">Engineering — STEM Programme</p>
-<p>Practical exposure to C++ programming, Arduino programming and engineering projects.</p>
-</div>
-</section>
+        <div class="hero-actions">
 
-<section>
-<h2>Technical Skills</h2>
-<div class="skills">
-<div><strong>Frontend</strong><p>HTML5, CSS3, JavaScript, React fundamentals, Responsive Web Design</p></div>
-<div><strong>Mobile</strong><p>React Native, Expo, React Navigation, Offline-first Application Concepts</p></div>
-<div><strong>Backend</strong><p>Node.js, Express.js, REST API Fundamentals, Authentication Concepts</p></div>
-<div><strong>Databases</strong><p>Supabase, PostgreSQL, Row Level Security (RLS), MySQL, Firebase</p></div>
-<div><strong>Engineering</strong><p>C++ Fundamentals, Arduino Programming</p></div>
-<div><strong>Tools</strong><p>Git, GitHub, Vercel, Netlify, Expo Go, Web Audio API</p></div>
-</div>
-</section>
+          <a
+            href="https://wa.me/233550000000"
+            class="btn btn-primary"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            💬 Request a Plumber
+          </a>
 
-<section>
-<h2>Selected Projects</h2>
+          <a href="#services" class="btn btn-outline">
+            Explore Services →
+          </a>
 
-<div class="project">
-<h3>ClassHub — Class Resource Portal</h3>
-<p>Built a student portal for accessing course materials, past questions, announcements, timetables and student requests. Implemented authentication, file storage and database access policies.</p>
-<p class="stack">Technologies: HTML, CSS, JavaScript, Supabase, PostgreSQL, Vercel</p>
-</div>
+        </div>
 
-<div class="project">
-<h3>Healthy Habits — Prenatal Wellness Application</h3>
-<p>Contributed to a maternal wellness application concept during the GSTEP 2023 challenge. The team advanced to the finals and demonstrated the project using Expo Go on mobile and Expo on the web.</p>
-<p class="stack">Technologies: React Native, Expo, React Navigation</p>
-</div>
+      </div>
 
-<div class="project">
-<h3>Phil Tech — Business Booking Website</h3>
-<p>Developed a business website presenting service packages and providing customers with a WhatsApp enquiry and booking experience.</p>
-<p class="stack">Technologies: HTML, CSS, JavaScript</p>
-</div>
+      <div class="hero-visual">
 
-<div class="project">
-<h3>Phil Jazzy — Drummer Portfolio</h3>
-<p>Developed a musician portfolio website featuring booking information and interactive browser-based audio experiences.</p>
-<p class="stack">Technologies: HTML, CSS, JavaScript, Web Audio API</p>
-</div>
+        <img
+          src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=1000&q=85"
+          alt="Professional plumbing technician at work"
+          class="hero-image"
+        >
 
-<div class="project">
-<h3>Kwamepapaa — Booking & Rental Website</h3>
-<p>Developed a booking and rental website with service presentation, quotation calculation and WhatsApp enquiry functionality.</p>
-<p class="stack">Technologies: HTML, CSS, JavaScript</p>
-</div>
+        <div class="hero-floating-card">
+          <strong>5+ Years</strong>
+          <small>Professional Experience</small>
+        </div>
 
-<div class="project">
-<h3>Wedding Invitation GH — Digital Invitation Platform</h3>
-<p>Created digital wedding invitation experiences featuring event information and guest-friendly planning details.</p>
-<p class="stack">Technologies: HTML, CSS, JavaScript</p>
-</div>
+      </div>
 
-<div class="project">
-<h3>Adom Trombonist — Musician Website</h3>
-<p>Developed a musician portfolio website introducing the performer and providing visitors with a way to connect.</p>
-<p class="stack">Technologies: HTML, CSS, JavaScript</p>
-</div>
-</section>
+    </div>
 
-<section>
-<h2>Achievements & Professional Development</h2>
-<ul>
-<li><strong>GSTEP 2023 Finalist:</strong> Member of the Healthy Habits project team, which advanced to the final stage and demonstrated its application.</li>
-<li><strong>GSTEP Youth Ambassador:</strong> Selected and inducted into the 2025 Year 4 Youth Ambassadors cohort, representing the Eastern Region.</li>
-<li><strong>Communications Coordinator:</strong> Served on the GSTEP Youth Steering Group, supporting regional communications and STEM outreach.</li>
-<li><strong>Professional Development:</strong> Participated in masterclasses on public speaking, teamwork and entrepreneurship.</li>
-</ul>
-</section>
+  </section>
 
-<section>
-<h2>References</h2>
-<div class="reference">
-<strong>Techten Planets</strong>
-<p>Contact: 0596905337</p>
-</div>
-</section>
 
-<footer>
-CURRICULUM VITAE | PHILEMON OSAE-HIENNO KODUA
-</footer>
+  <!-- TRUST BAR -->
 
-</main>
+  <section class="trust-bar">
+
+    <div class="container trust-grid">
+
+      <div class="trust-item">
+        <span class="trust-icon">🏆</span>
+        <div>
+          <strong>5+ Years Experience</strong>
+          <small>Practical plumbing expertise</small>
+        </div>
+      </div>
+
+      <div class="trust-item">
+        <span class="trust-icon">📍</span>
+        <div>
+          <strong>Accra & Surrounding Areas</strong>
+          <small>Convenient service coverage</small>
+        </div>
+      </div>
+
+      <div class="trust-item">
+        <span class="trust-icon">🛠️</span>
+        <div>
+          <strong>Multiple Plumbing Services</strong>
+          <small>Residential and commercial</small>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- SERVICES -->
+
+  <section class="section" id="services">
+
+    <div class="container">
+
+      <div class="section-heading">
+
+        <span class="section-label">WHAT WE DO</span>
+
+        <h2>Professional Plumbing Services</h2>
+
+        <p>
+          Complete plumbing solutions designed to keep
+          your home and business running smoothly.
+        </p>
+
+      </div>
+
+
+      <div class="services-grid">
+
+        <article class="service-card">
+
+          <div class="service-icon">💧</div>
+
+          <h3>Leak Detection & Repair</h3>
+
+          <p>
+            Repair of leaking pipes, damaged fittings,
+            hidden leaks and burst water pipes.
+          </p>
+
+          <a href="#contact" class="service-link">
+            Request Service →
+          </a>
+
+        </article>
+
+
+        <article class="service-card">
+
+          <div class="service-icon">🚽</div>
+
+          <h3>WC & Bathroom Installation</h3>
+
+          <p>
+            Professional toilet, shower, washbasin
+            and bathroom fixture installations.
+          </p>
+
+          <a href="#contact" class="service-link">
+            Request Service →
+          </a>
+
+        </article>
+
+
+        <article class="service-card">
+
+          <div class="service-icon">🔥</div>
+
+          <h3>Water Heater Services</h3>
+
+          <p>
+            Installation, maintenance and repair
+            of domestic water heating systems.
+          </p>
+
+          <a href="#contact" class="service-link">
+            Request Service →
+          </a>
+
+        </article>
+
+
+        <article class="service-card">
+
+          <div class="service-icon">🚰</div>
+
+          <h3>Borehole & Water Pumps</h3>
+
+          <p>
+            Water pump installation, polytank
+            connections and water supply systems.
+          </p>
+
+          <a href="#contact" class="service-link">
+            Request Service →
+          </a>
+
+        </article>
+
+
+        <article class="service-card">
+
+          <div class="service-icon">🏠</div>
+
+          <h3>Complete House Plumbing</h3>
+
+          <p>
+            Plumbing installations for new buildings,
+            renovations and residential properties.
+          </p>
+
+          <a href="#contact" class="service-link">
+            Request Service →
+          </a>
+
+        </article>
+
+
+        <article class="service-card">
+
+          <div class="service-icon">🛠️</div>
+
+          <h3>Blocked Pipes & Drainage</h3>
+
+          <p>
+            Drain cleaning, blocked pipe repairs
+            and general drainage maintenance.
+          </p>
+
+          <a href="#contact" class="service-link">
+            Request Service →
+          </a>
+
+        </article>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ABOUT -->
+
+  <section class="section about" id="about">
+
+    <div class="container about-content">
+
+      <div class="about-visual">
+
+        <img
+          src="https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?auto=format&fit=crop&w=1000&q=85"
+          alt="Plumbing tools and professional plumbing work"
+          loading="lazy"
+        >
+
+      </div>
+
+
+      <div>
+
+        <span class="section-label">ABOUT DAVID ADJEI</span>
+
+        <h2>
+          Your Trusted Plumbing Partner in Accra
+        </h2>
+
+        <p>
+          David Adjei provides plumbing services for
+          homeowners, landlords, businesses, offices
+          and property developers across Accra.
+        </p>
+
+        <p>
+          Every project receives attention to detail,
+          practical solutions and a commitment to
+          delivering quality workmanship.
+        </p>
+
+        <ul class="check-list">
+
+          <li><span>✓</span> Residential plumbing services</li>
+
+          <li><span>✓</span> Commercial plumbing installations</li>
+
+          <li><span>✓</span> Affordable service estimates</li>
+
+          <li><span>✓</span> Clean and professional workmanship</li>
+
+        </ul>
+
+        <a href="#contact" class="btn btn-primary">
+          Work With David →
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- PRICE ESTIMATOR -->
+
+  <section class="section estimator-section" id="estimator">
+
+    <div class="container">
+
+      <div class="section-heading">
+
+        <span class="section-label">TRANSPARENT PRICING</span>
+
+        <h2>Get a Quick Price Estimate</h2>
+
+        <p>
+          Select your plumbing requirement and location
+          to receive an estimated service price.
+        </p>
+
+      </div>
+
+
+      <div class="estimator">
+
+        <h3>Plumbing Cost Calculator</h3>
+
+        <p class="estimator-intro">
+          Get an indicative price before contacting David.
+        </p>
+
+
+        <div class="form-group">
+
+          <label for="job">What service do you need?</label>
+
+          <select id="job">
+
+            <option value="150">
+              Fix Leaking Pipe — From GH₵150
+            </option>
+
+            <option value="350">
+              Install WC / Toilet — From GH₵350
+            </option>
+
+            <option value="300">
+              Install Water Heater — From GH₵300
+            </option>
+
+            <option value="500">
+              Full Bathroom Piping — From GH₵500
+            </option>
+
+            <option value="800">
+              Borehole + Pump Setup — From GH₵800
+            </option>
+
+          </select>
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label for="area">Where are you located?</label>
+
+          <select id="area">
+
+            <option value="0">
+              Dansoman / Kaneshie / Lapaz — GH₵0
+            </option>
+
+            <option value="50">
+              East Legon / Spintex — GH₵50
+            </option>
+
+            <option value="80">
+              Kasoa / Weija — GH₵80
+            </option>
+
+          </select>
+
+        </div>
+
+
+        <button
+          class="btn btn-primary full-width"
+          id="calculateBtn"
+          type="button"
+        >
+          Calculate My Estimate →
+        </button>
+
+
+        <div class="estimate-result" id="result" aria-live="polite">
+
+          <h4>Your Estimated Budget</h4>
+
+          <div class="estimate-price" id="estimatePrice">
+            GH₵0 – GH₵0
+          </div>
+
+          <p>
+            This is an indicative estimate, not a final quotation.
+            Final pricing depends on inspection, materials
+            and the actual work required.
+          </p>
+
+          <a
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            id="estimateWhatsApp"
+            class="btn btn-primary estimate-whatsapp"
+          >
+            💬 Send Estimate to David
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- WHY CHOOSE US -->
+
+  <section class="section">
+
+    <div class="container">
+
+      <div class="section-heading">
+
+        <span class="section-label">THE DAVID ADJEI DIFFERENCE</span>
+
+        <h2>Why Choose Our Services?</h2>
+
+        <p>
+          We believe good plumbing is about more than
+          fixing pipes. It is about reliability and trust.
+        </p>
+
+      </div>
+
+
+      <div class="why-grid">
+
+        <div class="why-card">
+          <span>⚡</span>
+          <h3>Prompt Response</h3>
+          <p>Quick communication and service arrangements.</p>
+        </div>
+
+        <div class="why-card">
+          <span>💰</span>
+          <h3>Affordable Pricing</h3>
+          <p>Practical solutions with clear estimates.</p>
+        </div>
+
+        <div class="why-card">
+          <span>🧰</span>
+          <h3>Quality Work</h3>
+          <p>Attention to detail and proper workmanship.</p>
+        </div>
+
+        <div class="why-card">
+          <span>🤝</span>
+          <h3>Customer Care</h3>
+          <p>Professional communication and service.</p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- CUSTOMER REVIEWS -->
+
+  <section class="section reviews" id="reviews">
+
+    <div class="container">
+
+      <div class="section-heading">
+
+        <span class="section-label">CUSTOMER FEEDBACK</span>
+
+        <h2>What Customers Say</h2>
+
+        <p>
+          Customer experiences and feedback matter
+          in building lasting professional relationships.
+        </p>
+
+      </div>
+
+
+      <div class="reviews-grid">
+
+        <article class="review-card">
+
+          <div class="stars">★★★★★</div>
+
+          <p>
+            "David fixed our hidden leak in one hour.
+            Very neat work."
+          </p>
+
+          <div class="reviewer">
+            Ama
+            <small>Dansoman</small>
+          </div>
+
+        </article>
+
+
+        <article class="review-card">
+
+          <div class="stars">★★★★★</div>
+
+          <p>
+            "He installed three water heaters for
+            our hostel. Professional."
+          </p>
+
+          <div class="reviewer">
+            Mr. Mensah
+            <small>Lapaz</small>
+          </div>
+
+        </article>
+
+
+        <article class="review-card">
+
+          <div class="stars">★★★★★</div>
+
+          <p>
+            "Affordable and honest. I recommend him."
+          </p>
+
+          <div class="reviewer">
+            Kofi
+            <small>Kaneshie</small>
+          </div>
+
+        </article>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- CONTACT -->
+
+  <section class="contact-section" id="contact">
+
+    <div class="container">
+
+      <h2>Need a Reliable Plumber?</h2>
+
+      <p>
+        Let's discuss your plumbing needs.
+        Contact David Adjei today.
+      </p>
+
+      <div class="contact-actions">
+
+        <a
+          href="https://wa.me/233550000000"
+          class="btn btn-primary"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          💬 WhatsApp David
+        </a>
+
+        <a
+          href="tel:+233550000000"
+          class="btn btn-outline"
+        >
+          📞 Call David
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <div class="container footer-content">
+
+      <div>
+        <strong>DAVID ADJEI PLUMBING SERVICES</strong>
+
+        <p>Professional Plumbing Solutions • Accra, Ghana</p>
+
+        <p>© <span id="year"></span> David Adjei. All rights reserved.</p>
+      </div>
+
+
+      <div class="footer-links">
+
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+
+      </div>
+
+    </div>
+
+  </footer>
+
+
+  <!-- FLOATING WHATSAPP -->
+
+  <a
+    href="https://wa.me/233550000000?text=Hello%20David,%20I%20need%20your%20plumbing%20services."
+    class="floating-whatsapp"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Chat with David on WhatsApp"
+  >
+    ☎
+  </a>
+
+
+  <!-- JAVASCRIPT -->
+
+  <script>
+
+    // =================================
+    // MOBILE NAVIGATION
+    // =================================
+
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", () => {
+
+      const isOpen = navLinks.classList.toggle("active");
+
+      menuToggle.setAttribute("aria-expanded", isOpen);
+
+      menuToggle.textContent = isOpen ? "✕" : "☰";
+
+    });
+
+
+    // Close menu after selecting a link
+
+    document.querySelectorAll("#navLinks a").forEach(link => {
+
+      link.addEventListener("click", () => {
+
+        navLinks.classList.remove("active");
+
+        menuToggle.setAttribute("aria-expanded", "false");
+
+        menuToggle.textContent = "☰";
+
+      });
+
+    });
+
+
+    // =================================
+    // PRICE ESTIMATOR
+    // =================================
+
+    const jobSelect = document.getElementById("job");
+    const areaSelect = document.getElementById("area");
+
+    const result = document.getElementById("result");
+    const estimatePrice = document.getElementById("estimatePrice");
+    const estimateWhatsApp = document.getElementById("estimateWhatsApp");
+
+    const calculateBtn = document.getElementById("calculateBtn");
+
+    calculateBtn.addEventListener("click", calculateEstimate);
+
+
+    function calculateEstimate() {
+
+      const jobPrice = Number(jobSelect.value);
+      const transport = Number(areaSelect.value);
+
+      const total = jobPrice + transport;
+      const maximum = total + 150;
+
+      estimatePrice.textContent =
+        `GH₵${total.toLocaleString("en-GH")} – GH₵${maximum.toLocaleString("en-GH")}`;
+
+      result.style.display = "block";
+
+      const service = jobSelect.options[jobSelect.selectedIndex].text;
+      const location = areaSelect.options[areaSelect.selectedIndex].text;
+
+      const message =
+        `Hello David, I found your website and need your plumbing services.\n\n` +
+        `Service: ${service}\n` +
+        `Location: ${location}\n` +
+        `Estimated budget: GH₵${total} - GH₵${maximum}\n\n` +
+        `Please contact me for an inspection and final quotation.`;
+
+      estimateWhatsApp.href =
+        `https://wa.me/233550000000?text=${encodeURIComponent(message)}`;
+
+      result.scrollIntoView({
+        behavior: "smooth",
+        block: "nearest"
+      });
+
+    }
+
+
+    // =================================
+    // CURRENT YEAR
+    // =================================
+
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+
+
+  </script>
+
 </body>
 </html>
