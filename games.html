@@ -1,32 +1,95 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>Phone Locked</title>
+<title>Music Premium - Kat Slater</title>
 <style>
-body { background: black; color: white; font-family: Arial; text-align: center; margin:0; }
-.lock { margin-top: 80px; }
-h1 { font-size: 50px; }
-button { background: #ff5a1f; color: white; border: none; padding: 18px; border-radius: 20px; font-size: 20px; width: 80%; margin-top: 20px; }
-.popup { display:none; background: white; color: black; width: 85%; margin: 20px auto; padding: 20px; border-radius: 20px; }
+body { background:#1a1a1a; font-family: Arial; margin:0; display:flex; justify-content:center; }
+.phone { width:360px; background: linear-gradient(#e8a87c, #b5654a); min-height: 640px; color:white; padding:20px; position:relative; }
+.top { display:flex; justify-content:space-between; font-size:12px; }
+.artist { font-size:28px; margin-top:40px; }
+.headphone { font-size:80px; text-align:center; margin:20px; }
+.song { font-size:22px; font-weight:bold; }
+.sub { opacity:0.8; }
+.progress { background:rgba(255,255,255,0.3); height:5px; border-radius:10px; margin:20px 0; }
+.bar { background:white; width:30%; height:5px; border-radius:10px; }
+.controls { display:flex; justify-content:space-around; align-items:center; font-size:35px; margin-top:20px; }
+.controls button { background:none; border:none; color:white; font-size:30px; cursor:pointer; }
+.exit { position:absolute; top:20px; right:20px; background:rgba(0,0,0,0.3); border:none; color:white; padding:8px 12px; border-radius:20px; cursor:pointer; }
+.popup { display:none; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); background:white; color:black; width:85%; padding:25px; border-radius:20px; text-align:center; z-index:99; box-shadow:0 0 30px black; }
+.popup h1 { font-size:50px; margin:10px; }
+.popup button { background:#ff5a1f; color:white; border:none; padding:15px; width:100%; border-radius:15px; font-size:18px; margin-top:10px; cursor:pointer; }
 </style>
 </head>
 <body>
-<div class="lock">
-  <div style="font-size:80px;">🔒</div>
-  <h1>12:00</h1>
-  <p>Your phone is LOCKED</p>
-  <p>To unlock, subscribe to Unlock Pro</p>
-  <button onclick="showPay()">Unlock Phone - $9.99/week</button>
 
-  <div class="popup" id="pay">
-    <h2>Unlock Pro</h2>
-    <h1>$9.99 /week</h1>
-    <button onclick="alert('LOL! Na prank! Your phone no lock 😂')">Subscribe to Unlock</button>
-    <p onclick="alert('No free unlock oo! Pay first 😂')" style="margin-top:15px;">Try Face ID ❌</p>
+<div class="phone">
+  <div class="top"><span>MUSIC PREMIUM</span><span>EXIT APP</span></div>
+  <button class="exit" onclick="showPay('EXIT APP')">EXIT APP</button>
+
+  <div class="artist">Kat Slater</div>
+  <div class="headphone">🎧</div>
+  <div style="text-align:center; letter-spacing:3px;">MUSIC PREMIUM</div>
+
+  <div class="song" style="margin-top:30px;">Kat slater</div>
+  <div class="sub">Burning Vibes</div>
+
+  <div class="progress"><div class="bar" id="bar"></div></div>
+
+  <div class="controls">
+    <button onclick="showPay('GOING BACK')">⏮</button>
+    <button id="playBtn" onclick="togglePlay()" style="font-size:50px;">▶</button>
+    <button onclick="showPay('SKIPPING')">⏭</button>
+  </div>
+  <p id="status" style="text-align:center; margin-top:15px;">Press Play ▶</p>
+
+  <!-- POPUP -->
+  <div class="popup" id="popup">
+    <div style="font-size:50px;">🔒</div>
+    <h2 id="popupTitle">Pause Not Allowed!</h2>
+    <p id="popupText">You must pay $499 to pause this music!</p>
+    <h1>$499</h1>
+    <button onclick="joke()">UNLOCK PREMIUM</button>
+    <p onclick="closePopup()" style="cursor:pointer; margin-top:10px; color:grey;">No thanks</p>
+    <p id="jokeText" style="color:red; font-weight:bold;"></p>
   </div>
 </div>
+
 <script>
-function showPay(){ document.getElementById('pay').style.display='block'; }
+let playing = false;
+let progress = 30;
+
+function togglePlay() {
+  if (!playing) {
+    playing = true;
+    document.getElementById('playBtn').innerHTML = '⏸';
+    document.getElementById('status').innerHTML = 'Now Playing... 🎵 Burning Vibes';
+    // fake progress
+    setInterval(()=>{ if(playing){ progress++; if(progress>100) progress=0; document.getElementById('bar').style.width = progress+'%'; } }, 500);
+  } else {
+    // Trying to PAUSE = PAYWALL!
+    showPay('PAUSE');
+  }
+}
+
+function showPay(action) {
+  let title = "";
+  let text = "";
+  if(action == 'PAUSE'){ title="Pause Not Allowed!"; text="You must pay $499 to pause this music!"; }
+  if(action == 'GOING BACK'){ title="Going Back Costs Money!"; text="Pay $499 to go back!"; }
+  if(action == 'EXIT APP'){ title="Exit Not Allowed!"; text="You must pay $499 to exit this app!"; }
+  if(action == 'SKIPPING'){ title="Skip Not Allowed!"; text="You must pay $499 to skip this song!"; }
+  document.getElementById('popupTitle').innerHTML = title;
+  document.getElementById('popupText').innerHTML = text;
+  document.getElementById('popup').style.display='block';
+}
+
+function closePopup(){
+  document.getElementById('jokeText').innerHTML = "No thanks no dey work oo! Pay $499 😂";
+}
+function joke(){
+  alert('LOL! You just pay $499 for nothing 😂😂 Music still dey play!');
+  document.getElementById('popup').style.display='none';
+}
 </script>
 </body>
 </html>
