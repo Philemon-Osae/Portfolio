@@ -1,14 +1,15 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>Dangerous Alarm</title>
+<title>Dangerous Alarm V2</title>
 <style>
 body { font-family: Arial; text-align: center; background: #fff5f0; }
-.box { background: white; width: 300px; margin: 50px auto; padding: 30px; border-radius: 20px; box-shadow: 0 0 20px #ccc; }
+.box { background: white; width: 320px; margin: 40px auto; padding: 30px; border-radius: 20px; box-shadow: 0 0 20px #ccc; }
 h1 { font-size: 60px; margin: 10px; }
-button { background: #ff5a1f; color: white; border: none; padding: 15px 30px; border-radius: 20px; font-size: 18px; width: 100%; }
-.alarm-on { background: #ff2d2d !important; color: white; }
-.popup { display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%,-50%); background: white; padding: 25px; border-radius: 20px; width: 280px; box-shadow: 0 0 30px black; }
+button { background: #ff5a1f; color: white; border: none; padding: 15px 30px; border-radius: 20px; font-size: 18px; width: 100%; cursor:pointer; }
+.alarm-on { background: #ff2d2d !important; color: white; animation: shake 0.3s infinite; }
+@keyframes shake { 0%{transform:translateX(0)} 25%{transform:translateX(-5px)} 75%{transform:translateX(5px)} }
+.popup { display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%,-50%); background: white; padding: 25px; border-radius: 20px; width: 300px; box-shadow: 0 0 30px black; color: black; z-index: 99; }
 </style>
 </head>
 <body>
@@ -17,41 +18,47 @@ button { background: #ff5a1f; color: white; border: none; padding: 15px 30px; bo
   <p>Alarm</p>
   <h1 id="time">7:00 <span style="font-size:20px">AM</span></h1>
   <button id="mainBtn" onclick="startAlarm()">Set alarm</button>
+  <p id="msg"></p>
 </div>
 
 <div class="popup" id="paywall">
   <p style="color:orange; font-size:12px;">SILENCE PRO</p>
   <h2>Stop alarm</h2>
   <h1>$9.99 <span style="font-size:16px">/week</span></h1>
-  <button onclick="alert('LOL! You don pay $9.99 😂')">Subscribe</button>
-  <p onclick="document.getElementById('paywall').style.display='none'" style="cursor:pointer; margin-top:10px;">Close ❌</p>
+  <button onclick="subscribeJoke()">Subscribe</button>
+  <p onclick="closeJoke()" style="cursor:pointer; margin-top:15px;">Close ❌</p>
+  <p id="joke" style="color:red; font-weight:bold;"></p>
 </div>
 
 <script>
+let ringing = false;
 function startAlarm() {
   let count = 3;
-  let btn = document.getElementById('mainBtn');
   let time = document.getElementById('time');
-  let box = document.getElementById('mainBox');
-
   let timer = setInterval(function() {
     time.innerHTML = count;
     count--;
     if (count < 0) {
       clearInterval(timer);
-      // Alarm don ring!
-      box.classList.add('alarm-on');
+      ringing = true;
+      document.getElementById('mainBox').classList.add('alarm-on');
       time.innerHTML = '7:00 AM';
-      btn.innerHTML = 'Stop alarm';
-      btn.onclick = function() {
-        document.getElementById('paywall').style.display = 'block';
-      };
-      // Make sound
-      for(let i=0;i<3;i++){ setTimeout(()=>{ alert('RING RING! 🔔'); }, i*500); }
+      document.getElementById('mainBtn').innerHTML = 'Stop alarm';
+      document.getElementById('mainBtn').onclick = function(){ document.getElementById('paywall').style.display='block'; };
+      // Ring non-stop
+      setInterval(function(){ if(ringing) console.log('RING!'); }, 1000);
     }
   }, 1000);
 }
+function closeJoke() {
+  document.getElementById('joke').innerHTML = "Close is for Premium members only 😂 Pay first!";
+}
+function subscribeJoke() {
+  alert('JUST KIDDING! 😂 Go sleep, you don wake up already!');
+  ringing = false;
+  document.getElementById('paywall').style.display='none';
+  document.getElementById('msg').innerHTML = "You don escape! 😂";
+}
 </script>
-
 </body>
 </html>
