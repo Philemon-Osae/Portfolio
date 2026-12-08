@@ -1,64 +1,32 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>Dangerous Alarm V2</title>
+<title>Phone Locked</title>
 <style>
-body { font-family: Arial; text-align: center; background: #fff5f0; }
-.box { background: white; width: 320px; margin: 40px auto; padding: 30px; border-radius: 20px; box-shadow: 0 0 20px #ccc; }
-h1 { font-size: 60px; margin: 10px; }
-button { background: #ff5a1f; color: white; border: none; padding: 15px 30px; border-radius: 20px; font-size: 18px; width: 100%; cursor:pointer; }
-.alarm-on { background: #ff2d2d !important; color: white; animation: shake 0.3s infinite; }
-@keyframes shake { 0%{transform:translateX(0)} 25%{transform:translateX(-5px)} 75%{transform:translateX(5px)} }
-.popup { display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%,-50%); background: white; padding: 25px; border-radius: 20px; width: 300px; box-shadow: 0 0 30px black; color: black; z-index: 99; }
+body { background: black; color: white; font-family: Arial; text-align: center; margin:0; }
+.lock { margin-top: 80px; }
+h1 { font-size: 50px; }
+button { background: #ff5a1f; color: white; border: none; padding: 18px; border-radius: 20px; font-size: 20px; width: 80%; margin-top: 20px; }
+.popup { display:none; background: white; color: black; width: 85%; margin: 20px auto; padding: 20px; border-radius: 20px; }
 </style>
 </head>
 <body>
+<div class="lock">
+  <div style="font-size:80px;">🔒</div>
+  <h1>12:00</h1>
+  <p>Your phone is LOCKED</p>
+  <p>To unlock, subscribe to Unlock Pro</p>
+  <button onclick="showPay()">Unlock Phone - $9.99/week</button>
 
-<div class="box" id="mainBox">
-  <p>Alarm</p>
-  <h1 id="time">7:00 <span style="font-size:20px">AM</span></h1>
-  <button id="mainBtn" onclick="startAlarm()">Set alarm</button>
-  <p id="msg"></p>
+  <div class="popup" id="pay">
+    <h2>Unlock Pro</h2>
+    <h1>$9.99 /week</h1>
+    <button onclick="alert('LOL! Na prank! Your phone no lock 😂')">Subscribe to Unlock</button>
+    <p onclick="alert('No free unlock oo! Pay first 😂')" style="margin-top:15px;">Try Face ID ❌</p>
+  </div>
 </div>
-
-<div class="popup" id="paywall">
-  <p style="color:orange; font-size:12px;">SILENCE PRO</p>
-  <h2>Stop alarm</h2>
-  <h1>$9.99 <span style="font-size:16px">/week</span></h1>
-  <button onclick="subscribeJoke()">Subscribe</button>
-  <p onclick="closeJoke()" style="cursor:pointer; margin-top:15px;">Close ❌</p>
-  <p id="joke" style="color:red; font-weight:bold;"></p>
-</div>
-
 <script>
-let ringing = false;
-function startAlarm() {
-  let count = 3;
-  let time = document.getElementById('time');
-  let timer = setInterval(function() {
-    time.innerHTML = count;
-    count--;
-    if (count < 0) {
-      clearInterval(timer);
-      ringing = true;
-      document.getElementById('mainBox').classList.add('alarm-on');
-      time.innerHTML = '7:00 AM';
-      document.getElementById('mainBtn').innerHTML = 'Stop alarm';
-      document.getElementById('mainBtn').onclick = function(){ document.getElementById('paywall').style.display='block'; };
-      // Ring non-stop
-      setInterval(function(){ if(ringing) console.log('RING!'); }, 1000);
-    }
-  }, 1000);
-}
-function closeJoke() {
-  document.getElementById('joke').innerHTML = "Close is for Premium members only 😂 Pay first!";
-}
-function subscribeJoke() {
-  alert('JUST KIDDING! 😂 Go sleep, you don wake up already!');
-  ringing = false;
-  document.getElementById('paywall').style.display='none';
-  document.getElementById('msg').innerHTML = "You don escape! 😂";
-}
+function showPay(){ document.getElementById('pay').style.display='block'; }
 </script>
 </body>
 </html>
