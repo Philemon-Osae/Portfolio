@@ -1,95 +1,222 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>Music Premium - Kat Slater</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>David Adjei Plumbing - Accra</title>
 <style>
-body { background:#1a1a1a; font-family: Arial; margin:0; display:flex; justify-content:center; }
-.phone { width:360px; background: linear-gradient(#e8a87c, #b5654a); min-height: 640px; color:white; padding:20px; position:relative; }
-.top { display:flex; justify-content:space-between; font-size:12px; }
-.artist { font-size:28px; margin-top:40px; }
-.headphone { font-size:80px; text-align:center; margin:20px; }
-.song { font-size:22px; font-weight:bold; }
-.sub { opacity:0.8; }
-.progress { background:rgba(255,255,255,0.3); height:5px; border-radius:10px; margin:20px 0; }
-.bar { background:white; width:30%; height:5px; border-radius:10px; }
-.controls { display:flex; justify-content:space-around; align-items:center; font-size:35px; margin-top:20px; }
-.controls button { background:none; border:none; color:white; font-size:30px; cursor:pointer; }
-.exit { position:absolute; top:20px; right:20px; background:rgba(0,0,0,0.3); border:none; color:white; padding:8px 12px; border-radius:20px; cursor:pointer; }
-.popup { display:none; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); background:white; color:black; width:85%; padding:25px; border-radius:20px; text-align:center; z-index:99; box-shadow:0 0 30px black; }
-.popup h1 { font-size:50px; margin:10px; }
-.popup button { background:#ff5a1f; color:white; border:none; padding:15px; width:100%; border-radius:15px; font-size:18px; margin-top:10px; cursor:pointer; }
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f4f6f8;color:#222;padding-bottom:80px}
+header{background:#0a4a7a;color:#fff;padding:18px;text-align:center;position:sticky;top:0;z-index:20}
+header h1{font-size:22px} header p{font-size:13px;opacity:.9}
+nav{display:flex;gap:8px;overflow-x:auto;padding:10px;background:#fff;position:sticky;top:62px;z-index:19}
+nav button{white-space:nowrap;padding:9px 14px;border:1px solid #0a4a7a;border-radius:20px;background:#fff;color:#0a4a7a;font-weight:bold;cursor:pointer}
+nav button.active{background:#0a4a7a;color:#fff}
+section{display:none;padding:15px} section.active{display:block}
+.hero{background:#fff;padding:20px;text-align:center;border-radius:14px}
+.hero img{width:140px;height:140px;border-radius:50%;object-fit:cover;border:4px solid #0a4a7a}
+.badge{background:#e6f2ff;color:#0a4a7a;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:bold;display:inline-block;margin:3px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.card{background:#fff;padding:15px;border-radius:12px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.07)}
+.card span{font-size:28px}
+.box{background:#fff;padding:18px;border-radius:12px;margin-top:12px}
+label{font-size:14px;font-weight:bold;display:block;margin-top:12px}
+input,select,textarea{width:100%;padding:12px;margin-top:5px;border:1px solid #ccc;border-radius:8px;font-size:15px}
+.btn{display:block;text-align:center;padding:14px;border-radius:50px;font-weight:bold;text-decoration:none;border:none;width:100%;cursor:pointer;margin-top:12px;font-size:16px}
+.btn-green{background:#25D366;color:#fff} .btn-blue{background:#0a4a7a;color:#fff} .btn-red{background:#e63946;color:#fff} .btn-orange{background:#ff8c00;color:#fff}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.gallery img{width:100%;height:130px;object-fit:cover;border-radius:10px}
+.gallery p{font-size:12px;text-align:center;color:#666}
+.job{background:#f9f9f9;padding:14px;border-radius:10px;margin-top:10px;border-left:5px solid #ffa500}
+.job.done{border-left-color:#25D366} .job.emergency{border-left-color:#e63946}
+.job b{font-size:15px} .job small{color:#666;display:block;margin:3px 0}
+.flex{display:flex;gap:8px;margin-top:8px} .flex button{padding:8px;font-size:13px;border:none;border-radius:8px;cursor:pointer;flex:1}
+.stat{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:10px;text-align:center}
+.stat div{background:#e6f2ff;padding:12px;border-radius:10px} .stat b{font-size:20px;color:#0a4a7a;display:block}
+#result{background:#e6f7e6;padding:12px;border-radius:8px;margin-top:12px;font-weight:bold;text-align:center;display:none}
+.review{background:#f9f9f9;padding:12px;border-radius:10px;margin-top:10px;font-style:italic;font-size:14px}
+.stars{color:#ffaa00;font-size:18px}
+.emergency-box{background:#ffe6e6;border:2px solid #e63946;padding:15px;border-radius:12px;margin-top:12px;text-align:center}
+footer{text-align:center;padding:15px;font-size:12px;color:#888}
 </style>
 </head>
 <body>
 
-<div class="phone">
-  <div class="top"><span>MUSIC PREMIUM</span><span>EXIT APP</span></div>
-  <button class="exit" onclick="showPay('EXIT APP')">EXIT APP</button>
+<header>
+<h1>DAVID ADJEI PLUMBING</h1>
+<p>Fast • Clean • Affordable - Accra, Ghana</p>
+</header>
 
-  <div class="artist">Kat Slater</div>
-  <div class="headphone">🎧</div>
-  <div style="text-align:center; letter-spacing:3px;">MUSIC PREMIUM</div>
+<nav>
+<button class="active" onclick="show('home',this)">🏠 Home</button>
+<button onclick="show('booking',this)">📅 Book</button>
+<button onclick="show('track',this)">🔍 Track Job</button>
+<button onclick="show('price',this)">💰 Price</button>
+<button onclick="show('projects',this)">📸 Projects</button>
+<button onclick="show('reviews',this)">⭐ Reviews</button>
+<button onclick="show('admin',this)">🔐 Admin</button>
+</nav>
 
-  <div class="song" style="margin-top:30px;">Kat slater</div>
-  <div class="sub">Burning Vibes</div>
-
-  <div class="progress"><div class="bar" id="bar"></div></div>
-
-  <div class="controls">
-    <button onclick="showPay('GOING BACK')">⏮</button>
-    <button id="playBtn" onclick="togglePlay()" style="font-size:50px;">▶</button>
-    <button onclick="showPay('SKIPPING')">⏭</button>
-  </div>
-  <p id="status" style="text-align:center; margin-top:15px;">Press Play ▶</p>
-
-  <!-- POPUP -->
-  <div class="popup" id="popup">
-    <div style="font-size:50px;">🔒</div>
-    <h2 id="popupTitle">Pause Not Allowed!</h2>
-    <p id="popupText">You must pay $499 to pause this music!</p>
-    <h1>$499</h1>
-    <button onclick="joke()">UNLOCK PREMIUM</button>
-    <p onclick="closePopup()" style="cursor:pointer; margin-top:10px; color:grey;">No thanks</p>
-    <p id="jokeText" style="color:red; font-weight:bold;"></p>
-  </div>
+<!-- HOME -->
+<section id="home" class="active">
+<div class="hero">
+<img src="https://via.placeholder.com/300x300?text=David+Adjei" alt="David">
+<h2 style="margin-top:10px">David Adjei</h2>
+<span class="badge">✓ 5+ Years Experience</span><span class="badge">✓ Available 7 Days</span>
+<p style="margin-top:10px;font-size:14px">Houses, Shops, Estates & Offices - Dansoman, Kaneshie, Lapaz, Spintex, East Legon, Kasoa</p>
 </div>
 
+<div class="grid">
+<div class="card"><span>🚰</span><h3>Leak Repair</h3><p style="font-size:12px;color:#666">Hidden leaks, bursts</p></div>
+<div class="card"><span>🚽</span><h3>WC & Bathroom</h3><p style="font-size:12px;color:#666">Toilet, shower, basin</p></div>
+<div class="card"><span>🔥</span><h3>Water Heater</h3><p style="font-size:12px;color:#666">Install & repair</p></div>
+<div class="card"><span>💧</span><h3>Borehole & Pump</h3><p style="font-size:12px;color:#666">Polytank, pump</p></div>
+<div class="card"><span>🏠</span><h3>Full House Piping</h3><p style="font-size:12px;color:#666">New building</p></div>
+<div class="card"><span>🛠️</span><h3>Blocked Pipes</h3><p style="font-size:12px;color:#666">Drain & sewer</p></div>
+</div>
+
+<div class="emergency-box">
+<h3>🚨 PLUMBING EMERGENCY?</h3>
+<p style="font-size:13px;margin:6px 0">Pipe burst? Flooding? No water? David go come quick.</p>
+<button class="btn btn-red" onclick="emergency()">🚨 EMERGENCY - WhatsApp David NOW</button>
+</div>
+
+<a class="btn btn-green" href="https://wa.me/233550000000?text=Hello%20David,%20I%20need%20a%20plumber.">Chat on WhatsApp 💬</a>
+<a class="btn btn-blue" href="tel:+233550000000">📞 Call David Now</a>
+</section>
+
+<!-- BOOKING -->
+<section id="booking">
+<div class="box">
+<h3>📅 Online Plumbing Booking</h3>
+<p style="font-size:13px;color:#666">Fill am, e go send everything to David on WhatsApp + save for tracking.</p>
+<label>Your Name</label><input id="b_name" placeholder="e.g. Ama Mensah">
+<label>Your Phone</label><input id="b_phone" placeholder="e.g. 0241234567">
+<label>Your Area</label><input id="b_area" placeholder="e.g. Dansoman">
+<label>What work?</label>
+<select id="b_job">
+<option>Fix Leaking Pipe</option><option>Install WC / Toilet</option><option>Install Water Heater</option><option>Full Bathroom Piping</option><option>Borehole + Pump Setup</option><option>Blocked Pipes / Drain</option>
+</select>
+<label>Is it Emergency?</label>
+<select id="b_urgent"><option value="No">No - Normal booking</option><option value="YES - EMERGENCY">YES - Emergency, come fast!</option></select>
+<label>When?</label><input type="date" id="b_date">
+<label>Describe problem</label><textarea id="b_desc" rows="3" placeholder="e.g. My kitchen pipe dey leak..."></textarea>
+<button class="btn btn-green" onclick="bookJob()">Book & Send to WhatsApp 💬</button>
+<p id="bookCode" style="text-align:center;font-weight:bold;margin-top:10px;color:#0a4a7a"></p>
+</div>
+</section>
+
+<!-- TRACK -->
+<section id="track">
+<div class="box">
+<h3>🔍 Customer Job Tracking</h3>
+<p style="font-size:13px;color:#666">Enter your phone number to see your job status.</p>
+<label>Your Phone Number</label><input id="t_phone" placeholder="0241234567">
+<button class="btn btn-blue" onclick="trackJob()">Check My Job Status</button>
+<div id="trackResult"></div>
+</div>
+</section>
+
+<!-- PRICE -->
+<section id="price">
+<div class="box">
+<h3>💰 Plumbing Cost Estimator</h3>
+<label>What do you need?</label>
+<select id="job"><option value="150">Fix Leaking Pipe - from GH¢150</option><option value="350">Install WC / Toilet - from GH¢350</option><option value="300">Install Water Heater - from GH¢300</option><option value="500">Full Bathroom Piping - from GH¢500</option><option value="800">Borehole + Pump Setup - from GH¢800</option><option value="200">Unblock Drain - from GH¢200</option></select>
+<label>Location</label>
+<select id="area"><option value="0">Dansoman / Kaneshie / Lapaz - No extra</option><option value="50">East Legon / Spintex - + GH¢50</option><option value="80">Kasoa / Weija - + GH¢80</option></select>
+<div id="result"></div>
+<button class="btn btn-blue" onclick="calc()">Check Price</button>
+</div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+<div class="box">
+<h3>📸 Projects & Photo Showcase</h3>
+<p style="font-size:13px;color:#666">Replace these with David's real before/after photos.</p>
+<div class="gallery">
+<div><img src="https://via.placeholder.com/400x300?text=Before+Leak"><p>Before: Leaking Pipe</p></div>
+<div><img src="https://via.placeholder.com/400x300?text=After+Fixed"><p>After: Fixed Neatly</p></div>
+<div><img src="https://via.placeholder.com/400x300?text=Bathroom"><p>Bathroom Installation - Lapaz</p></div>
+<div><img src="https://via.placeholder.com/400x300?text=Heater"><p>Water Heater - East Legon</p></div>
+<div><img src="https://via.placeholder.com/400x300?text=Borehole"><p>Borehole + Pump - Kasoa</p></div>
+<div><img src="https://via.placeholder.com/400x300?text=Full+House"><p>Full House Piping - Dansoman</p></div>
+</div>
+</div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+<div class="box">
+<h3>⭐ Customer Reviews & Testimonials</h3>
+<div id="reviewList"></div>
+<h3 style="margin-top:15px">Leave a Review</h3>
+<label>Your Name</label><input id="r_name" placeholder="Your name">
+<label>Rating</label><select id="r_star"><option value="⭐⭐⭐⭐⭐">⭐⭐⭐⭐⭐ - Excellent</option><option value="⭐⭐⭐⭐">⭐⭐⭐⭐ - Very Good</option><option value="⭐⭐⭐">⭐⭐⭐ - Good</option></select>
+<label>Your Review</label><textarea id="r_text" rows="2" placeholder="How was David's work?"></textarea>
+<button class="btn btn-blue" onclick="addReview()">Post Review</button>
+</div>
+</section>
+
+<!-- ADMIN -->
+<section id="admin">
+<div class="box">
+<h3>🔐 Admin Dashboard - David Only</h3>
+<p style="font-size:13px;color:#666">PIN is <b>1234</b> - change am for code later.</p>
+<label>Enter PIN</label><input type="password" id="pin" placeholder="1234">
+<button class="btn btn-blue" onclick="login()">Open Dashboard</button>
+<div id="adminPanel" style="display:none">
+<div class="stat"><div><b id="s_total">0</b>Total Jobs</div><div><b id="s_done">0</b>Done</div><div><b id="s_pending">0</b>Pending</div></div>
+<div id="adminList"></div>
+<button class="btn" style="background:#eee;color:#333" onclick="clearJobs()">Clear All Jobs</button>
+</div>
+</div>
+</section>
+
+<footer>David Adjei Plumbing • Accra • Mon-Sat 7am-7pm • Sun Emergency Only</footer>
+
 <script>
-let playing = false;
-let progress = 30;
+const WA = '233550000000'; // <-- CHANGE TO DAVID'S REAL NUMBER
+let jobs = JSON.parse(localStorage.getItem('david_jobs')||'[]');
+let reviews = JSON.parse(localStorage.getItem('david_reviews')||'[{"name":"Ama, Dansoman","star":"⭐⭐⭐⭐⭐","text":"David fixed our hidden leak in 1 hour. Very neat work."},{"name":"Mr. Mensah, Lapaz","star":"⭐⭐⭐⭐⭐","text":"He installed 3 water heaters for our hostel. Professional."},{"name":"Kofi, Kaneshie","star":"⭐⭐⭐⭐⭐","text":"Affordable and honest. I recommend him."}]');
 
-function togglePlay() {
-  if (!playing) {
-    playing = true;
-    document.getElementById('playBtn').innerHTML = '⏸';
-    document.getElementById('status').innerHTML = 'Now Playing... 🎵 Burning Vibes';
-    // fake progress
-    setInterval(()=>{ if(playing){ progress++; if(progress>100) progress=0; document.getElementById('bar').style.width = progress+'%'; } }, 500);
-  } else {
-    // Trying to PAUSE = PAYWALL!
-    showPay('PAUSE');
-  }
-}
+function show(id,btn){ document.querySelectorAll('section').forEach(s=>s.classList.remove('active')); document.getElementById(id).classList.add('active'); document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); window.scrollTo(0,0); }
+function saveJobs(){ localStorage.setItem('david_jobs',JSON.stringify(jobs)); }
+function saveReviews(){ localStorage.setItem('david_reviews',JSON.stringify(reviews)); renderReviews(); }
 
-function showPay(action) {
-  let title = "";
-  let text = "";
-  if(action == 'PAUSE'){ title="Pause Not Allowed!"; text="You must pay $499 to pause this music!"; }
-  if(action == 'GOING BACK'){ title="Going Back Costs Money!"; text="Pay $499 to go back!"; }
-  if(action == 'EXIT APP'){ title="Exit Not Allowed!"; text="You must pay $499 to exit this app!"; }
-  if(action == 'SKIPPING'){ title="Skip Not Allowed!"; text="You must pay $499 to skip this song!"; }
-  document.getElementById('popupTitle').innerHTML = title;
-  document.getElementById('popupText').innerHTML = text;
-  document.getElementById('popup').style.display='block';
+function bookJob(){
+  let n=document.getElementById('b_name').value, p=document.getElementById('b_phone').value, a=document.getElementById('b_area').value, j=document.getElementById('b_job').value, u=document.getElementById('b_urgent').value, d=document.getElementById('b_date').value, desc=document.getElementById('b_desc').value;
+  if(!n||!p||!desc){ alert('Please add name, phone and problem'); return; }
+  let code='DA'+Math.floor(1000+Math.random()*9000);
+  jobs.unshift({code,name:n,phone:p,area:a,job:j,urgent:u,date:d,desc:desc,status:'Pending'});
+  saveJobs();
+  document.getElementById('bookCode').innerText='Your Booking Code: '+code+' - Use it to track your job. Screenshot this!';
+  let msg=`Hello David, NEW BOOKING (${code})\nName: ${n}\nPhone: ${p}\nArea: ${a}\nJob: ${j}\nUrgent: ${u}\nDate: ${d}\nProblem: ${desc}`;
+  window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(msg),'_blank');
 }
-
-function closePopup(){
-  document.getElementById('jokeText').innerHTML = "No thanks no dey work oo! Pay $499 😂";
+function trackJob(){
+  let p=document.getElementById('t_phone').value.trim();
+  let found=jobs.filter(j=>j.phone.includes(p.slice(-9))||p.includes(j.phone.slice(-9)));
+  let el=document.getElementById('trackResult');
+  if(!found.length){ el.innerHTML='<p style="margin-top:10px">No job found for this number. Check number or book first.</p>'; return; }
+  el.innerHTML=found.map(j=>`<div class="job ${j.status=='Done'?'done':''} ${j.urgent.includes('EMERGENCY')?'emergency':''}"><b>${j.status=='Done'?'✅ DONE':'⏳ '+j.status} - ${j.job}</b><small>Code: ${j.code} • ${j.name} • ${j.area} • ${j.date||'No date'} • ${j.urgent}</small><small>${j.desc}</small></div>`).join('');
 }
-function joke(){
-  alert('LOL! You just pay $499 for nothing 😂😂 Music still dey play!');
-  document.getElementById('popup').style.display='none';
+function calc(){ let j=parseInt(document.getElementById('job').value), a=parseInt(document.getElementById('area').value), t=j+a; let r=document.getElementById('result'); r.style.display='block'; r.innerText='Estimated: GH¢'+t+' - GH¢'+(t+150)+' (Final price after inspection)'; }
+function emergency(){ let msg='🚨 EMERGENCY! Hello David, I have a plumbing emergency (pipe burst / flooding). Please call me back fast. My location: '; window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(msg),'_blank'); }
+function renderReviews(){ document.getElementById('reviewList').innerHTML=reviews.map(r=>`<div class="review"><span class="stars">${r.star}</span><br>"${r.text}"<br><b>- ${r.name}</b></div>`).join(''); }
+function addReview(){ let n=document.getElementById('r_name').value, s=document.getElementById('r_star').value, t=document.getElementById('r_text').value; if(!n||!t){alert('Add name and review');return;} reviews.unshift({name:n,star:s,text:t}); saveReviews(); document.getElementById('r_name').value=''; document.getElementById('r_text').value=''; alert('Thank you! Review posted.'); }
+function login(){ if(document.getElementById('pin').value=='1234'){ document.getElementById('adminPanel').style.display='block'; renderAdmin(); } else alert('Wrong PIN'); }
+function renderAdmin(){
+  document.getElementById('s_total').innerText=jobs.length;
+  document.getElementById('s_done').innerText=jobs.filter(j=>j.status=='Done').length;
+  document.getElementById('s_pending').innerText=jobs.filter(j=>j.status!='Done').length;
+  document.getElementById('adminList').innerHTML=jobs.length?jobs.map((j,i)=>`<div class="job ${j.status=='Done'?'done':''} ${j.urgent.includes('EMERGENCY')?'emergency':''}"><b>${j.job} - ${j.name} (${j.code})</b><small>${j.phone} • ${j.area} • ${j.date||'No date'} • ${j.urgent} • ${j.status}</small><small>${j.desc}</small><div class="flex"><button style="background:#e6f7e6" onclick="toggleJob(${i})">${j.status=='Done'?'Mark Pending':'Mark Done'}</button><button style="background:#e6f2ff" onclick="window.open('https://wa.me/233${j.phone.slice(-9)}')">WhatsApp</button><button style="background:#ffe6e6" onclick="delJob(${i})">Delete</button></div></div>`).join(''):'<p style="margin-top:10px">No jobs yet.</p>';
 }
+function toggleJob(i){ jobs[i].status=jobs[i].status=='Done'?'Pending':'Done'; saveJobs(); renderAdmin(); }
+function delJob(i){ if(confirm('Delete?')){ jobs.splice(i,1); saveJobs(); renderAdmin(); } }
+function clearJobs(){ if(confirm('Clear all?')){ jobs=[]; saveJobs(); renderAdmin(); } }
+renderReviews();
 </script>
 </body>
 </html>
