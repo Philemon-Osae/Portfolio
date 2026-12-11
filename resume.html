@@ -1,0 +1,665 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Philemon Osae-Hienno Kodua | Software Developer Resume</title>
+
+<meta name="description" content="Resume of Philemon Osae-Hienno Kodua, an emerging software developer in Ghana specialising in web and mobile application development.">
+
+<style>
+:root {
+    --green: #285c3a;
+    --dark: #202820;
+    --muted: #626d64;
+    --line: #dce3dc;
+    --light: #f3f7f3;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #edf0ed;
+    color: var(--dark);
+    line-height: 1.5;
+    font-size: 10pt;
+}
+
+@page {
+    size: A4;
+    margin: 13mm 15mm;
+}
+
+/* DOWNLOAD BUTTON */
+
+.toolbar {
+    width: 210mm;
+    margin: 20px auto 0;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.download-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    background: var(--green);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 12px 19px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.download-btn:hover {
+    background: #1d452b;
+}
+
+/* RESUME */
+
+.resume {
+    width: 210mm;
+    min-height: 297mm;
+    background: #fff;
+    margin: 20px auto;
+    padding: 13mm 15mm;
+    box-shadow: 0 5px 25px rgba(0,0,0,.08);
+}
+
+/* HEADER */
+
+header {
+    padding-bottom: 15px;
+    border-bottom: 3px solid var(--green);
+}
+
+h1 {
+    font-size: 24pt;
+    line-height: 1.15;
+    letter-spacing: -.7px;
+    color: var(--dark);
+    font-weight: 800;
+}
+
+.role {
+    margin-top: 6px;
+    color: var(--green);
+    font-size: 10pt;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px 15px;
+    margin-top: 11px;
+    font-size: 8.5pt;
+    color: var(--muted);
+}
+
+.contact a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.contact a:hover {
+    color: var(--green);
+    text-decoration: underline;
+}
+
+/* SECTIONS */
+
+section {
+    margin-top: 15px;
+}
+
+.section-title {
+    font-size: 10pt;
+    color: var(--green);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 800;
+    padding-bottom: 5px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid var(--line);
+}
+
+.summary {
+    text-align: justify;
+}
+
+/* EXPERIENCE */
+
+.item {
+    margin-bottom: 10px;
+    break-inside: avoid;
+}
+
+.item-heading {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: baseline;
+}
+
+.item h3 {
+    font-size: 9.5pt;
+    font-weight: 700;
+}
+
+.date {
+    color: var(--muted);
+    font-size: 8pt;
+    white-space: nowrap;
+    font-weight: 600;
+}
+
+.subtitle {
+    color: var(--muted);
+    font-size: 8.5pt;
+    font-style: italic;
+    margin-top: 1px;
+}
+
+ul {
+    padding-left: 17px;
+    margin-top: 4px;
+}
+
+li {
+    margin: 2px 0;
+    padding-left: 2px;
+}
+
+/* SKILLS */
+
+.skill-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 18px;
+}
+
+.skill-group {
+    break-inside: avoid;
+}
+
+.skill-group strong {
+    color: var(--green);
+    display: block;
+    font-size: 9pt;
+    margin-bottom: 2px;
+}
+
+.skill-group p {
+    font-size: 8.5pt;
+    color: var(--dark);
+}
+
+/* PROJECTS */
+
+.project {
+    margin-bottom: 9px;
+    break-inside: avoid;
+}
+
+.project h3 {
+    font-size: 9.5pt;
+    display: inline;
+}
+
+.project p {
+    margin-top: 2px;
+    font-size: 9pt;
+}
+
+.stack {
+    color: var(--muted);
+    font-size: 8pt;
+    margin-top: 2px;
+}
+
+/* EDUCATION */
+
+.education-item {
+    margin-bottom: 8px;
+    break-inside: avoid;
+}
+
+/* LINKS */
+
+.project-links {
+    color: var(--green);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+/* FOOTER */
+
+footer {
+    margin-top: 15px;
+    padding-top: 8px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    text-align: center;
+    font-size: 8pt;
+}
+
+/* MOBILE */
+
+@media screen and (max-width: 760px) {
+    body {
+        background: #fff;
+    }
+
+    .toolbar {
+        width: 100%;
+        margin: 0;
+        padding: 12px 18px;
+    }
+
+    .download-btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .resume {
+        width: 100%;
+        min-height: auto;
+        margin: 0;
+        padding: 25px 20px;
+        box-shadow: none;
+    }
+
+    h1 {
+        font-size: 21pt;
+    }
+
+    .item-heading {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .skill-grid {
+        grid-template-columns: 1fr;
+        gap: 9px;
+    }
+}
+
+/* PRINT */
+
+@media print {
+    body {
+        background: #fff;
+        font-size: 9pt;
+    }
+
+    .toolbar {
+        display: none !important;
+    }
+
+    .resume {
+        width: auto;
+        min-height: auto;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+    }
+
+    header,
+    .section-title {
+        break-after: avoid;
+    }
+
+    .item,
+    .project,
+    .education-item,
+    .skill-group {
+        break-inside: avoid;
+    }
+
+    a {
+        color: inherit;
+        text-decoration: none;
+    }
+
+    html {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- DOWNLOAD RESUME -->
+
+<div class="toolbar">
+    <button class="download-btn" onclick="window.print()" type="button">
+        <svg width="17" height="17" viewBox="0 0 24 24"
+             fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round"
+             stroke-linejoin="round">
+            <path d="M12 3v12"/>
+            <path d="m7 10 5 5 5-5"/>
+            <path d="M5 17v4h14v-4"/>
+        </svg>
+        Download Resume as PDF
+    </button>
+</div>
+
+<main class="resume">
+
+<!-- HEADER -->
+
+<header>
+    <h1>Philemon Osae-Hienno Kodua</h1>
+
+    <div class="role">
+        Software Developer | Web & Mobile Applications
+    </div>
+
+    <div class="contact">
+        <span>Accra, Ghana</span>
+        <span>+233 20 683 4470</span>
+        <span>
+            <a href="mailto:philemonosae1@gmail.com">
+                philemonosae1@gmail.com
+            </a>
+        </span>
+        <span>
+            <a href="https://github.com/Philemon-Osae" target="_blank">
+                GitHub
+            </a>
+        </span>
+        <span>
+            <a href="https://www.linkedin.com/in/philemon-osae-hienno-kodua-650492304"
+               target="_blank">
+                LinkedIn
+            </a>
+        </span>
+        <span>
+            <a href="https://philemon-portfolio-ten.vercel.app"
+               target="_blank">
+                Portfolio
+            </a>
+        </span>
+    </div>
+</header>
+
+<!-- PROFILE -->
+
+<section>
+    <h2 class="section-title">Professional Profile</h2>
+
+    <p class="summary">
+        Emerging software developer and Web Application Development
+        student at Ghana Communication Technology University, with
+        practical experience building responsive websites, web
+        applications and mobile application projects. Skilled in
+        HTML, CSS, JavaScript, React Native, Node.js and Supabase.
+        Currently undertaking a Software Development Internship
+        at Techten Planets. Interested in developing useful digital
+        solutions, improving software engineering skills and
+        contributing to collaborative development teams.
+    </p>
+</section>
+
+<!-- TECHNICAL SKILLS -->
+
+<section>
+    <h2 class="section-title">Technical Skills</h2>
+
+    <div class="skill-grid">
+
+        <div class="skill-group">
+            <strong>Frontend Development</strong>
+            <p>HTML5, CSS3, JavaScript, React fundamentals, Responsive Design</p>
+        </div>
+
+        <div class="skill-group">
+            <strong>Mobile Development</strong>
+            <p>React Native, Expo, React Navigation, Offline-first concepts</p>
+        </div>
+
+        <div class="skill-group">
+            <strong>Backend Development</strong>
+            <p>Node.js, Express.js, REST API fundamentals</p>
+        </div>
+
+        <div class="skill-group">
+            <strong>Database Technologies</strong>
+            <p>Supabase, PostgreSQL, MySQL, Firebase, Row Level Security</p>
+        </div>
+
+        <div class="skill-group">
+            <strong>Development Tools</strong>
+            <p>Git, GitHub, Vercel, Netlify, Expo Go</p>
+        </div>
+
+        <div class="skill-group">
+            <strong>Other Technical Skills</strong>
+            <p>C++ fundamentals, Arduino programming, Web Audio API</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- EXPERIENCE -->
+
+<section>
+    <h2 class="section-title">Experience</h2>
+
+    <div class="item">
+        <div class="item-heading">
+            <h3>Software Development Intern — Techten Planets</h3>
+            <span class="date">2026 – Present</span>
+        </div>
+
+        <div class="subtitle">Accra, Ghana</div>
+
+        <ul>
+            <li>Continuing practical software development training through an official internship.</li>
+            <li>Building on previous programming experience and developing professional software development skills.</li>
+        </ul>
+    </div>
+
+    <div class="item">
+        <div class="item-heading">
+            <h3>Student Trainee — Techten Planets</h3>
+            <span class="date">2023 – 2026</span>
+        </div>
+
+        <ul>
+            <li>Participated in software development training during school vacations.</li>
+            <li>Developed foundational programming knowledge and practical exposure to JavaScript, React Native and Expo.</li>
+        </ul>
+    </div>
+</section>
+
+<!-- PROJECTS -->
+
+<section>
+    <h2 class="section-title">Selected Projects</h2>
+
+    <div class="project">
+        <h3>ClassHub — Student Resource Portal</h3>
+
+        <p>
+            Built a student resource platform featuring announcements,
+            courses, past questions, timetables, student requests
+            and a file upload centre. Implemented authentication,
+            database integration and access policies.
+        </p>
+
+        <div class="stack">
+            HTML, CSS, JavaScript, Supabase, PostgreSQL
+            <span> | </span>
+            <a class="project-links"
+               href="https://classhub2.vercel.app"
+               target="_blank">Live Project</a>
+        </div>
+    </div>
+
+    <div class="project">
+        <h3>Healthy Habits — Prenatal Wellness App</h3>
+
+        <p>
+            Contributed to the programming of a maternal wellness
+            application developed for the GSTEP 2023 challenge.
+            The team advanced to the finals and demonstrated the
+            application to visitors and judges.
+        </p>
+
+        <div class="stack">
+            React Native, Expo
+        </div>
+    </div>
+
+    <div class="project">
+        <h3>Phil Jazzy — Drummer Portfolio</h3>
+
+        <p>
+            Developed a musician portfolio website with booking
+            information and interactive browser-based audio features.
+        </p>
+
+        <div class="stack">
+            HTML, CSS, JavaScript, Web Audio API
+            <span> | </span>
+            <a class="project-links"
+               href="https://phil-jazzy.netlify.app"
+               target="_blank">Live Project</a>
+        </div>
+    </div>
+
+    <div class="project">
+        <h3>Kwamepapaa — Booking & Rental Website</h3>
+
+        <p>
+            Created a booking and rental website with service
+            information, quotation calculation and WhatsApp enquiry
+            functionality.
+        </p>
+
+        <div class="stack">
+            HTML, CSS, JavaScript
+            <span> | </span>
+            <a class="project-links"
+               href="https://kwamepapaa.netlify.app"
+               target="_blank">Live Project</a>
+        </div>
+    </div>
+
+    <div class="project">
+        <h3>Phil Tech — Business Booking Website</h3>
+
+        <p>
+            Developed a business website presenting service packages
+            and providing a WhatsApp-based customer enquiry experience.
+        </p>
+
+        <div class="stack">
+            HTML, CSS, JavaScript
+        </div>
+    </div>
+
+</section>
+
+<!-- EDUCATION -->
+
+<section>
+    <h2 class="section-title">Education</h2>
+
+    <div class="education-item">
+        <div class="item-heading">
+            <h3>Ghana Communication Technology University (GCTU)</h3>
+            <span class="date">2026 – Present</span>
+        </div>
+
+        <div class="subtitle">
+            BSc Web Application Development — Level 100
+        </div>
+    </div>
+
+    <div class="education-item">
+        <div class="item-heading">
+            <h3>Abomosu STEM Senior High School</h3>
+            <span class="date">2023 – 2026</span>
+        </div>
+
+        <div class="subtitle">
+            Engineering — STEM Programme
+        </div>
+
+        <p>
+            Practical exposure to C++ programming and Arduino-based
+            engineering projects.
+        </p>
+    </div>
+</section>
+
+<!-- LEADERSHIP -->
+
+<section>
+    <h2 class="section-title">Leadership & Achievements</h2>
+
+    <div class="item">
+        <div class="item-heading">
+            <h3>GSTEP Youth Steering Group</h3>
+            <span class="date">2025</span>
+        </div>
+
+        <div class="subtitle">
+            Eastern Region Youth Ambassador & Communications Coordinator
+        </div>
+
+        <ul>
+            <li>Selected for the Year 4 Youth Ambassadors cohort.</li>
+            <li>Participated in STEM outreach and professional development activities.</li>
+            <li>Served as Communications Coordinator for the Eastern Region.</li>
+        </ul>
+    </div>
+
+    <div class="item">
+        <h3>GSTEP 2023 — Healthy Habits Project Finalist</h3>
+        <p>
+            Member of the project team that advanced to the final
+            stage and demonstrated its maternal wellness application.
+        </p>
+    </div>
+</section>
+
+<!-- REFERENCES -->
+
+<section>
+    <h2 class="section-title">Reference</h2>
+
+    <p>
+        <strong>Techten Planets</strong><br>
+        Contact: 0596905337
+    </p>
+</section>
+
+<footer>
+    Philemon Osae-Hienno Kodua
+    <span> | </span>
+    Software Developer
+</footer>
+
+</main>
+
+</body>
+</html>
