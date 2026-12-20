@@ -1,400 +1,1489 @@
 <!doctype html>
 <html lang="en" data-theme="dark">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0c0d10">
-<meta name="description" content="Philemon Osae-Hienno Kodua is an emerging full-stack developer in Ghana, a GCTU student, Software Development Intern and GSTEP Youth Steering Group Communications Coordinator.">
-<meta name="author" content="Philemon Osae-Hienno Kodua">
-<title>Philemon Osae-Hienno Kodua — Emerging Full-Stack Developer</title>
-<meta property="og:title" content="Philemon Osae-Hienno Kodua | Full-Stack Developer">
-<meta property="og:description" content="Emerging full-stack developer in Ghana, GCTU student, Software Development Intern and GSTEP Youth Steering Group Communications Coordinator.">
-<meta property="og:url" content="https://philemon-portfolio-ten.vercel.app/">
-<meta property="og:type" content="website">
-<meta property="og:image" content="https://philemon-portfolio-ten.vercel.app/og-image.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://philemon-portfolio-ten.vercel.app/og-image.jpg">
-<meta name="google-site-verification" content="wQvwOsSiwISzVpbfcx9eXFs2h2bcJipBV-47EO8mG7A">
-<link rel="canonical" href="https://philemon-portfolio-ten.vercel.app/">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Philemon Osae-Hienno Kodua","url":"https://philemon-portfolio-ten.vercel.app/","image":"https://philemon-portfolio-ten.vercel.app/profile.jpg","jobTitle":"Emerging Full-Stack Developer","description":"Emerging full-stack developer, GCTU Web Application Development student, Software Development Intern and GSTEP Youth Steering Group Communications Coordinator.","address":{"@type":"PostalAddress","addressLocality":"Accra","addressCountry":"GH"},"email":"philemonosae1@gmail.com","sameAs":["https://github.com/Philemon-Osae","https://www.linkedin.com/in/philemon-osae-hienno-kodua-650492304"],"alumniOf":[{"@type":"EducationalOrganization","name":"Abomosu STEM Senior High School"}],"memberOf":{"@type":"Organization","name":"GSTEP Youth Steering Group","description":"Ghana Science and Tech Explorer Prize Youth Steering Group"}}</script>
-<script>
-try{var s=localStorage.getItem('theme');if(s!=='light'&&s!=='dark')s=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=s}catch(_){}
-</script>
-<style>
-:root{color-scheme:dark;--bg:#0c0d10;--surface:#161920;--s2:#1c1f28;--s3:#242833;--text:#f2f0eb;--muted:#9b9ea8;--subtle:#6b6f7a;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.15);--accent:#c8f169;--soft:rgba(200,241,105,.12);--ink:#14200a;--sh:0 20px 50px rgba(0,0,0,.35);--sh2:0 4px 16px rgba(0,0,0,.2);--max:1080px;--r:16px;--ease:cubic-bezier(.22,1,.36,1)}
-html[data-theme=light]{color-scheme:light;--bg:#f4f3ef;--surface:#fff;--s2:#f0efe9;--s3:#e6e5dd;--text:#141612;--muted:#555a50;--subtle:#6c7266;--line:rgba(20,22,15,.1);--line2:rgba(20,22,15,.18);--accent:#4d7318;--soft:rgba(77,115,24,.1);--ink:#fff;--sh:0 20px 50px rgba(30,35,20,.08);--sh2:0 4px 16px rgba(30,35,20,.06)}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:"DM Sans",system-ui,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden;min-height:100vh;display:flex;flex-direction:column}
-body::before{content:"";position:fixed;inset:0;background:radial-gradient(ellipse 80% 50% at 50% -20%,var(--soft),transparent 60%);pointer-events:none}
-a{color:inherit;text-decoration:none}
-button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
-img{max-width:100%;display:block}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-[hidden]{display:none!important}
-.skip{position:absolute;left:12px;top:-60px;z-index:400;background:var(--accent);color:var(--ink);padding:10px 16px;border-radius:10px;font-weight:700}
-.skip:focus{top:12px}
-.wrap{width:min(var(--max),calc(100% - 48px));margin-inline:auto;position:relative;z-index:1}
-.mono,.eyebrow,.tag,.meta,.status,.hero-note,.pidx{font-family:"DM Mono",ui-monospace,monospace}
-.eyebrow{color:var(--accent);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}
-.muted{color:var(--muted)}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0d12">
+  <meta name="description" content="Philemon Osae-Hienno Kodua — Full-stack developer based in Accra. Software Development Intern at Techten Planets, BSc Web Application Development student at GCTU.">
+  <meta name="author" content="Philemon Osae-Hienno Kodua">
+  <title>Philemon Osae-Hienno Kodua — Full-Stack Developer</title>
 
-/* nav */
-.topbar{position:sticky;top:0;z-index:100;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4)}
-.nav{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.brand{display:inline-flex;align-items:center;gap:11px;font:800 .95rem Manrope,sans-serif;letter-spacing:-.03em}
-.mark{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:var(--accent);color:var(--ink);font:800 .8rem Manrope,sans-serif;transition:transform .3s var(--ease)}
-.brand:hover .mark{transform:scale(1.06) rotate(-3deg)}
-.links{display:flex;gap:2px}
-.links button{color:var(--muted);font-size:.84rem;font-weight:600;padding:8px 13px;border-radius:8px;transition:color .2s,background .2s}
-.links button:hover{color:var(--text);background:var(--s2)}
-.links button[aria-current=page]{color:var(--text);background:var(--soft)}
-.acts{display:flex;gap:8px}
-.ib{width:38px;height:38px;border:1px solid var(--line);border-radius:50%;background:var(--surface);display:grid;place-items:center;transition:border-color .2s,transform .2s}
-.ib:hover{border-color:var(--line2);transform:scale(1.05)}
-.ib svg{width:16px;height:16px}
-.menu-btn{display:none;border-radius:10px}
-.moon{display:none}
-html[data-theme=light] .sun{display:none}
-html[data-theme=light] .moon{display:block}
-.drawer{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.5);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .25s}
-.drawer.open{opacity:1;pointer-events:auto}
-.panel{position:absolute;top:0;right:0;bottom:0;width:min(300px,84vw);background:var(--bg);border-left:1px solid var(--line);padding:20px 18px;display:flex;flex-direction:column;gap:4px;transform:translateX(100%);transition:transform .3s var(--ease)}
-.drawer.open .panel{transform:none}
-.panel button{text-align:left;padding:14px 16px;border-radius:10px;color:var(--muted);font-weight:600}
-.panel button:hover,.panel button[aria-current=page]{color:var(--text);background:var(--soft)}
-.panel .ib{align-self:flex-end;margin-bottom:12px;border-radius:10px}
+  <meta property="og:title" content="Philemon Osae-Hienno Kodua | Full-Stack Developer" />
+  <meta property="og:description" content="Full-stack developer in Accra. Software Development Intern at Techten Planets. Building web and mobile applications with JavaScript, React Native and Supabase." />
+  <meta property="og:url" content="https://philemon-portfolio-ten.vercel.app/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://philemon-portfolio-ten.vercel.app/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://philemon-portfolio-ten.vercel.app/og-image.jpg" />
+  <meta name="google-site-verification" content="wQvwOsSiwISzVpbfcx9eXFs2h2bcJipBV-47EO8mG7A" />
+  <link rel="canonical" href="https://philemon-portfolio-ten.vercel.app/">
 
-/* pages */
-main{flex:1;padding:36px 0 56px;position:relative;z-index:1;outline:0}
-.page{display:none}
-.page.active{display:block;animation:pin .45s var(--ease)}
-@keyframes pin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.ph{margin-bottom:34px}
-.ph h1{margin:10px 0 12px;font:800 clamp(1.9rem,4vw,2.8rem)/1.1 Manrope,sans-serif;letter-spacing:-.045em}
-.ph p{max-width:540px;color:var(--muted)}
-.card,.journey-card,.project,.sg,.service,.principle,.clinks a{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);transition:border-color .25s,transform .3s var(--ease),box-shadow .3s}
-.card:hover,.journey-card:hover,.sg:hover,.clinks a:hover{border-color:var(--line2);box-shadow:var(--sh2)}
-.card{padding:20px}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 
-/* hero */
-.hero-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(240px,.65fr);gap:56px;align-items:center}
-.hero h1{max-width:720px;margin:14px 0 18px;font:800 clamp(2.6rem,6vw,4.6rem)/1.04 Manrope,sans-serif;letter-spacing:-.055em}
-.accent{color:var(--accent)}
-.hero-copy{max-width:540px;color:var(--muted);font-size:1.05rem}
-.hero-copy strong{color:var(--text)}
-.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
-.btn{min-height:46px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:.88rem;font-weight:650;transition:transform .25s var(--ease),border-color .2s,box-shadow .25s}
-.btn:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow:var(--sh2)}
-.btn-primary{background:var(--accent);color:var(--ink);border-color:var(--accent)}
-.btn svg{width:14px;height:14px}
-.hero-note{margin-top:24px;font-size:.7rem;color:var(--subtle);letter-spacing:.05em;display:flex;align-items:center;gap:10px}
-.hero-note::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--accent);animation:pulse 2s infinite}
-@keyframes pulse{50%{box-shadow:0 0 0 6px transparent;opacity:.55}0%,100%{box-shadow:0 0 0 0 var(--accent)}}
-.pw{position:relative;max-width:300px;justify-self:end;width:100%}
-.portrait{aspect-ratio:4/5;overflow:hidden;border-radius:22px;border:1px solid var(--line);background:var(--s2);box-shadow:var(--sh)}
-.portrait img{width:100%;height:100%;object-fit:cover;object-position:center 28%;transition:transform .6s var(--ease)}
-.portrait:hover img{transform:scale(1.04)}
-.ph-hold{height:100%;display:grid;place-items:center;color:var(--subtle);font:800 3.6rem Manrope,sans-serif;background:linear-gradient(145deg,var(--s2),var(--s3))}
-.cap{position:absolute;left:-18px;bottom:24px;padding:11px 14px;border:1px solid var(--line);border-radius:11px;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(12px);box-shadow:var(--sh2);font-size:.76rem;animation:float 5s ease-in-out infinite}
-.cap strong{display:block;font-size:.86rem}
-@keyframes float{50%{transform:translateY(-5px)}}
-.hl{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:40px}
-.hl b{display:block;font:700 .95rem Manrope,sans-serif;margin-bottom:4px}
-.hl span{color:var(--muted);font-size:.84rem}
-
-/* about + journey */
-.about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:start}
-.about-copy p{margin-bottom:16px;color:var(--muted)}
-.about-copy strong{color:var(--text)}
-.principles{display:grid;gap:10px}
-.principle{padding:16px 18px;border-radius:13px}
-.principle:hover{border-color:color-mix(in srgb,var(--accent) 40%,var(--line));transform:translateX(3px)}
-.principle b{display:block;margin-bottom:3px;font:700 .92rem Manrope,sans-serif}
-.principle span{color:var(--muted);font-size:.85rem}
-.journey{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.journey-card{padding:22px;position:relative;overflow:hidden}
-.journey-card:hover{transform:translateY(-2px)}
-.journey-card.hi{border-color:color-mix(in srgb,var(--accent) 35%,var(--line))}
-.journey-card.hi::before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--accent)}
-.meta{color:var(--accent);font-size:.68rem;letter-spacing:.04em}
-.journey-card h3{margin:8px 0 3px;font:700 1.05rem Manrope,sans-serif;letter-spacing:-.02em}
-.role{color:var(--muted);font-size:.84rem;font-weight:500}
-.journey-card p{margin-top:12px;color:var(--muted);font-size:.88rem}
-.journey-card p+p{margin-top:8px}
-
-/* projects */
-.toolbar{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:20px}
-.filter{padding:8px 14px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:.78rem;font-weight:650;transition:all .25s var(--ease)}
-.filter:hover{border-color:var(--line2);color:var(--text)}
-.filter[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--ink)}
-.filter i{font-style:normal;opacity:.6;margin-left:4px}
-.projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.project{display:flex;flex-direction:column;min-height:260px;padding:22px;position:relative;overflow:hidden}
-.project:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--accent) 45%,var(--line));box-shadow:var(--sh)}
-.project.featured{grid-column:1/-1;min-height:220px;background:linear-gradient(135deg,var(--surface),var(--s2));border-color:color-mix(in srgb,var(--accent) 25%,var(--line))}
-.project.featured::after{content:"";position:absolute;top:0;right:0;width:160px;height:160px;background:radial-gradient(circle,var(--soft),transparent 70%);pointer-events:none}
-.ptop{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.pidx{color:var(--subtle);font-size:.68rem}
-.status{padding:4px 9px;border-radius:999px;background:var(--s3);color:var(--muted);font-size:.62rem}
-.status.live{color:var(--accent);background:var(--soft)}
-.project h3{margin:14px 0 6px;font:700 1.18rem Manrope,sans-serif;letter-spacing:-.03em}
-.project p{color:var(--muted);font-size:.88rem}
-.project .detail{margin-top:8px;font-size:.83rem}
-.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:14px}
-.tag{padding:3px 8px;border:1px solid var(--line);border-radius:5px;color:var(--subtle);font-size:.62rem}
-.plinks{display:flex;flex-wrap:wrap;gap:16px;margin-top:auto;padding-top:16px}
-.plinks a{font-size:.8rem;font-weight:650;transition:color .2s}
-.plinks a:hover{color:var(--accent)}
-
-/* skills */
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.sg{padding:20px;border-radius:14px}
-.sg:hover,.service:hover{transform:translateY(-2px)}
-.sg h3{margin-bottom:10px;font:700 .92rem Manrope,sans-serif;display:flex;align-items:center;gap:8px}
-.sg h3::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);flex:none}
-.sg p{color:var(--muted);font-size:.85rem;line-height:1.8}
-.service{padding:22px;border-radius:14px}
-.service .n{color:var(--accent);font:500 .7rem "DM Mono",monospace}
-.service h3{margin:12px 0 6px;font:700 1.02rem Manrope,sans-serif}
-.service p{color:var(--muted);font-size:.86rem}
-
-/* contact */
-.cpanel{padding:clamp(28px,5vw,48px);border-radius:22px;background:var(--accent);color:var(--ink);display:flex;align-items:end;justify-content:space-between;gap:28px;position:relative;overflow:hidden;margin-bottom:28px}
-.cpanel::before{content:"";position:absolute;top:-40%;right:-10%;width:280px;height:280px;border-radius:50%;background:rgba(0,0,0,.06)}
-.cpanel .eyebrow,.cpanel p{color:color-mix(in srgb,var(--ink) 72%,transparent)}
-.cpanel h2{max-width:520px;margin:10px 0 8px;font:800 clamp(1.8rem,4vw,3rem)/1.05 Manrope,sans-serif;letter-spacing:-.04em}
-.cpanel p{max-width:420px}
-.cbtns{display:flex;flex-wrap:wrap;gap:10px;position:relative;z-index:1}
-.cpanel .btn{background:var(--ink);color:var(--accent);border-color:var(--ink)}
-.cpanel .btn.alt{background:transparent;color:var(--ink);border-color:color-mix(in srgb,var(--ink) 40%,transparent)}
-.clinks{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.clinks a{display:flex;flex-direction:column;gap:4px;padding:20px;border-radius:14px}
-.clinks a:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
-.clinks strong{font:700 .92rem Manrope,sans-serif}
-.clinks span{color:var(--muted);font-size:.82rem;overflow-wrap:anywhere}
-footer{padding:22px 0 30px;color:var(--subtle);font-size:.78rem;border-top:1px solid var(--line);position:relative;z-index:1}
-.fin{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
-footer a{color:var(--muted)}footer a:hover{color:var(--accent)}
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--text);color:var(--bg);padding:11px 18px;border-radius:999px;font-size:.84rem;font-weight:600;opacity:0;pointer-events:none;transition:.3s var(--ease);z-index:300}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-
-@media(max-width:900px){.grid3,.clinks{grid-template-columns:repeat(2,1fr)}.hl{grid-template-columns:1fr}.hero-grid{gap:36px}}
-@media(max-width:720px){
- .wrap{width:min(100% - 32px,var(--max))}.nav{min-height:60px}.links{display:none}.menu-btn{display:grid}
- .hero-grid,.about-grid,.journey,.projects{grid-template-columns:1fr}
- .hero-grid{gap:32px}.hero h1{font-size:clamp(2.3rem,10vw,3.6rem)}
- .pw{justify-self:start;max-width:220px;margin-left:16px}.cap{left:-14px;bottom:18px}
- .project.featured{grid-column:auto}.cpanel{flex-direction:column;align-items:start}
-}
-@media(max-width:440px){.grid3,.clinks{grid-template-columns:1fr}.hero-actions .btn{flex:1 1 auto}.project{padding:18px;min-height:auto}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
-</style>
-</head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="topbar"><div class="wrap nav">
-  <a class="brand" href="#home" data-go="home" aria-label="Philemon Osae-Hienno Kodua home"><span class="mark">PK</span><span>Philemon Osae</span></a>
-  <nav class="links" aria-label="Main navigation">
-    <button data-go="home" aria-current="page">Home</button><button data-go="about">About</button><button data-go="experience">Experience</button><button data-go="work">Projects</button><button data-go="skills">Skills</button><button data-go="contact">Contact</button>
-  </nav>
-  <div class="acts">
-    <button class="ib" id="themeToggle" type="button" aria-label="Switch theme">
-      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
-      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-    </button>
-    <button class="ib menu-btn" id="menuBtn" type="button" aria-label="Open navigation menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-  </div>
-</div></header>
-
-<div class="drawer" id="drawer" aria-hidden="true"><div class="panel">
-  <button class="ib" id="navClose" aria-label="Close menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-  <button data-go="home" aria-current="page">Home</button><button data-go="about">About</button><button data-go="experience">Experience</button><button data-go="work">Projects</button><button data-go="skills">Skills</button><button data-go="contact">Contact</button>
-</div></div>
-
-<main id="main" tabindex="-1"><div class="wrap">
-
-<section id="home" class="page active">
-  <div class="hero-grid">
-    <div>
-      <div class="eyebrow">Emerging Full-Stack Developer · Accra, Ghana</div>
-      <h1>Building useful things for the <span class="accent">real world.</span></h1>
-      <p class="hero-copy">I'm <strong>Philemon Osae-Hienno Kodua</strong>, an emerging full-stack developer, BSc Web Application Development student at GCTU and Software Development Intern at Techten Planets. I build responsive web applications, mobile experiences and digital tools that solve practical problems.</p>
-      <div class="hero-actions">
-        <button class="btn btn-primary" data-go="work">Explore my work <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
-        <a class="btn" href="cv.html">View CV</a>
-        <button class="btn" data-go="contact">Contact</button>
-      </div>
-      <div class="hero-note">CURRENT FOCUS · JAVASCRIPT · REACT NATIVE · NODE.JS · SUPABASE</div>
-    </div>
-    <div class="pw">
-      <div class="portrait">
-        <img src="profile.jpg" alt="Portrait of Philemon Osae-Hienno Kodua" width="680" height="850" fetchpriority="high" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
-        <div class="ph-hold" hidden>PK</div>
-      </div>
-      <div class="cap"><strong>Learning by building.</strong><span class="muted">Accra, Ghana</span></div>
-    </div>
-  </div>
-  <div class="hl">
-    <div class="card"><b>Software Development Intern</b><span>Techten Planets · 2026 – Present</span></div>
-    <div class="card"><b>BSc Web Application Development</b><span>GCTU · Level 100</span></div>
-    <div class="card"><b>GSTEP Youth Ambassador</b><span>Eastern Region Communications Coordinator</span></div>
-  </div>
-</section>
-
-<section id="about" class="page">
-  <div class="ph"><div class="eyebrow">01 / About</div><h1>A developer shaped by curiosity and practice.</h1><p>I enjoy turning an idea into a working product, learning what I need along the way and improving the result through real use.</p></div>
-  <div class="about-grid">
-    <div class="about-copy">
-      <p>I'm an <strong>emerging full-stack developer</strong> interested in building useful web and mobile applications. My journey into software development began in <strong>2023</strong>, when my team entered the Ghana Science and Tech Explorer Prize Challenge (GSTEP) with an idea called <strong>Healthy Habits</strong> — a prenatal wellness concept for women in Ghana.</p>
-      <p>Our team had the idea, but we needed programming support. Through our coach, I was introduced to <strong>Techten Planets</strong>. I took responsibility for the programming side while my teammates focused on research and design. We developed the project, reached the GSTEP 2023 finals and demonstrated it to visitors using Expo Go on mobile and Expo on the web.</p>
-      <p>That experience started a longer learning journey. I continued developing my skills, moved from student trainee to Software Development Intern at Techten Planets in 2026, and began a <strong>BSc in Web Application Development at GCTU</strong>.</p>
-    </div>
-    <div class="principles">
-      <div class="principle"><b>Build with purpose</b><span>Start with the user problem and make the solution clear, useful and accessible.</span></div>
-      <div class="principle"><b>Keep learning</b><span>Combine structured training, independent study and hands-on experimentation.</span></div>
-      <div class="principle"><b>Care about the details</b><span>Think about responsive layouts, data integrity, security, maintainability and the experience after launch.</span></div>
-    </div>
-  </div>
-</section>
-
-<section id="experience" class="page">
-  <div class="ph"><div class="eyebrow">02 / Journey</div><h1>Experience &amp; education.</h1><p>A progression from early technical training and STEM education to university study, professional software development and regional youth leadership.</p></div>
-  <div class="journey">
-    <article class="journey-card hi"><div class="meta">2026 — PRESENT</div><h3>Techten Planets</h3><div class="role">Software Development Intern</div><p>Progressed into an official internship after several years as a student trainee. Continuing to grow through practical software development experience.</p></article>
-    <article class="journey-card"><div class="meta">2023 — 2026</div><h3>Techten Planets</h3><div class="role">Student Trainee</div><p>Started learning software development before senior high school and continued training during school vacations. Received practical instruction in JavaScript, React Native and Expo, and began developing Healthy Habits with a teammate.</p></article>
-    <article class="journey-card"><div class="meta">OCT 2026 — PRESENT</div><h3>Ghana Communication Technology University</h3><div class="role">BSc Web Application Development · Level 100</div><p>Building a stronger foundation in web application development, software engineering and the technologies behind modern digital products.</p></article>
-    <article class="journey-card"><div class="meta">DEC 2023 — JUN 2026</div><h3>Abomosu STEM Senior High School</h3><div class="role">Engineering</div><p>Studied the STEM pathway with practical exposure to C++ programming, Arduino kits and introductory hardware-based programming.</p></article>
-    <article class="journey-card hi"><div class="meta">GSTEP 2023</div><h3>Healthy Habits — Finalist</h3><div class="role">Ghana Science and Tech Explorer Prize Challenge</div><p>Helped take the team's prenatal wellness concept from idea to a working demonstration. The team advanced to the finals and presented the project at its exhibition stand.</p></article>
-    <article class="journey-card hi"><div class="meta">2025 · YEAR 4 COHORT</div><h3>GSTEP Youth Steering Group</h3><div class="role">Eastern Region Communications Coordinator · Youth Ambassador</div><p>Inducted in Koforidua as part of the Year 4 (2025) cohort of GSTEP Youth Ambassadors, serving as the Eastern Region Communications Coordinator on the Youth Steering Group (YSG).</p><p>Represented the STEM initiative across the Eastern Region, supported fellow student innovators and promoted STEM education in local schools and communities.</p></article>
-  </div>
-</section>
-
-<section id="work" class="page">
-  <div class="ph"><div class="eyebrow">03 / Selected work</div><h1>Projects with a purpose.</h1><p>A selection of web applications, mobile development work and interactive experiences. Each project has taught me something different about building for people.</p></div>
-  <div class="toolbar" role="group" aria-label="Filter projects">
-    <button class="filter" type="button" data-filter="all" aria-pressed="true">All work</button>
-    <button class="filter" type="button" data-filter="webapp" aria-pressed="false">Web apps</button>
-    <button class="filter" type="button" data-filter="website" aria-pressed="false">Websites</button>
-    <button class="filter" type="button" data-filter="mobile" aria-pressed="false">Mobile</button>
-    <button class="filter" type="button" data-filter="invite" aria-pressed="false">Invitations</button>
-  </div>
-  <div class="projects" id="projectGrid" aria-live="polite">
-    <article class="project featured" data-category="webapp"><div class="ptop"><span class="pidx">01 / FLAGSHIP PROJECT</span><span class="status live">LIVE</span></div><h3>ClassHub — Secure Class Portal</h3><p>A class resource hub built for GCTU students, bringing course materials, past questions, announcements, timetables and student requests into one place.</p><p class="detail">Built with student and course-representative workflows in mind, including authentication, role-aware features, file storage and database access policies.</p><div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Supabase</span><span class="tag">PostgreSQL</span><span class="tag">RLS</span><span class="tag">Vercel</span></div><div class="plinks"><a href="https://classhub2.vercel.app" target="_blank" rel="noopener noreferrer">Visit live project ↗</a><a href="https://github.com/Philemon-Osae/classhub2" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a></div></article>
-    <article class="project" data-category="mobile"><div class="ptop"><span class="pidx">02 / MOBILE APP</span><span class="status">IN PROGRESS</span></div><h3>Healthy Habits — Prenatal Wellness</h3><p>A prenatal wellness app concept for Ghana, originating from the team's GSTEP 2023 challenge project and continuing as a React Native and Expo build.</p><p class="detail">Explores guided wellness routines and an offline-first experience intended for community settings.</p><div class="tags"><span class="tag">React Native</span><span class="tag">Expo</span><span class="tag">Mobile UX</span><span class="tag">Offline-first</span></div><div class="plinks"><span class="muted">GSTEP 2023 finalist project</span><a href="https://github.com/Philemon-Osae/healthyHabits" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a></div></article>
-    <article class="project" data-category="website"><div class="ptop"><span class="pidx">03 / BOOKING</span><span class="status live">LIVE</span></div><h3>Phil Tech — Campus Business Booking</h3><p>A service website that presents packages clearly and guides prospective customers into a direct WhatsApp booking conversation.</p><div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">WhatsApp</span></div><div class="plinks"><a href="https://phil-tech-two.vercel.app" target="_blank" rel="noopener noreferrer">Visit live project ↗</a><a href="https://github.com/Philemon-Osae/phil-tech" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a></div></article>
-    <article class="project" data-category="website"><div class="ptop"><span class="pidx">04 / INTERACTIVE AUDIO</span><span class="status live">LIVE</span></div><h3>Phil Jazzy — Drummer Portfolio</h3><p>An interactive musician portfolio combining a booking presence with browser-based audio experiences built using the Web Audio API.</p><div class="tags"><span class="tag">JavaScript</span><span class="tag">Web Audio API</span><span class="tag">HTML</span><span class="tag">CSS</span></div><div class="plinks"><a href="https://phil-jazzy.netlify.app" target="_blank" rel="noopener noreferrer">Visit live project ↗</a><a href="https://github.com/Philemon-Osae/Phil-Jazzy" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a></div></article>
-    <article class="project" data-category="webapp"><div class="ptop"><span class="pidx">05 / BOOKING SYSTEM</span><span class="status live">LIVE</span></div><h3>Kwamepapaa — Booking &amp; Rental</h3><p>A booking and rental website with a quote calculator, bundle discounts and a WhatsApp-led enquiry flow.</p><div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">WhatsApp</span></div><div class="plinks"><a href="https://kwamepapaa.netlify.app" target="_blank" rel="noopener noreferrer">Visit live project ↗</a><a href="https://github.com/Philemon-Osae/Kwamepapa-s-site" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a></div></article>
-    <article class="project" data-category="invite"><div class="ptop"><span class="pidx">06 / EVENT WEBSITE</span><span class="status live">LIVE</span></div><h3>Wedding Invitation GH — V1</h3><p>A digital wedding invitation experience with event information and guest-friendly planning details.</p><div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div><div class="plinks"><a href="https://weddinginvitation-gh.netlify.app" target="_blank" rel="noopener noreferrer">Visit live project ↗</a><a href="https://github.com/Philemon-Osae/wed" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a></div></article>
-    <article class="project" data-category="invite"><div class="ptop"><span class="pidx">07 / EVENT WEBSITE</span><span class="status live">LIVE</span></div><h3>Wedding Invitation GH — V2</h3><p>A second iteration of the digital invitation project, exploring a refined presentation for wedding guests.</p><div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div><div class="plinks"><a href="https://wedding-invitation-gh.netlify.app" target="_blank" rel="noopener noreferrer">Visit live project ↗</a></div></article>
-    <article class="project" data-category="website"><div class="ptop"><span class="pidx">08 / MUSICIAN WEBSITE</span><span class="status live">LIVE</span></div><h3>Adom Trombonist</h3><p>A portfolio website for a trombonist, designed to introduce the musician and make it easier for visitors to connect.</p><div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div><div class="plinks"><a href="https://adom-the-trombonist-gh.netlify.app" target="_blank" rel="noopener noreferrer">Visit live project ↗</a><a href="https://github.com/Philemon-Osae/Adom-s-site" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a></div></article>
-  </div>
-</section>
-
-<section id="skills" class="page">
-  <div class="ph"><div class="eyebrow">04 / Toolkit</div><h1>Tools I work with.</h1><p>A practical toolkit built through training, university study and independent project work. I continue to deepen these skills as I build.</p></div>
-  <div class="grid3">
-    <div class="sg"><h3>Frontend development</h3><p>HTML5<br>CSS3<br>JavaScript<br>React fundamentals<br>Responsive, mobile-first interfaces</p></div>
-    <div class="sg"><h3>Mobile development</h3><p>React Native<br>Expo<br>React Navigation<br>Mobile application workflows<br>Offline-first concepts</p></div>
-    <div class="sg"><h3>Backend development</h3><p>Node.js<br>Express.js<br>REST API fundamentals<br>Authentication concepts</p></div>
-    <div class="sg"><h3>Databases</h3><p>Supabase<br>PostgreSQL<br>Row Level Security (RLS)<br>MySQL<br>Firebase</p></div>
-    <div class="sg"><h3>Engineering foundations</h3><p>C++ fundamentals<br>Arduino programming<br>Hardware and software interaction<br>Problem solving</p></div>
-    <div class="sg"><h3>Tools &amp; integrations</h3><p>Git &amp; GitHub<br>Vercel &amp; Netlify<br>Web Audio API<br>WhatsApp links<br>Expo Go</p></div>
-  </div>
-  <div class="ph" style="margin:48px 0 24px"><div class="eyebrow">05 / What I build</div><h1 style="font-size:clamp(1.5rem,3vw,2.1rem)">Turning ideas into useful products.</h1></div>
-  <div class="grid3">
-    <article class="service"><div class="n">01</div><h3>Websites &amp; landing pages</h3><p>Responsive websites for individuals, creatives, small businesses and organisations.</p></article>
-    <article class="service"><div class="n">02</div><h3>Booking experiences</h3><p>Service and booking flows that present information clearly and help customers make enquiries.</p></article>
-    <article class="service"><div class="n">03</div><h3>Web &amp; mobile applications</h3><p>Practical application interfaces and data-backed features using JavaScript, React Native and Supabase.</p></article>
-  </div>
-</section>
-
-<section id="contact" class="page">
-  <div class="cpanel">
-    <div><div class="eyebrow">06 / Get in touch</div><h2>Have a useful idea to build?</h2><p>I'm open to conversations about software development opportunities, collaborations and carefully scoped projects.</p></div>
-    <div class="cbtns"><a class="btn" href="mailto:philemonosae1@gmail.com">Let's talk</a><button class="btn alt" id="copyMail" type="button">Copy email</button></div>
-  </div>
-  <div class="clinks">
-    <a href="mailto:philemonosae1@gmail.com"><strong>Email</strong><span>philemonosae1@gmail.com</span></a>
-    <a href="https://github.com/Philemon-Osae" target="_blank" rel="noopener noreferrer"><strong>GitHub</strong><span>@Philemon-Osae</span></a>
-    <a href="https://www.linkedin.com/in/philemon-osae-hienno-kodua-650492304" target="_blank" rel="noopener noreferrer"><strong>LinkedIn</strong><span>Philemon Osae-Hienno Kodua</span></a>
-  </div>
-</section>
-
-</div></main>
-
-<footer><div class="wrap fin">
-  <span>© <span id="year"></span> Philemon Osae-Hienno Kodua</span>
-  <span>Designed and built with care · Accra, Ghana</span>
-  <span><a href="https://github.com/Philemon-Osae" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="https://www.linkedin.com/in/philemon-osae-hienno-kodua-650492304" target="_blank" rel="noopener noreferrer">LinkedIn</a></span>
-</div></footer>
-<div class="toast" id="toast" role="status"></div>
-
-<script>
-(function(){
-  var root=document.documentElement,pages=['home','about','experience','work','skills','contact'];
-  var titles={home:'',about:'About',experience:'Experience',work:'Projects',skills:'Skills',contact:'Contact'};
-  var base='Philemon Osae-Hienno Kodua';
-  var drawer=document.getElementById('drawer'),menuBtn=document.getElementById('menuBtn'),toastEl=document.getElementById('toast'),tt;
-  document.getElementById('year').textContent=new Date().getFullYear();
-
-  function toast(m){toastEl.textContent=m;toastEl.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){toastEl.classList.remove('show')},2000)}
-
-  /* theme */
-  var tb=document.getElementById('themeToggle');
-  function tlabel(){tb.setAttribute('aria-label',root.dataset.theme==='light'?'Switch to dark theme':'Switch to light theme')}
-  tlabel();
-  tb.addEventListener('click',function(){
-    var n=root.dataset.theme==='light'?'dark':'light';root.dataset.theme=n;
-    document.querySelector('meta[name=theme-color]').content=n==='light'?'#f4f3ef':'#0c0d10';
-    try{localStorage.setItem('theme',n)}catch(_){}tlabel();
-  });
-
-  /* drawer */
-  function openD(){drawer.classList.add('open');drawer.setAttribute('aria-hidden','false');menuBtn.setAttribute('aria-expanded','true');document.body.style.overflow='hidden';document.getElementById('navClose').focus()}
-  function closeD(){if(!drawer.classList.contains('open'))return;drawer.classList.remove('open');drawer.setAttribute('aria-hidden','true');menuBtn.setAttribute('aria-expanded','false');document.body.style.overflow='';menuBtn.focus()}
-  menuBtn.addEventListener('click',openD);
-  document.getElementById('navClose').addEventListener('click',closeD);
-  drawer.addEventListener('click',function(e){if(e.target===drawer)closeD()});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeD()});
-
-  /* pages */
-  function show(id,push,focus){
-    if(pages.indexOf(id)<0)id='home';
-    pages.forEach(function(p){document.getElementById(p).classList.toggle('active',p===id)});
-    document.querySelectorAll('[data-go]').forEach(function(b){
-      if(b.closest('.links,.panel')){if(b.dataset.go===id)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}
-    });
-    document.title=titles[id]?titles[id]+' | '+base:base+' — Emerging Full-Stack Developer';
-    if(push){try{history.replaceState(null,'','#'+id)}catch(_){}}
-    window.scrollTo({top:0,behavior:'smooth'});
-    if(focus)document.getElementById('main').focus({preventScroll:true});
-    if(drawer.classList.contains('open')){drawer.classList.remove('open');drawer.setAttribute('aria-hidden','true');menuBtn.setAttribute('aria-expanded','false');document.body.style.overflow=''}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Philemon Osae-Hienno Kodua",
+    "url": "https://philemon-portfolio-ten.vercel.app/",
+    "image": "https://philemon-portfolio-ten.vercel.app/profile.jpg",
+    "jobTitle": "Full-Stack Developer",
+    "description": "Full-stack developer, BSc Web Application Development student at GCTU, Software Development Intern at Techten Planets and GSTEP Youth Steering Group Communications Coordinator.",
+    "address": { "@type": "PostalAddress", "addressLocality": "Accra", "addressCountry": "GH" },
+    "email": "philemonosae1@gmail.com",
+    "sameAs": [
+      "https://github.com/Philemon-Osae",
+      "https://www.linkedin.com/in/philemon-osae-hienno-kodua-650492304"
+    ],
+    "alumniOf": [{ "@type": "EducationalOrganization", "name": "Abomosu STEM Senior High School" }],
+    "memberOf": {
+      "@type": "Organization",
+      "name": "GSTEP Youth Steering Group",
+      "description": "Ghana Science and Tech Explorer Prize Youth Steering Group"
+    }
   }
-  document.addEventListener('click',function(e){var t=e.target.closest('[data-go]');if(t){e.preventDefault();show(t.dataset.go,true,true)}});
-  window.addEventListener('hashchange',function(){show(location.hash.slice(1)||'home')});
-  show(location.hash.slice(1)||'home');
+  </script>
 
-  /* project filters with counts */
-  var cards=[].slice.call(document.querySelectorAll('.project')),fs=[].slice.call(document.querySelectorAll('.filter'));
-  fs.forEach(function(b){
-    var f=b.dataset.filter,n=f==='all'?cards.length:cards.filter(function(c){return c.dataset.category===f}).length;
-    b.insertAdjacentHTML('beforeend','<i>'+n+'</i>');
-    b.addEventListener('click',function(){
-      fs.forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});
-      cards.forEach(function(c){c.hidden=f!=='all'&&c.dataset.category!==f});
-    });
-  });
+  <script>
+    try {
+      const saved = localStorage.getItem('theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.dataset.theme = saved;
+      }
+    } catch (_) {}
+  </script>
 
-  /* copy email */
-  document.getElementById('copyMail').addEventListener('click',function(){
-    var m='philemonosae1@gmail.com';
-    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(m).then(function(){toast('Email copied')},function(){toast(m)})}else toast(m);
-  });
-})();
-</script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b0d12;
+      --bg-elevated: #11141b;
+      --surface: #151922;
+      --surface-2: #1a1f2a;
+      --surface-3: #222833;
+      --text: #eef0f4;
+      --muted: #9aa3b2;
+      --subtle: #6b7385;
+      --line: rgba(255,255,255,.08);
+      --line-strong: rgba(255,255,255,.14);
+      --accent: #6ea8fe;
+      --accent-soft: rgba(110,168,254,.12);
+      --accent-ink: #0a1220;
+      --shadow: 0 18px 40px rgba(0,0,0,.32);
+      --shadow-sm: 0 4px 14px rgba(0,0,0,.18);
+      --max: 1040px;
+      --radius: 14px;
+      --radius-lg: 18px;
+      --ease: cubic-bezier(.22,1,.36,1);
+      --ease-out: cubic-bezier(.16,1,.3,1);
+    }
+
+    html[data-theme="light"] {
+      color-scheme: light;
+      --bg: #f5f6f8;
+      --bg-elevated: #fafbfc;
+      --surface: #ffffff;
+      --surface-2: #f0f2f5;
+      --surface-3: #e6e9ef;
+      --text: #12151c;
+      --muted: #4f5668;
+      --subtle: #71788a;
+      --line: rgba(18,21,28,.09);
+      --line-strong: rgba(18,21,28,.15);
+      --accent: #2563eb;
+      --accent-soft: rgba(37,99,235,.1);
+      --accent-ink: #ffffff;
+      --shadow: 0 18px 40px rgba(20,30,50,.07);
+      --shadow-sm: 0 4px 14px rgba(20,30,50,.05);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: "DM Sans", system-ui, sans-serif;
+      font-optical-sizing: auto;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 45% at 50% -15%, var(--accent-soft), transparent 55%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .wrap {
+      width: min(var(--max), calc(100% - 48px));
+      margin-inline: auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .mono, .eyebrow, .tag, .project-index, .meta, .status, .hero-note {
+      font-family: "DM Mono", ui-monospace, monospace;
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font-size: .7rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+    .muted { color: var(--muted); }
+
+    /* ─── Topbar ─── */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid var(--line);
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(16px) saturate(1.3);
+      -webkit-backdrop-filter: blur(16px) saturate(1.3);
+    }
+
+    .nav {
+      min-height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font: 700 .92rem "Manrope", sans-serif;
+      letter-spacing: -.02em;
+      transition: opacity .2s;
+    }
+    .brand:hover { opacity: .8; }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font: 800 .75rem "Manrope", sans-serif;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .nav-links button {
+      color: var(--muted);
+      font-size: .83rem;
+      font-weight: 550;
+      padding: 7px 12px;
+      border-radius: 7px;
+      transition: color .15s, background .15s;
+    }
+
+    .nav-links button:hover { color: var(--text); background: var(--surface-2); }
+    .nav-links button[aria-current="page"] {
+      color: var(--text);
+      background: var(--accent-soft);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn, .menu-btn {
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      color: var(--text);
+      background: var(--surface);
+      display: grid;
+      place-items: center;
+      transition: border-color .15s, background .15s;
+    }
+
+    .icon-btn:hover, .menu-btn:hover {
+      border-color: var(--line-strong);
+      background: var(--surface-2);
+    }
+
+    .menu-btn {
+      display: none;
+      border-radius: 9px;
+    }
+
+    .icon-btn svg, .menu-btn svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    /* Mobile drawer */
+    .nav-drawer {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(0,0,0,.55);
+      backdrop-filter: blur(4px);
+    }
+    .nav-drawer.open { display: block; }
+
+    .nav-panel {
+      position: absolute;
+      top: 0; right: 0; bottom: 0;
+      width: min(290px, 84vw);
+      background: var(--bg);
+      border-left: 1px solid var(--line);
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transform: translateX(100%);
+      transition: transform .28s var(--ease);
+      box-shadow: -10px 0 32px rgba(0,0,0,.28);
+    }
+    .nav-drawer.open .nav-panel { transform: none; }
+
+    .nav-panel button {
+      text-align: left;
+      padding: 13px 14px;
+      border-radius: 9px;
+      color: var(--muted);
+      font-size: .93rem;
+      font-weight: 550;
+      transition: color .15s, background .15s;
+    }
+    .nav-panel button:hover,
+    .nav-panel button[aria-current="page"] {
+      color: var(--text);
+      background: var(--accent-soft);
+    }
+
+    .nav-close {
+      align-self: flex-end;
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      border-radius: 9px;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      margin-bottom: 10px;
+    }
+
+    /* ─── Pages ─── */
+    main {
+      flex: 1;
+      padding: 40px 0 56px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .page {
+      display: none;
+      animation: pageIn .35s var(--ease-out);
+    }
+    .page.active { display: block; }
+
+    @keyframes pageIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    .page-head {
+      margin-bottom: 32px;
+    }
+
+    .page-head h1 {
+      margin: 8px 0 10px;
+      font: 800 clamp(1.8rem, 3.8vw, 2.55rem)/1.12 "Manrope", sans-serif;
+      letter-spacing: -.04em;
+    }
+
+    .page-head p {
+      max-width: 500px;
+      color: var(--muted);
+      font-size: .94rem;
+    }
+
+    .card {
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      transition: border-color .2s;
+    }
+    .card:hover {
+      border-color: var(--line-strong);
+    }
+
+    /* ─── HOME ─── */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(220px, .6fr);
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero h1 {
+      max-width: 680px;
+      margin: 12px 0 16px;
+      font: 800 clamp(2.4rem, 5.2vw, 3.9rem)/1.06 "Manrope", sans-serif;
+      letter-spacing: -.05em;
+    }
+
+    .hero h1 .accent { color: var(--accent); }
+
+    .hero-copy {
+      max-width: 500px;
+      color: var(--muted);
+      font-size: clamp(.95rem, 1.2vw, 1.05rem);
+      line-height: 1.7;
+    }
+    .hero-copy strong { color: var(--text); font-weight: 600; }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 26px;
+    }
+
+    .btn {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 0 17px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text);
+      font-size: .86rem;
+      font-weight: 600;
+      transition: border-color .15s, background .15s, transform .2s var(--ease);
+    }
+    .btn:hover {
+      border-color: var(--line-strong);
+      background: var(--surface-2);
+    }
+    .btn:active { transform: translateY(1px); }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+    .btn-primary:hover {
+      background: color-mix(in srgb, var(--accent) 90%, white);
+      border-color: color-mix(in srgb, var(--accent) 90%, white);
+    }
+
+    .btn svg { width: 13px; height: 13px; }
+
+    .hero-note {
+      margin-top: 22px;
+      font-size: .68rem;
+      color: var(--subtle);
+      letter-spacing: .04em;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .hero-note::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .portrait-wrap {
+      position: relative;
+      max-width: 280px;
+      justify-self: end;
+      width: 100%;
+    }
+
+    .portrait {
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+    .portrait::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.03);
+      pointer-events: none;
+    }
+    .portrait img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 28%;
+    }
+
+    .portrait-placeholder {
+      height: 100%;
+      display: grid;
+      place-items: center;
+      color: var(--subtle);
+      font: 800 3.2rem "Manrope", sans-serif;
+      letter-spacing: -.05em;
+      background: linear-gradient(145deg, var(--surface-2), var(--surface-3));
+    }
+
+    .portrait-caption {
+      position: absolute;
+      left: -14px;
+      bottom: 20px;
+      padding: 10px 13px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: color-mix(in srgb, var(--surface) 94%, transparent);
+      backdrop-filter: blur(10px);
+      box-shadow: var(--shadow-sm);
+      font-size: .74rem;
+    }
+    .portrait-caption strong {
+      display: block;
+      font-size: .84rem;
+      font-weight: 700;
+      margin-bottom: 1px;
+    }
+
+    .home-highlights {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 36px;
+    }
+    .home-highlights .card {
+      text-align: left;
+      padding: 18px;
+    }
+    .home-highlights b {
+      display: block;
+      font: 700 .92rem "Manrope", sans-serif;
+      margin-bottom: 3px;
+      letter-spacing: -.015em;
+    }
+    .home-highlights span {
+      color: var(--muted);
+      font-size: .82rem;
+      line-height: 1.45;
+    }
+
+    /* ─── ABOUT ─── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 36px;
+      align-items: start;
+    }
+    .about-copy p {
+      margin: 0 0 15px;
+      color: var(--muted);
+      font-size: .94rem;
+    }
+    .about-copy p:last-child { margin-bottom: 0; }
+    .about-copy strong { color: var(--text); font-weight: 600; }
+
+    .principles { display: grid; gap: 10px; }
+    .principle {
+      padding: 15px 16px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface);
+      transition: border-color .2s;
+    }
+    .principle:hover {
+      border-color: color-mix(in srgb, var(--accent) 30%, var(--line));
+    }
+    .principle b {
+      display: block;
+      margin-bottom: 2px;
+      font: 700 .9rem "Manrope", sans-serif;
+    }
+    .principle span {
+      color: var(--muted);
+      font-size: .82rem;
+      line-height: 1.5;
+    }
+
+    /* ─── EXPERIENCE ─── */
+    .journey {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .journey-card {
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      transition: border-color .2s;
+      position: relative;
+    }
+    .journey-card:hover {
+      border-color: var(--line-strong);
+    }
+    .journey-card.highlight-card {
+      border-color: color-mix(in srgb, var(--accent) 28%, var(--line));
+    }
+    .journey-card.highlight-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 3px;
+      height: 100%;
+      background: var(--accent);
+      border-radius: 3px 0 0 3px;
+    }
+
+    .journey-card .meta {
+      color: var(--accent);
+      font-size: .66rem;
+      letter-spacing: .04em;
+    }
+    .journey-card h3 {
+      margin: 7px 0 2px;
+      font: 700 1.02rem "Manrope", sans-serif;
+      letter-spacing: -.02em;
+    }
+    .journey-card .role {
+      color: var(--muted);
+      font-size: .82rem;
+      font-weight: 500;
+    }
+    .journey-card p {
+      margin: 11px 0 0;
+      color: var(--muted);
+      font-size: .85rem;
+      line-height: 1.55;
+    }
+    .journey-card p + p { margin-top: 7px; }
+
+    /* ─── PROJECTS ─── */
+    .project-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+    .filter {
+      padding: 7px 13px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--muted);
+      font-size: .76rem;
+      font-weight: 600;
+      transition: border-color .15s, color .15s, background .15s;
+    }
+    .filter:hover {
+      border-color: var(--line-strong);
+      color: var(--text);
+    }
+    .filter[aria-pressed="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .project {
+      display: flex;
+      flex-direction: column;
+      min-height: 250px;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      transition: border-color .2s;
+      position: relative;
+    }
+    .project:hover {
+      border-color: color-mix(in srgb, var(--accent) 35%, var(--line));
+    }
+    .project.featured {
+      grid-column: 1 / -1;
+      min-height: 210px;
+      background: linear-gradient(135deg, var(--surface) 0%, var(--surface-2) 100%);
+      border-color: color-mix(in srgb, var(--accent) 22%, var(--line));
+    }
+
+    .project-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .project-index {
+      color: var(--subtle);
+      font-size: .66rem;
+      letter-spacing: .03em;
+    }
+    .status {
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--surface-3);
+      color: var(--muted);
+      font-size: .6rem;
+      letter-spacing: .03em;
+    }
+    .status.live {
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .project h3 {
+      margin: 12px 0 5px;
+      font: 700 1.12rem "Manrope", sans-serif;
+      letter-spacing: -.025em;
+    }
+    .project p {
+      color: var(--muted);
+      font-size: .85rem;
+      line-height: 1.55;
+    }
+    .project .detail {
+      margin-top: 7px;
+      font-size: .8rem;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 12px;
+    }
+    .tag {
+      padding: 3px 7px;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      color: var(--subtle);
+      font-size: .6rem;
+      letter-spacing: .02em;
+    }
+    .project-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: auto;
+      padding-top: 14px;
+    }
+    .project-links a {
+      color: var(--text);
+      font-size: .78rem;
+      font-weight: 600;
+      transition: color .15s;
+    }
+    .project-links a:hover { color: var(--accent); }
+    .project[hidden] { display: none !important; }
+
+    /* ─── SKILLS ─── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .skill-group {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface);
+      transition: border-color .2s;
+    }
+    .skill-group:hover {
+      border-color: var(--line-strong);
+    }
+    .skill-group h3 {
+      margin: 0 0 8px;
+      font: 700 .9rem "Manrope", sans-serif;
+      letter-spacing: -.015em;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .skill-group h3::before {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+    .skill-group p {
+      color: var(--muted);
+      font-size: .82rem;
+      line-height: 1.75;
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 28px;
+    }
+    .service {
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface);
+      transition: border-color .2s;
+    }
+    .service:hover {
+      border-color: color-mix(in srgb, var(--accent) 30%, var(--line));
+    }
+    .service .number {
+      color: var(--accent);
+      font: 500 .68rem "DM Mono", monospace;
+      letter-spacing: .04em;
+    }
+    .service h3 {
+      margin: 10px 0 5px;
+      font: 700 .98rem "Manrope", sans-serif;
+      letter-spacing: -.02em;
+    }
+    .service p {
+      color: var(--muted);
+      font-size: .83rem;
+      line-height: 1.5;
+    }
+
+    /* ─── CONTACT ─── */
+    .contact-panel {
+      padding: clamp(26px, 4.5vw, 42px);
+      border-radius: var(--radius-lg);
+      background: var(--accent);
+      color: var(--accent-ink);
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+    .contact-panel::before {
+      content: "";
+      position: absolute;
+      top: -35%;
+      right: -8%;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: rgba(0,0,0,.05);
+      pointer-events: none;
+    }
+    .contact-panel .eyebrow {
+      color: color-mix(in srgb, var(--accent-ink) 60%, transparent);
+    }
+    .contact-panel h2 {
+      max-width: 480px;
+      margin: 8px 0 6px;
+      font: 800 clamp(1.65rem, 3.6vw, 2.6rem)/1.08 "Manrope", sans-serif;
+      letter-spacing: -.035em;
+    }
+    .contact-panel p {
+      max-width: 400px;
+      color: color-mix(in srgb, var(--accent-ink) 72%, transparent);
+      font-size: .9rem;
+    }
+    .contact-panel .btn {
+      flex-shrink: 0;
+      background: var(--accent-ink);
+      color: var(--accent);
+      border-color: var(--accent-ink);
+      position: relative;
+      z-index: 1;
+    }
+    .contact-panel .btn:hover {
+      background: color-mix(in srgb, var(--accent-ink) 90%, white);
+    }
+
+    .contact-links {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .contact-links a {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface);
+      transition: border-color .2s;
+    }
+    .contact-links a:hover {
+      border-color: color-mix(in srgb, var(--accent) 30%, var(--line));
+    }
+    .contact-links strong {
+      font: 700 .9rem "Manrope", sans-serif;
+    }
+    .contact-links span {
+      color: var(--muted);
+      font-size: .8rem;
+    }
+
+    /* ─── Footer ─── */
+    footer {
+      padding: 20px 0 28px;
+      color: var(--subtle);
+      font-size: .76rem;
+      border-top: 1px solid var(--line);
+      position: relative;
+      z-index: 1;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    footer a {
+      color: var(--muted);
+      transition: color .15s;
+    }
+    footer a:hover { color: var(--accent); }
+
+    [hidden] { display: none !important; }
+
+    /* ─── Responsive ─── */
+    @media (max-width: 900px) {
+      .hero-grid { gap: 32px; }
+      .skills-grid, .service-grid, .contact-links { grid-template-columns: repeat(2, 1fr); }
+      .about-grid { gap: 28px; }
+      .home-highlights { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 720px) {
+      .wrap { width: min(100% - 32px, var(--max)); }
+      .nav { min-height: 58px; }
+      .nav-links { display: none; }
+      .menu-btn { display: grid; }
+
+      .hero-grid { grid-template-columns: 1fr; gap: 28px; }
+      .hero h1 { font-size: clamp(2.15rem, 9vw, 3.2rem); }
+
+      .portrait-wrap {
+        justify-self: start;
+        max-width: 200px;
+        margin-left: 12px;
+      }
+      .portrait-caption { left: -10px; bottom: 16px; }
+
+      .about-grid, .journey { grid-template-columns: 1fr; gap: 12px; }
+      .projects { grid-template-columns: 1fr; }
+      .project.featured { grid-column: auto; }
+      .skills-grid, .service-grid, .contact-links { grid-template-columns: 1fr 1fr; }
+
+      .contact-panel {
+        flex-direction: column;
+        align-items: start;
+      }
+    }
+
+    @media (max-width: 440px) {
+      .skills-grid, .service-grid, .contact-links { grid-template-columns: 1fr; }
+      .hero-actions .btn { flex: 1 1 auto; }
+      .project { padding: 16px; min-height: auto; }
+      .journey-card { padding: 16px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="#home" data-go="home" aria-label="Philemon Osae-Hienno Kodua home">
+        <span class="brand-mark">PK</span>
+        <span>Philemon Osae</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <button data-go="home" aria-current="page">Home</button>
+        <button data-go="about">About</button>
+        <button data-go="experience">Experience</button>
+        <button data-go="work">Projects</button>
+        <button data-go="skills">Skills</button>
+        <button data-go="contact">Contact</button>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" type="button"
+          aria-label="Switch to light theme" title="Toggle theme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>
+          </svg>
+        </button>
+
+        <button class="menu-btn" id="menuBtn" type="button"
+          aria-label="Open navigation menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile drawer -->
+  <div class="nav-drawer" id="navDrawer" hidden>
+    <div class="nav-panel">
+      <button class="nav-close" id="navClose" aria-label="Close menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <button data-go="home" aria-current="page">Home</button>
+      <button data-go="about">About</button>
+      <button data-go="experience">Experience</button>
+      <button data-go="work">Projects</button>
+      <button data-go="skills">Skills</button>
+      <button data-go="contact">Contact</button>
+    </div>
+  </div>
+
+  <main>
+    <div class="wrap">
+
+      <!-- ════════ HOME ════════ -->
+      <section id="home" class="page active">
+        <div class="hero">
+          <div class="hero-grid">
+            <div>
+              <div class="eyebrow">Full-Stack Developer · Accra, Ghana</div>
+              <h1>Building web and mobile applications that people actually use.</h1>
+              <p class="hero-copy">
+                I'm <strong>Philemon Osae-Hienno Kodua</strong> — Software Development Intern at Techten Planets and a BSc Web Application Development student at GCTU. I work primarily with JavaScript, React Native, Node.js and Supabase.
+              </p>
+              <div class="hero-actions">
+                <button class="btn btn-primary" data-go="work">
+                  View projects
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+                </button>
+                <a class="btn" href="cv.html">View CV</a>
+                <button class="btn" data-go="contact">Contact</button>
+              </div>
+              <div class="hero-note">CURRENT FOCUS · JAVASCRIPT · REACT NATIVE · NODE.JS · SUPABASE</div>
+            </div>
+
+            <div class="portrait-wrap">
+              <div class="portrait">
+                <img src="profile.jpg" alt="Portrait of Philemon Osae-Hienno Kodua"
+                  width="680" height="850" fetchpriority="high"
+                  onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+                <div class="portrait-placeholder" hidden>PK</div>
+              </div>
+              <div class="portrait-caption">
+                <strong>Based in Accra</strong>
+                <span class="muted">Available for work</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="home-highlights">
+            <div class="card">
+              <b>Software Development Intern</b>
+              <span>Techten Planets · 2026 – Present</span>
+            </div>
+            <div class="card">
+              <b>BSc Web Application Development</b>
+              <span>GCTU · Level 100</span>
+            </div>
+            <div class="card">
+              <b>GSTEP Youth Ambassador</b>
+              <span>Eastern Region Communications Coordinator</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ════════ ABOUT ════════ -->
+      <section id="about" class="page">
+        <div class="page-head">
+          <div class="eyebrow">About</div>
+          <h1>From a school project to building real products.</h1>
+          <p>I started coding because a team needed someone to turn an idea into a working app. That still drives how I work.</p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-copy">
+            <p>
+              In <strong>2023</strong> my team entered the Ghana Science and Tech Explorer Prize (GSTEP) with a prenatal wellness concept called <strong>Healthy Habits</strong>. We had research and design, but no one to build the product. Through our coach I was introduced to <strong>Techten Planets</strong>, took on the programming, and we reached the finals.
+            </p>
+            <p>
+              That project became the start of a longer path: training at Techten Planets as a student, then becoming a Software Development Intern in 2026, and beginning a <strong>BSc in Web Application Development at GCTU</strong>.
+            </p>
+            <p>
+              I focus on practical applications — class portals, booking flows, mobile tools — and care about clear interfaces, solid data models, and features that still work after launch.
+            </p>
+          </div>
+
+          <div class="principles">
+            <div class="principle">
+              <b>Start from the problem</b>
+              <span>Understand who will use the product and what they need to accomplish before choosing tools.</span>
+            </div>
+            <div class="principle">
+              <b>Ship and improve</b>
+              <span>Prefer working software with real feedback over long periods of theoretical planning.</span>
+            </div>
+            <div class="principle">
+              <b>Respect the details</b>
+              <span>Responsive layouts, access control, data integrity and maintainability matter as much as the first feature.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ════════ EXPERIENCE ════════ -->
+      <section id="experience" class="page">
+        <div class="page-head">
+          <div class="eyebrow">Experience</div>
+          <h1>Experience & education</h1>
+          <p>From early technical training through STEM school, university study, professional development and youth leadership.</p>
+        </div>
+
+        <div class="journey">
+          <article class="journey-card highlight-card">
+            <div class="meta">2026 — PRESENT</div>
+            <h3>Techten Planets</h3>
+            <div class="role">Software Development Intern</div>
+            <p>Moved from student trainee into a formal internship. Working on practical software development tasks and continuing to grow through real project work.</p>
+          </article>
+
+          <article class="journey-card">
+            <div class="meta">2023 — 2026</div>
+            <h3>Techten Planets</h3>
+            <div class="role">Student Trainee</div>
+            <p>Began learning software development before senior high school and continued during vacations. Trained in JavaScript, React Native and Expo, and started building Healthy Habits with a teammate.</p>
+          </article>
+
+          <article class="journey-card">
+            <div class="meta">OCT 2026 — PRESENT</div>
+            <h3>Ghana Communication Technology University</h3>
+            <div class="role">BSc Web Application Development · Level 100</div>
+            <p>Building a stronger foundation in web application development, software engineering and the technologies behind modern digital products.</p>
+          </article>
+
+          <article class="journey-card">
+            <div class="meta">DEC 2023 — JUN 2026</div>
+            <h3>Abomosu STEM Senior High School</h3>
+            <div class="role">Engineering</div>
+            <p>STEM pathway with practical exposure to C++ programming, Arduino kits and introductory hardware-based programming.</p>
+          </article>
+
+          <article class="journey-card highlight-card">
+            <div class="meta">GSTEP 2023</div>
+            <h3>Healthy Habits — Finalist</h3>
+            <div class="role">Ghana Science and Tech Explorer Prize Challenge</div>
+            <p>Took the team’s prenatal wellness concept from idea to a working demonstration. Advanced to the finals and presented the project at the exhibition stand.</p>
+          </article>
+
+          <article class="journey-card highlight-card">
+            <div class="meta">2025 · YEAR 4 COHORT</div>
+            <h3>GSTEP Youth Steering Group</h3>
+            <div class="role">Eastern Region Communications Coordinator · Youth Ambassador</div>
+            <p>Inducted in Koforidua as part of the Year 4 (2025) cohort. Represented the STEM initiative across the Eastern Region, supported student innovators and promoted STEM education in local schools and communities.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ════════ PROJECTS ════════ -->
+      <section id="work" class="page">
+        <div class="page-head">
+          <div class="eyebrow">Projects</div>
+          <h1>Selected work</h1>
+          <p>Web applications, mobile experiments and interactive sites. ClassHub is the strongest technical example; the rest show range across booking flows, audio and event experiences.</p>
+        </div>
+
+        <div class="project-toolbar" role="group" aria-label="Filter projects">
+          <button class="filter" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter" type="button" data-filter="webapp" aria-pressed="false">Web apps</button>
+          <button class="filter" type="button" data-filter="website" aria-pressed="false">Websites</button>
+          <button class="filter" type="button" data-filter="mobile" aria-pressed="false">Mobile</button>
+          <button class="filter" type="button" data-filter="invite" aria-pressed="false">Invitations</button>
+        </div>
+
+        <div class="projects" id="projectGrid">
+          <article class="project featured" data-category="webapp">
+            <div class="project-top">
+              <span class="project-index">01 / FLAGSHIP</span>
+              <span class="status live">LIVE</span>
+            </div>
+            <h3>ClassHub — Secure Class Portal</h3>
+            <p>A resource hub for GCTU students that centralises course materials, past questions, announcements, timetables and student requests.</p>
+            <p class="detail">Designed around student and course-rep workflows, with authentication, role-based features, file storage and Supabase Row Level Security so access stays scoped correctly.</p>
+            <div class="tags">
+              <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span>
+              <span class="tag">Supabase</span><span class="tag">PostgreSQL</span><span class="tag">RLS</span><span class="tag">Vercel</span>
+            </div>
+            <div class="project-links">
+              <a href="https://classhub2.vercel.app" target="_blank" rel="noopener noreferrer">Live site ↗</a>
+              <a href="https://github.com/Philemon-Osae/classhub2" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </div>
+          </article>
+
+          <article class="project" data-category="mobile">
+            <div class="project-top">
+              <span class="project-index">02 / MOBILE</span>
+              <span class="status">IN PROGRESS</span>
+            </div>
+            <h3>Healthy Habits — Prenatal Wellness</h3>
+            <p>Prenatal wellness app concept for Ghana, started as the GSTEP 2023 finalist project and continued as a React Native + Expo build.</p>
+            <p class="detail">Explores guided wellness routines and an offline-first approach intended for community settings with limited connectivity.</p>
+            <div class="tags">
+              <span class="tag">React Native</span><span class="tag">Expo</span><span class="tag">Mobile UX</span><span class="tag">Offline-first</span>
+            </div>
+            <div class="project-links">
+              <span class="muted">GSTEP 2023 finalist</span>
+              <a href="https://github.com/Philemon-Osae/healthyHabits" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </div>
+          </article>
+
+          <article class="project" data-category="website">
+            <div class="project-top">
+              <span class="project-index">03 / BOOKING</span>
+              <span class="status live">LIVE</span>
+            </div>
+            <h3>Phil Tech — Campus Business Booking</h3>
+            <p>Service site that presents packages clearly and routes prospective customers into a direct WhatsApp booking conversation.</p>
+            <div class="tags">
+              <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">WhatsApp</span>
+            </div>
+            <div class="project-links">
+              <a href="https://phil-tech-two.vercel.app" target="_blank" rel="noopener noreferrer">Live site ↗</a>
+              <a href="https://github.com/Philemon-Osae/phil-tech" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </div>
+          </article>
+
+          <article class="project" data-category="website">
+            <div class="project-top">
+              <span class="project-index">04 / INTERACTIVE</span>
+              <span class="status live">LIVE</span>
+            </div>
+            <h3>Phil Jazzy — Drummer Portfolio</h3>
+            <p>Musician portfolio that combines booking presence with browser-based audio experiences built on the Web Audio API.</p>
+            <div class="tags">
+              <span class="tag">JavaScript</span><span class="tag">Web Audio API</span><span class="tag">HTML</span><span class="tag">CSS</span>
+            </div>
+            <div class="project-links">
+              <a href="https://phil-jazzy.netlify.app" target="_blank" rel="noopener noreferrer">Live site ↗</a>
+              <a href="https://github.com/Philemon-Osae/Phil-Jazzy" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </div>
+          </article>
+
+          <article class="project" data-category="webapp">
+            <div class="project-top">
+              <span class="project-index">05 / BOOKING SYSTEM</span>
+              <span class="status live">LIVE</span>
+            </div>
+            <h3>Kwamepapaa — Booking & Rental</h3>
+            <p>Booking and rental site with a quote calculator, bundle discounts and a WhatsApp-led enquiry flow.</p>
+            <div class="tags">
+              <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">WhatsApp</span>
+            </div>
+            <div class="project-links">
+              <a href="https://kwamepapaa.netlify.app" target="_blank" rel="noopener noreferrer">Live site ↗</a>
+              <a href="https://github.com/Philemon-Osae/Kwamepapa-s-site" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </div>
+          </article>
+
+          <article class="project" data-category="invite">
+            <div class="project-top">
+              <span class="project-index">06 / EVENT</span>
+              <span class="status live">LIVE</span>
+            </div>
+            <h3>Wedding Invitation GH — V1</h3>
+            <p>Digital wedding invitation with event information and guest-friendly planning details.</p>
+            <div class="tags">
+              <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span>
+            </div>
+            <div class="project-links">
+              <a href="https://weddinginvitation-gh.netlify.app" target="_blank" rel="noopener noreferrer">Live site ↗</a>
+              <a href="https://github.com/Philemon-Osae/wed" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </div>
+          </article>
+
+          <article class="project" data-category="invite">
+            <div class="project-top">
+              <span class="project-index">07 / EVENT</span>
+              <span class="status live">LIVE</span>
+            </div>
+            <h3>Wedding Invitation GH — V2</h3>
+            <p>Second iteration of the digital invitation, refining presentation and guest experience.</p>
+            <div class="tags">
+              <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span>
+            </div>
+            <div class="project-links">
+              <a href="https://wedding-invitation-gh.netlify.app" target="_blank" rel="noopener noreferrer">Live site ↗</a>
+            </div>
+          </article>
+
+          <article class="project" data-category="website">
+            <div class="project-top">
+              <span class="project-index">08 / MUSICIAN</span>
+              <span class="status live">LIVE</span>
+            </div>
+            <h3>Adom Trombonist</h3>
+            <p>Portfolio site for a trombonist — introduces the musician and makes it easy for visitors to get in touch.</p>
+            <div class="tags">
+              <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span>
+            </div>
+            <div class="project-links">
+              <a href="https://adom-the-trombonist-gh.netlify.app" target="_blank" rel="noopener noreferrer">Live site ↗</a>
+              <a href="https://github.com/Philemon-Osae/Adom-s-site" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ════════ SKILLS ════════ -->
+      <section id="skills" class="page">
+        <div class="page-head">
+          <div class="eyebrow">Skills</div>
+          <h1>Tools I work with</h1>
+          <p>Practical stack built through training, university study and independent project work.</p>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-group">
+            <h3>Frontend</h3>
+            <p>HTML5<br>CSS3<br>JavaScript<br>React fundamentals<br>Responsive, mobile-first interfaces</p>
+          </div>
+          <div class="skill-group">
+            <h3>Mobile</h3>
+            <p>React Native<br>Expo<br>React Navigation<br>Mobile application workflows<br>Offline-first concepts</p>
+          </div>
+          <div class="skill-group">
+            <h3>Backend</h3>
+            <p>Node.js<br>Express.js<br>REST API fundamentals<br>Authentication concepts</p>
+          </div>
+          <div class="skill-group">
+            <h3>Databases</h3>
+            <p>Supabase<br>PostgreSQL<br>Row Level Security (RLS)<br>MySQL<br>Firebase</p>
+          </div>
+          <div class="skill-group">
+            <h3>Engineering foundations</h3>
+            <p>C++ fundamentals<br>Arduino programming<br>Hardware and software interaction<br>Problem solving</p>
+          </div>
+          <div class="skill-group">
+            <h3>Tools & integrations</h3>
+            <p>Git & GitHub<br>Vercel & Netlify<br>Web Audio API<br>WhatsApp links<br>Expo Go</p>
+          </div>
+        </div>
+
+        <div class="page-head" style="margin-top:44px;margin-bottom:20px">
+          <div class="eyebrow">What I build</div>
+          <h1 style="font-size:clamp(1.4rem,2.8vw,1.95rem)">Areas of focus</h1>
+        </div>
+
+        <div class="service-grid">
+          <article class="service">
+            <div class="number">01</div>
+            <h3>Websites & landing pages</h3>
+            <p>Responsive sites for individuals, creatives, small businesses and organisations.</p>
+          </article>
+          <article class="service">
+            <div class="number">02</div>
+            <h3>Booking experiences</h3>
+            <p>Service and booking flows that present information clearly and help customers enquire.</p>
+          </article>
+          <article class="service">
+            <div class="number">03</div>
+            <h3>Web & mobile applications</h3>
+            <p>Practical interfaces and data-backed features using JavaScript, React Native and Supabase.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ════════ CONTACT ════════ -->
+      <section id="contact" class="page">
+        <div class="contact-panel">
+          <div>
+            <div class="eyebrow">Contact</div>
+            <h2>Open to opportunities and collaborations.</h2>
+            <p>If you have a project, internship, or role that fits, feel free to reach out.</p>
+          </div>
+          <a class="btn" href="mailto:philemonosae1@gmail.com">
+            Email me
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+          </a>
+        </div>
+
+        <div class="contact-links">
+          <a href="mailto:philemonosae1@gmail.com">
+            <strong>Email</strong>
+            <span>philemonosae1@gmail.com</span>
+          </a>
+          <a href="https://github.com/Philemon-Osae" target="_blank" rel="noopener noreferrer">
+            <strong>GitHub</strong>
+            <span>@Philemon-Osae</span>
+          </a>
+          <a href="https://www.linkedin.com/in/philemon-osae-hienno-kodua-650492304" target="_blank" rel="noopener noreferrer">
+            <strong>LinkedIn</strong>
+            <span>Philemon Osae-Hienno Kodua</span>
+          </a>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© <span id="year"></span> Philemon Osae-Hienno Kodua</span>
+      <span>Built in Accra, Ghana</span>
+      <span>
+        <a href="https://github.com/Philemon-Osae" target="_blank" rel="noopener noreferrer">GitHub</a>
+        ·
+        <a href="https://www.linkedin.com/in/philemon-osae-hienno-kodua-650492304" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </span>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const themeToggle = document.getElementById('themeToggle');
+      const menuBtn = document.getElementById('menuBtn');
+      const drawer = document.getElementById('navDrawer');
+      const pages = ['home', 'about', 'experience', 'work', 'skills', 'contact'];
+
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      /* Theme */
+      function updateThemeButton() {
+        const isDark = root.dataset.theme !== 'light';
+        themeToggle.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
+      }
+      updateThemeButton();
+
+      themeToggle.addEventListener('click', () => {
+        const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+        root.dataset.theme = next;
+        try { localStorage.setItem('theme', next); } catch (_) {}
+        updateThemeButton();
+      });
+
+      /* Navigation */
+      function show(id, push) {
+        if (pages.indexOf(id) < 0) id = 'home';
+
+        pages.forEach(p => {
+          const el = document.getElementById(p);
+          if (el) el.classList.toggle('active', p === id);
+        });
+
+        document.querySelectorAll('.nav-links button, .nav-panel button[data-go]').forEach(b => {
+          if (b.dataset.go === id) b.setAttribute('aria-current', 'page');
+          else b.removeAttribute('aria-current');
+        });
+
+        if (push) history.replaceState(null, '', '#' + id);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        closeDrawer();
+      }
+
+      function openDrawer() {
+        drawer.hidden = false;
+        requestAnimationFrame(() => drawer.classList.add('open'));
+        menuBtn.setAttribute('aria-expanded', 'true');
+        document.body.style.overflow = 'hidden';
+      }
+      function closeDrawer() {
+        drawer.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+        setTimeout(() => { drawer.hidden = true; }, 280);
+      }
+
+      menuBtn.addEventListener('click', openDrawer);
+      document.getElementById('navClose').addEventListener('click', closeDrawer);
+      drawer.addEventListener('click', e => { if (e.target === drawer) closeDrawer(); });
+
+      document.addEventListener('click', e => {
+        const t = e.target.closest('[data-go]');
+        if (t) {
+          e.preventDefault();
+          show(t.dataset.go, true);
+        }
+      });
+
+      window.addEventListener('hashchange', () => show(location.hash.slice(1) || 'home'));
+      if (location.hash) show(location.hash.slice(1));
+      else show('home');
+
+      /* Project filters */
+      document.querySelectorAll('.filter').forEach(button => {
+        button.addEventListener('click', () => {
+          const filter = button.dataset.filter;
+          document.querySelectorAll('.filter').forEach(item => {
+            item.setAttribute('aria-pressed', String(item === button));
+          });
+          document.querySelectorAll('.project').forEach(card => {
+            card.hidden = filter !== 'all' && card.dataset.category !== filter;
+          });
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
