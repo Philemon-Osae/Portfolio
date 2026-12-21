@@ -1,4 +1,4 @@
-const CACHE = "phil-quiz-v7";
+const CACHE = "phil-quiz-v8";
 self.addEventListener("install", (e) => {
   self.skipWaiting();
   e.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(["./", "./quiz.html", "./manifest.json", "./profile.jpg"])));
