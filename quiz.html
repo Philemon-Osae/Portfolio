@@ -6,9 +6,6 @@
 <title>Phil's Dev Quiz - Learn & Play</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#00A651">
-<link rel="apple-touch-icon" href="profile.jpg">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Phil's Quiz">
 <style>
   *{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',system-ui,sans-serif}
   body{background:#F2F4F3;color:#111;padding-bottom:90px}
@@ -70,7 +67,7 @@
     <div class="hero"><span class="badge">LEARN FIRST • THEN QUIZ</span><h2>Learn today.<br>Quiz tomorrow.<br>Become Pro.</h2><p>Don't guess. First learn the terms in Learn tab, then test yourself. 100 terms • 500 questions.</p><button class="hero-btn" onclick="goTo('learn')">📚 Learn Now</button><button class="hero-btn2" onclick="goTo('quiz')">▶ Quiz</button></div>
     <div class="stats"><div class="stat"><b id="totalScore">0</b><span>Total Points</span></div><div class="stat"><b id="streak">0</b><span>Day Streak</span></div><div class="stat"><b id="quizzesTaken">0</b><span>Quizzes</span></div></div>
     <p style="font-size:12px;text-align:center;color:#888" id="levelLabel">Level: Beginner 🌱</p>
-    <div class="card"><h3>How to use this app like a pro:</h3><p>1. Go to <b>Learn</b> → Read 10 terms<br>2. Go to <b>Quiz</b> → Take Daily Quiz<br>3. Check <b>Profile</b> → See your score<br>4. Screenshot score → Send to Meta AI</p></div>
+    <div class="card"><h3>Your daily routine:</h3><p>1. Go to <b>Learn</b> → Read 10 terms<br>2. Go to <b>Quiz</b> → Take Daily Quiz<br>3. Check <b>Profile</b> → See your progress</p></div>
     <div class="quote" id="dailyQuote"></div>
     <div class="card"><h3>Today's Daily Quiz</h3><p>10 random questions. Beat yesterday's score.</p><button class="btn btn-green" onclick="startQuiz('daily')">▶ Start Daily Quiz</button></div>
   </div>
@@ -96,7 +93,7 @@
     </div>
     <div id="resultScreen" class="hidden">
       <button class="back-btn" onclick="showQuizHome()">← Back to Quiz Menu</button>
-      <div class="card" style="text-align:center"><h3>Well Done, Phil! 🎉</h3><div class="score-big" id="finalScore"></div><p id="resultMsg"></p><div class="quote" id="resultQuote"></div><p style="font-size:13px;color:#888">Screenshot this and send to Meta AI!</p><button class="btn btn-green" onclick="showQuizHome()">Back to Quiz</button><button class="btn btn-yellow" onclick="startQuiz('daily')">Play Again</button><button class="btn btn-white" onclick="goTo('home')">Back to Home</button></div>
+      <div class="card" style="text-align:center"><h3>Well Done, Phil! 🎉</h3><div class="score-big" id="finalScore"></div><p id="resultMsg"></p><div class="quote" id="resultQuote"></div><button class="btn btn-green" onclick="showQuizHome()">Back to Quiz</button><button class="btn btn-yellow" onclick="startQuiz('daily')">Play Again</button><button class="btn btn-white" onclick="goTo('home')">Back to Home</button></div>
     </div>
   </div>
   <div id="page-profile" class="hidden">
@@ -117,7 +114,7 @@
   <button class="nav-item" onclick="goTo('profile',this)"><i>👤</i>Profile</button>
 </nav>
 <div id="modalBg" class="modal-bg hidden">
-  <div class="modal"><h3 id="modalTitle">Are you sure?</h3><p id="modalText">This action cannot be undone.</p><div class="row"><button class="btn btn-white" style="margin:0" onclick="closeModal()">Cancel</button><button class="btn btn-red" style="margin:0" id="modalConfirmBtn" onclick="confirmModal()">Yes, Delete</button></div></div>
+  <div class="modal"><h3 id="modalTitle">Delete All Data?</h3><p id="modalText">This will delete ALL your scores, streak and history. You will start from 0. Are you sure?</p><div class="row"><button class="btn btn-white" style="margin:0" onclick="closeModal()">Cancel</button><button class="btn btn-red" style="margin:0" id="modalConfirmBtn" onclick="confirmModal()">Yes, Delete All</button></div></div>
 </div>
 <div id="toast" class="toast hidden"></div>
 <script>
@@ -346,12 +343,25 @@ function updateStats(){
   list.innerHTML = hist.length===0 ? '<p style="color:#888;font-size:14px">No quizzes yet. Learn 10 terms, then take quiz!</p>' : '';
   hist.slice(0,5).forEach(h=>{ const div=document.createElement('div'); div.className='history-item'; div.innerHTML=`<span>${h.date}</span><b>${h.score}/${h.total} • ${h.percent}%</b>`; list.appendChild(div); });
 }
-function openModal(title, text, confirmLabel, action){ pendingAction = action; document.getElementById('modalTitle').innerText = title; document.getElementById('modalText').innerText = text; document.getElementById('modalConfirmBtn').innerText = confirmLabel; document.getElementById('modalBg').classList.remove('hidden'); }
+// FIXED MODAL - Shows correct text, no generic "Are you sure?"
 function closeModal(){ document.getElementById('modalBg').classList.add('hidden'); pendingAction=null; }
 function confirmModal(){ const a = pendingAction; closeModal(); if(a) a(); }
-function askQuitQuiz(){ openModal('Quit Quiz?', 'Your score for this quiz will not be saved. Are you sure you want to quit?', 'Yes, Quit', ()=>{ document.getElementById('quizScreen').classList.add('hidden'); document.getElementById('resultScreen').classList.add('hidden'); document.getElementById('quizMenu').classList.remove('hidden'); goTo('home'); showToast('Quiz quit. No score saved.'); }); }
-function askClearHistory(){ openModal('Delete All Data?', 'This will delete ALL your scores, streak and history. You will start from 0. Are you sure?', 'Yes, Delete All', ()=>{ localStorage.clear(); updateStats(); showToast('All data deleted. Fresh start!'); }); }
+function askQuitQuiz(){
+  document.getElementById('modalTitle').innerText = 'Quit Quiz?';
+  document.getElementById('modalText').innerText = 'Your score for this quiz will not be saved. Are you sure you want to quit?';
+  document.getElementById('modalConfirmBtn').innerText = 'Yes, Quit';
+  pendingAction = ()=>{ document.getElementById('quizScreen').classList.add('hidden'); document.getElementById('resultScreen').classList.add('hidden'); document.getElementById('quizMenu').classList.remove('hidden'); goTo('home'); showToast('Quiz quit. No score saved.'); };
+  document.getElementById('modalBg').classList.remove('hidden');
+}
+function askClearHistory(){
+  document.getElementById('modalTitle').innerText = 'Delete All Data?';
+  document.getElementById('modalText').innerText = 'This will delete ALL your scores, streak and history. You will start from 0. Are you sure?';
+  document.getElementById('modalConfirmBtn').innerText = 'Yes, Delete All';
+  pendingAction = ()=>{ localStorage.clear(); updateStats(); showToast('All data deleted. Fresh start!'); };
+  document.getElementById('modalBg').classList.remove('hidden');
+}
 function showToast(msg){ const t=document.getElementById('toast'); t.innerText=msg; t.classList.remove('hidden'); setTimeout(()=>t.classList.add('hidden'), 2500); }
+document.getElementById('modalBg').addEventListener('click', (e)=>{ if(e.target.id==='modalBg') closeModal(); });
 document.getElementById('dateLabel').innerText = new Date().toDateString() + " • 500 Questions";
 document.getElementById('dailyQuote').innerText = "💡 " + QUOTES[Math.floor(Math.random()*QUOTES.length)];
 updateStats(); renderTerms();
