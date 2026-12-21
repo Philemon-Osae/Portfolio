@@ -3,75 +3,83 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Phil's Dev Quiz - Learn & Play</title>
+<title>Phil's Dev Quiz — Learn & Play</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#00A651">
+<meta name="description" content="Personal learning app for Philemon Kodua. 100 dev terms, 500 quiz questions, streaks and history.">
 <style>
-  *{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',system-ui,sans-serif}
-  body{background:#F2F4F3;color:#111;padding-bottom:90px}
+  :root{--green:#00A651;--green-dark:#0A4D2E;--yellow:#FDB913;--bg:#F2F4F3;--card:#fff;--text:#111;--muted:#666;--border:#eee;--radius:16px}
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',system-ui,-apple-system,sans-serif}
+  body{background:var(--bg);color:var(--text);padding-bottom:92px}
   .container{max-width:520px;margin:0 auto;padding:16px 16px 0}
+  /* Header */
   .topbar{display:flex;align-items:center;gap:12px;padding:10px 0}
-  .topbar img{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid #00A651}
-  .topbar h1{font-size:19px} .topbar p{font-size:12px;color:#666}
-  .topbar .streak{margin-left:auto;background:#FFF3CD;padding:8px 12px;border-radius:99px;font-weight:800;font-size:13px}
-  .hero{background:linear-gradient(135deg,#00A651,#0A4D2E);color:#fff;border-radius:20px;padding:22px}
-  .hero h2{font-size:23px;line-height:1.2} .hero p{font-size:14px;opacity:.9;margin:8px 0 14px;line-height:1.5}
-  .hero-btn{background:#FDB913;color:#111;border:0;padding:13px 18px;border-radius:12px;font-weight:800;font-size:14px}
-  .hero-btn2{background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.4);padding:13px 16px;border-radius:12px;font-weight:700;margin-left:8px}
+  .topbar img{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid var(--green)}
+  .topbar h1{font-size:19px}.topbar p{font-size:12px;color:var(--muted)}
+  .streak-pill{margin-left:auto;background:#FFF3CD;padding:8px 12px;border-radius:99px;font-weight:800;font-size:13px}
+  /* Hero / Cards */
+  .hero{background:linear-gradient(135deg,var(--green),var(--green-dark));color:#fff;border-radius:20px;padding:22px}
+  .hero h2{font-size:23px;line-height:1.2}.hero p{font-size:14px;opacity:.9;margin:8px 0 14px;line-height:1.5}
+  .badge{display:inline-block;background:var(--yellow);color:#111;padding:4px 10px;border-radius:99px;font-size:11px;font-weight:800}
   .stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:14px 0}
-  .stat{background:#fff;border-radius:16px;padding:14px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.05)}
-  .stat b{font-size:21px;color:#00A651;display:block} .stat span{font-size:11px;color:#888;text-transform:uppercase}
-  .card{background:#fff;border-radius:20px;padding:18px;margin:12px 0;box-shadow:0 2px 10px rgba(0,0,0,.05)}
-  .card h3{font-size:17px;margin-bottom:6px} .card p{font-size:14px;color:#666;line-height:1.5}
+  .stat{background:var(--card);border-radius:var(--radius);padding:14px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+  .stat b{font-size:21px;color:var(--green);display:block}.stat span{font-size:11px;color:#888;text-transform:uppercase}
+  .card{background:var(--card);border-radius:20px;padding:18px;margin:12px 0;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+  .card h3{font-size:17px;margin-bottom:6px}.card p{font-size:14px;color:var(--muted);line-height:1.5}
+  /* Buttons */
   .btn{width:100%;padding:15px;border:0;border-radius:14px;font-size:15px;font-weight:700;cursor:pointer;margin-top:10px}
-  .btn-green{background:#00A651;color:#fff} .btn-yellow{background:#FDB913;color:#111} .btn-white{background:#F1F1F1;color:#111;border:1px solid #e5e5e5} .btn-dark{background:#111;color:#fff} .btn-red{background:#FEE2E2;color:#B91C1C}
+  .btn-green{background:var(--green);color:#fff}.btn-yellow{background:var(--yellow);color:#111}.btn-white{background:#F1F1F1;color:#111;border:1px solid #e5e5e5}
+  .btn:active{transform:scale(.98)}
+  .hero-btn{background:var(--yellow);color:#111;border:0;padding:13px 18px;border-radius:12px;font-weight:800;font-size:14px;cursor:pointer}
+  .hero-btn2{background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.4);padding:13px 16px;border-radius:12px;font-weight:700;cursor:pointer;margin-left:8px}
   .back-btn{background:#111;color:#fff;border:0;padding:12px 16px;border-radius:12px;font-weight:700;margin-bottom:12px;cursor:pointer;width:100%;text-align:left;font-size:14px}
+  /* Quiz */
   .option{width:100%;text-align:left;background:#F6F6F6;border:2px solid transparent;padding:15px;border-radius:14px;margin-top:10px;font-size:15px;cursor:pointer;line-height:1.4}
-  .option.correct{background:#D1FAE5;border-color:#00A651} .option.wrong{background:#FEE2E2;border-color:#EF4444}
-  .progress{height:8px;background:#eee;border-radius:99px;overflow:hidden;margin:10px 0} .progress div{height:100%;background:#00A651;width:0%;transition:.3s}
-  .quote{background:#E8F5E9;border-left:4px solid #00A651;padding:14px;border-radius:12px;font-size:14px;line-height:1.5;color:#0A4D2E;margin:12px 0}
-  .hidden{display:none} .badge{display:inline-block;background:#FDB913;color:#111;padding:4px 10px;border-radius:99px;font-size:11px;font-weight:800}
-  .search{width:100%;padding:14px 16px;border:1px solid #e5e5e5;border-radius:14px;font-size:15px;background:#fff;outline:none}
+  .option:disabled{cursor:default;opacity:.95}
+  .option.correct{background:#D1FAE5;border-color:var(--green)}.option.wrong{background:#FEE2E2;border-color:#EF4444}
+  .progress{height:8px;background:#eee;border-radius:99px;overflow:hidden;margin:10px 0}.progress div{height:100%;background:var(--green);width:0%;transition:width .3s}
+  .quote{background:#E8F5E9;border-left:4px solid var(--green);padding:14px;border-radius:12px;font-size:14px;line-height:1.5;color:var(--green-dark);margin:12px 0}
+  .hidden{display:none!important}
+  /* Learn */
+  .search{width:100%;padding:14px 16px;border:1px solid var(--border);border-radius:14px;font-size:15px;background:#fff;outline:none}
   .chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0;scrollbar-width:none}
   .chip{white-space:nowrap;padding:9px 14px;border-radius:99px;background:#eee;border:0;font-size:13px;font-weight:600;cursor:pointer}
   .chip.active{background:#111;color:#fff}
   .term{background:#fff;border-radius:16px;padding:16px;margin-bottom:10px;box-shadow:0 1px 6px rgba(0,0,0,.04);cursor:pointer}
-  .term b{font-size:16px} .term span{font-size:11px;background:#E8F5E9;color:#0A4D2E;padding:3px 8px;border-radius:99px;margin-left:6px;font-weight:700;text-transform:uppercase}
+  .term b{font-size:16px}.term span{font-size:11px;background:#E8F5E9;color:var(--green-dark);padding:3px 8px;border-radius:99px;margin-left:6px;font-weight:700;text-transform:uppercase}
   .term p{font-size:14px;color:#555;margin-top:6px;line-height:1.5}
   .lesson-card{background:#111;color:#fff;border-radius:20px;padding:22px;text-align:center}
-  .lesson-card h2{font-size:28px;margin:10px 0} .lesson-card p{font-size:16px;line-height:1.6;color:#ddd}
-  .bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #e5e5e5;display:flex;justify-content:space-around;padding:10px 0 14px;z-index:90}
+  .lesson-card h2{font-size:28px;margin:10px 0}.lesson-card p{font-size:16px;line-height:1.6;color:#ddd}
+  /* Nav / Profile */
+  .bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--border);display:flex;justify-content:space-around;padding:10px 0 14px;z-index:90}
   .nav-item{flex:1;text-align:center;background:none;border:0;font-size:11px;color:#888;cursor:pointer}
-  .nav-item.active{color:#00A651;font-weight:800}
-  .nav-item i{display:block;font-size:22px;margin-bottom:2px;font-style:normal}
-  .profile-big{text-align:center;padding:20px 0}
-  .profile-big img{width:100px;height:100px;border-radius:50%;object-fit:cover;border:4px solid #FDB913}
+  .nav-item.active{color:var(--green);font-weight:800}.nav-item i{display:block;font-size:22px;margin-bottom:2px;font-style:normal}
+  .profile-big{text-align:center;padding:20px 0}.profile-big img{width:100px;height:100px;border-radius:50%;object-fit:cover;border:4px solid var(--yellow)}
   .history-item{background:#F8F8F8;padding:12px;border-radius:12px;display:flex;justify-content:space-between;margin-bottom:8px;font-size:14px}
-  .score-big{font-size:64px;text-align:center;color:#00A651;font-weight:900}
-  .small-link{font-size:12px;color:#999;text-align:center;display:block;margin-top:16px;cursor:pointer;text-decoration:underline}
-  .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;z-index:999;padding:20px}
-  .modal{background:#fff;border-radius:20px;padding:22px;width:100%;max-width:360px;text-align:center}
-  .modal h3{font-size:18px;margin-bottom:8px} .modal p{font-size:14px;color:#666;line-height:1.5}
-  .modal .row{display:flex;gap:10px;margin-top:16px} .modal .row button{flex:1}
+  .score-big{font-size:64px;text-align:center;color:var(--green);font-weight:900}
   .toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:12px 18px;border-radius:99px;font-size:13px;font-weight:700;z-index:1000;white-space:nowrap}
 </style>
 </head>
 <body>
 <div class="container">
-  <div class="topbar">
+  <header class="topbar">
     <img src="profile.jpg" alt="Phil" onerror="this.src='https://ui-avatars.com/api/?name=Phil&background=FDB913&color=111&bold=true'">
     <div><h1>Hi, Phil 👋</h1><p id="dateLabel">Today • Keep learning</p></div>
-    <div class="streak">🔥 <span id="streakTop">0</span></div>
-  </div>
-  <div id="page-home">
-    <div class="hero"><span class="badge">LEARN FIRST • THEN QUIZ</span><h2>Learn today.<br>Quiz tomorrow.<br>Become Pro.</h2><p>Don't guess. First learn the terms in Learn tab, then test yourself. 100 terms • 500 questions.</p><button class="hero-btn" onclick="goTo('learn')">📚 Learn Now</button><button class="hero-btn2" onclick="goTo('quiz')">▶ Quiz</button></div>
-    <div class="stats"><div class="stat"><b id="totalScore">0</b><span>Total Points</span></div><div class="stat"><b id="streak">0</b><span>Day Streak</span></div><div class="stat"><b id="quizzesTaken">0</b><span>Quizzes</span></div></div>
+    <div class="streak-pill">🔥 <span id="streakTop">0</span></div>
+  </header>
+
+  <!-- HOME -->
+  <main id="page-home">
+    <section class="hero"><span class="badge">LEARN FIRST • THEN QUIZ</span><h2>Learn today.<br>Quiz tomorrow.<br>Become Pro.</h2><p>Learn the terms in Learn tab, then test yourself. 100 terms • 500 questions.</p><button class="hero-btn" onclick="goTo('learn')">📚 Learn Now</button><button class="hero-btn2" onclick="goTo('quiz')">▶ Quiz</button></section>
+    <section class="stats"><div class="stat"><b id="totalScore">0</b><span>Total Points</span></div><div class="stat"><b id="streak">0</b><span>Day Streak</span></div><div class="stat"><b id="quizzesTaken">0</b><span>Quizzes</span></div></section>
     <p style="font-size:12px;text-align:center;color:#888" id="levelLabel">Level: Beginner 🌱</p>
-    <div class="card"><h3>Your daily routine:</h3><p>1. Go to <b>Learn</b> → Read 10 terms<br>2. Go to <b>Quiz</b> → Take Daily Quiz<br>3. Check <b>Profile</b> → See your progress</p></div>
+    <section class="card"><h3>Your daily routine</h3><p>1. <b>Learn</b> → Read 10 terms<br>2. <b>Quiz</b> → Take Daily Quiz<br>3. <b>Profile</b> → Track your progress</p></section>
     <div class="quote" id="dailyQuote"></div>
-    <div class="card"><h3>Today's Daily Quiz</h3><p>10 random questions. Beat yesterday's score.</p><button class="btn btn-green" onclick="startQuiz('daily')">▶ Start Daily Quiz</button></div>
-  </div>
-  <div id="page-learn" class="hidden">
+    <section class="card"><h3>Today's Daily Quiz</h3><p>10 random questions. Beat yesterday's score.</p><button class="btn btn-green" onclick="startQuiz('daily')">▶ Start Daily Quiz</button></section>
+  </main>
+
+  <!-- LEARN -->
+  <main id="page-learn" class="hidden">
     <button class="back-btn" onclick="goTo('home')">← Back to Home</button>
     <h2 style="font-size:22px">Learn Terms 📚</h2>
     <p style="font-size:13px;color:#666;margin:6px 0 12px">Learn first, then you can answer quiz easily. Tap any term to open lesson.</p>
@@ -79,8 +87,10 @@
     <div class="chips"><button class="chip active" onclick="setCat('all',this)">All</button><button class="chip" onclick="setCat('frontend',this)">Frontend</button><button class="chip" onclick="setCat('backend',this)">Backend</button><button class="chip" onclick="setCat('mobile',this)">Mobile</button><button class="chip" onclick="setCat('general',this)">General</button></div>
     <div id="termList"></div>
     <div id="lessonView" class="hidden"><button class="back-btn" onclick="closeLesson()">← Back to All Terms</button><div class="lesson-card"><span class="badge" id="lessonCat">FRONTEND</span><h2 id="lessonTerm">API</h2><p id="lessonDef"></p><p style="font-size:13px;color:#aaa;margin-top:10px" id="lessonCount"></p><button class="btn btn-yellow" onclick="nextLesson()">Got it ✅ Next Term →</button><button class="btn btn-white" style="background:rgba(255,255,255,.15);color:#fff" onclick="closeLesson()">Back to List</button></div></div>
-  </div>
-  <div id="page-quiz" class="hidden">
+  </main>
+
+  <!-- QUIZ -->
+  <main id="page-quiz" class="hidden">
     <button class="back-btn" onclick="goTo('home')">← Back to Home</button>
     <h2 style="font-size:22px">Quiz 🎯</h2><p style="font-size:13px;color:#666;margin:6px 0 12px">You learnt? Now prove it.</p>
     <div id="quizMenu">
@@ -88,36 +98,36 @@
       <div class="card"><h3>Practice by Topic</h3><p style="margin-bottom:8px">Choose one and master it.</p><button class="btn btn-white" onclick="startQuiz('frontend')">🎨 Frontend</button><button class="btn btn-white" onclick="startQuiz('backend')">⚙️ Backend</button><button class="btn btn-white" onclick="startQuiz('mobile')">📱 Mobile</button><button class="btn btn-white" onclick="startQuiz('general')">🧠 General</button><button class="btn btn-white" onclick="startQuiz('all')">🔥 Mixed - 20 Qs</button></div>
     </div>
     <div id="quizScreen" class="hidden">
-      <button class="back-btn" onclick="askQuitQuiz()">← Back / Quit Quiz</button>
-      <div class="card"><div style="display:flex;justify-content:space-between"><span id="qCount">Q 1/10</span><span id="timer">⏱ 0s</span></div><div class="progress"><div id="progressBar"></div></div><h2 id="questionText" style="font-size:19px;line-height:1.4"></h2><div id="options"></div><button class="btn btn-green hidden" id="nextBtn" onclick="nextQuestion()">Next →</button><button class="btn btn-white" onclick="askQuitQuiz()">Quit Quiz</button></div>
+      <button class="back-btn" onclick="quitQuiz()">← Back / Quit Quiz</button>
+      <div class="card"><div style="display:flex;justify-content:space-between"><span id="qCount">Q 1/10</span><span id="timer">⏱ 0s</span></div><div class="progress"><div id="progressBar"></div></div><h2 id="questionText" style="font-size:19px;line-height:1.4"></h2><div id="options"></div><button class="btn btn-green hidden" id="nextBtn" onclick="nextQuestion()">Next →</button><button class="btn btn-white" onclick="quitQuiz()">Quit Quiz</button></div>
     </div>
     <div id="resultScreen" class="hidden">
       <button class="back-btn" onclick="showQuizHome()">← Back to Quiz Menu</button>
       <div class="card" style="text-align:center"><h3>Well Done, Phil! 🎉</h3><div class="score-big" id="finalScore"></div><p id="resultMsg"></p><div class="quote" id="resultQuote"></div><button class="btn btn-green" onclick="showQuizHome()">Back to Quiz</button><button class="btn btn-yellow" onclick="startQuiz('daily')">Play Again</button><button class="btn btn-white" onclick="goTo('home')">Back to Home</button></div>
     </div>
-  </div>
-  <div id="page-profile" class="hidden">
+  </main>
+
+  <!-- PROFILE -->
+  <main id="page-profile" class="hidden">
     <button class="back-btn" onclick="goTo('home')">← Back to Home</button>
     <div class="profile-big"><img src="profile.jpg" alt="Phil" onerror="this.src='https://ui-avatars.com/api/?name=Phil&background=FDB913&color=111&bold=true'"><h2 style="margin-top:10px">Philemon Osae-Hienno Kodua</h2><p style="color:#666;font-size:13px">Full-Stack Developer • Accra, Ghana<br>GCTU • Techten Planets Intern</p><span class="badge" id="profileLevel">Beginner 🌱</span></div>
     <div class="stats"><div class="stat"><b id="pTotal">0</b><span>Total Points</span></div><div class="stat"><b id="pStreak">0</b><span>Streak</span></div><div class="stat"><b id="pQuizzes">0</b><span>Quizzes</span></div></div>
     <div class="card"><h3>Your History 📊</h3><div id="historyList"></div></div>
     <div class="card"><h3>About Phil</h3><p>Building Adwuma Track, ClassHub, and learning daily. Goal: Become Pro Developer in Ghana.</p><button class="btn btn-white" onclick="showToast('Keep going Phil! You are doing great!')">💪 Motivate Me</button></div>
     <button class="btn btn-green" id="installBtn" onclick="installApp()" style="display:none">⬇️ Install To Home Screen</button>
-    <span class="small-link" onclick="askClearHistory()">Delete my data</span>
-    <p style="font-size:11px;color:#aaa;text-align:center;margin-top:6px">This will delete all scores and history. Tap only if you really want to start over.</p>
-  </div>
+  </main>
 </div>
+
 <nav class="bottom-nav">
   <button class="nav-item active" onclick="goTo('home',this)"><i>🏠</i>Home</button>
   <button class="nav-item" onclick="goTo('learn',this)"><i>📚</i>Learn</button>
   <button class="nav-item" onclick="goTo('quiz',this)"><i>🎯</i>Quiz</button>
   <button class="nav-item" onclick="goTo('profile',this)"><i>👤</i>Profile</button>
 </nav>
-<div id="modalBg" class="modal-bg hidden">
-  <div class="modal"><h3 id="modalTitle">Delete All Data?</h3><p id="modalText">This will delete ALL your scores, streak and history. You will start from 0. Are you sure?</p><div class="row"><button class="btn btn-white" style="margin:0" onclick="closeModal()">Cancel</button><button class="btn btn-red" style="margin:0" id="modalConfirmBtn" onclick="confirmModal()">Yes, Delete All</button></div></div>
-</div>
 <div id="toast" class="toast hidden"></div>
+
 <script>
+/* ========== DATA ========== */
 const TERMS = [
   {t:"API", d:"A way for two apps to talk to each other and share data. Example: Your app asks Google Maps API for location.", cat:"backend", w:["A type of database","A design tool"]},
   {t:"Authentication", d:"Proving who you are, like login with email and password.", cat:"backend", w:["What you are allowed to do","Saving data"]},
@@ -230,28 +240,38 @@ const TERMS = [
   {t:"XSS", d:"Hack that injects bad code into website. Must protect against it.", cat:"backend", w:["A design tool","A phone setting"]},
   {t:"Open Source", d:"Code anyone can see and use. Example: React is open source.", cat:"general", w:["Code no one can see","Paid code only"]}
 ];
-let QUESTIONS = [];
+
+/* ========== STATE ========== */
+const QUOTES = ["Small wins every day become big skills. Keep going, Phil! 💪","Every bug you fix makes you stronger.","Consistency beats talent. One quiz a day = 365 a year.","Don't compare to others. Compare to yesterday's you.","You are building Adwuma Track AND your skills. Double growth.","The best developers were once confused too. Keep pushing!","Your future clients in Accra will trust you because you learned properly."];
+const LS = { HISTORY:'philQuizHistory', TOTAL:'philQuizTotal', STREAK:'philQuizStreak', LAST:'philQuizLastDate' };
+let currentCat='all', lessonIndex=0;
+let currentQuestions=[], currentIndex=0, score=0, startTime=0;
+
+/* ========== QUESTION GENERATOR ========== */
+const QUESTIONS = [];
 TERMS.forEach(term=>{
   const correct = term.d;
   const wrongs = [...term.w, "A type of phone", "A new social media app", "A computer virus", "A design color"];
-  function makeQ(qText){
-    let opts = [correct, ...wrongs.slice(0,2)];
-    opts = opts.sort(()=>Math.random()-0.5);
+  const makeQ = (qText)=>{
+    let opts = [correct, ...wrongs.slice(0,2)].sort(()=>Math.random()-0.5);
     return {q:qText, a:opts, correct:opts.indexOf(correct), cat:term.cat, term:term.t};
-  }
+  };
   QUESTIONS.push(makeQ(`What is ${term.t}?`));
   QUESTIONS.push(makeQ(`What does ${term.t} mean?`));
   QUESTIONS.push(makeQ(`Which is correct for ${term.t}?`));
   QUESTIONS.push(makeQ(`If someone says "${term.t}", what do they mean?`));
   QUESTIONS.push(makeQ(`Phil, what is ${term.t} used for?`));
 });
-const QUOTES = ["Small wins every day become big skills. Keep going, Phil! 💪","Every bug you fix makes you stronger.","Consistency beats talent. One quiz a day = 365 a year.","Don't compare to others. Compare to yesterday's you.","You are building Adwuma Track AND your skills. Double growth.","The best developers were once confused too. Keep pushing!","Your future clients in Accra will trust you because you learned properly."];
-let currentCat='all', lessonIndex=0, filteredTerms=TERMS;
-let currentQuestions=[], currentIndex=0, score=0, startTime=0;
-let pendingAction=null;
+
+/* ========== HELPERS ========== */
+const $ = (id)=>document.getElementById(id);
+const shuffle = (arr)=>[...arr].sort(()=>Math.random()-0.5);
+function showToast(msg){ const t=$('toast'); t.innerText=msg; t.classList.remove('hidden'); setTimeout(()=>t.classList.add('hidden'),2500); }
+
+/* ========== NAVIGATION ========== */
 function goTo(page, btn){
-  ['home','learn','quiz','profile'].forEach(p=>document.getElementById('page-'+p).classList.add('hidden'));
-  document.getElementById('page-'+page).classList.remove('hidden');
+  ['home','learn','quiz','profile'].forEach(p=>$('page-'+p).classList.add('hidden'));
+  $('page-'+page).classList.remove('hidden');
   document.querySelectorAll('.nav-item').forEach(b=>b.classList.remove('active'));
   if(btn) btn.classList.add('active');
   else document.querySelectorAll('.nav-item').forEach(b=>{ if(b.textContent.toLowerCase().includes(page)) b.classList.add('active') });
@@ -259,19 +279,26 @@ function goTo(page, btn){
   if(page==='profile') updateStats();
   window.scrollTo(0,0);
 }
+
+/* ========== LEARN ========== */
 function setCat(cat, btn){ currentCat=cat; document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active')); btn.classList.add('active'); renderTerms(); }
 function renderTerms(){
-  const q = (document.getElementById('searchBox').value||'').toLowerCase();
-  filteredTerms = TERMS.filter(t => (currentCat==='all' || t.cat===currentCat) && (t.t.toLowerCase().includes(q) || t.d.toLowerCase().includes(q)));
-  const list = document.getElementById('termList');
-  document.getElementById('lessonView').classList.add('hidden');
-  list.classList.remove('hidden');
-  list.innerHTML = `<p style="font-size:13px;color:#888;margin:6px 0">Showing ${filteredTerms.length} terms • Tap to learn</p>` + filteredTerms.map((t,i)=>`<div class="term" onclick="openLesson(${TERMS.indexOf(t)})"><b>${t.t}</b><span>${t.cat}</span><p>${t.d}</p></div>`).join('');
+  const q = ($('searchBox').value||'').toLowerCase();
+  const filtered = TERMS.filter(t => (currentCat==='all' || t.cat===currentCat) && (t.t.toLowerCase().includes(q) || t.d.toLowerCase().includes(q)));
+  $('lessonView').classList.add('hidden');
+  $('termList').classList.remove('hidden');
+  $('termList').innerHTML = `<p style="font-size:13px;color:#888;margin:6px 0">Showing ${filtered.length} terms • Tap to learn</p>` + filtered.map(t=>`<div class="term" onclick="openLesson(${TERMS.indexOf(t)})"><b>${t.t}</b><span>${t.cat}</span><p>${t.d}</p></div>`).join('');
 }
-function openLesson(idx){ lessonIndex = idx; const t = TERMS[lessonIndex]; document.getElementById('lessonCat').innerText = t.cat; document.getElementById('lessonTerm').innerText = t.t; document.getElementById('lessonDef').innerText = t.d; document.getElementById('lessonCount').innerText = `${lessonIndex+1} / ${TERMS.length} • Tap Got It to go next`; document.getElementById('lessonView').classList.remove('hidden'); document.getElementById('termList').classList.add('hidden'); window.scrollTo(0,0); }
+function openLesson(idx){
+  lessonIndex = idx; const t = TERMS[lessonIndex];
+  $('lessonCat').innerText = t.cat; $('lessonTerm').innerText = t.t; $('lessonDef').innerText = t.d;
+  $('lessonCount').innerText = `${lessonIndex+1} / ${TERMS.length} • Tap Got It to go next`;
+  $('lessonView').classList.remove('hidden'); $('termList').classList.add('hidden'); window.scrollTo(0,0);
+}
 function nextLesson(){ lessonIndex = (lessonIndex+1) % TERMS.length; openLesson(lessonIndex); }
-function closeLesson(){ document.getElementById('lessonView').classList.add('hidden'); document.getElementById('termList').classList.remove('hidden'); }
-function shuffle(arr){ return [...arr].sort(()=>Math.random()-0.5) }
+function closeLesson(){ $('lessonView').classList.add('hidden'); $('termList').classList.remove('hidden'); }
+
+/* ========== QUIZ ========== */
 function startQuiz(mode){
   let pool = QUESTIONS;
   if(mode==='frontend') pool = QUESTIONS.filter(q=>q.cat==='frontend');
@@ -280,98 +307,85 @@ function startQuiz(mode){
   if(mode==='general') pool = QUESTIONS.filter(q=>q.cat==='general');
   currentQuestions = shuffle(pool).slice(0, mode==='all'?20:10);
   currentIndex=0; score=0; startTime=Date.now();
-  document.getElementById('quizMenu').classList.add('hidden');
-  document.getElementById('resultScreen').classList.add('hidden');
-  document.getElementById('quizScreen').classList.remove('hidden');
+  $('quizMenu').classList.add('hidden'); $('resultScreen').classList.add('hidden'); $('quizScreen').classList.remove('hidden');
   showQuestion();
 }
 function showQuestion(){
   const q = currentQuestions[currentIndex];
-  document.getElementById('qCount').innerText = `Q ${currentIndex+1}/${currentQuestions.length} • ${q.term}`;
-  document.getElementById('progressBar').style.width = `${(currentIndex/currentQuestions.length)*100}%`;
-  document.getElementById('questionText').innerText = q.q;
-  document.getElementById('nextBtn').classList.add('hidden');
-  const opts = document.getElementById('options'); opts.innerHTML='';
+  $('qCount').innerText = `Q ${currentIndex+1}/${currentQuestions.length} • ${q.term}`;
+  $('progressBar').style.width = `${(currentIndex/currentQuestions.length)*100}%`;
+  $('questionText').innerText = q.q;
+  $('nextBtn').classList.add('hidden');
+  const opts = $('options'); opts.innerHTML='';
   q.a.forEach((opt,i)=>{
     const btn=document.createElement('button'); btn.className='option'; btn.innerText=opt;
     btn.onclick=()=>{
       document.querySelectorAll('.option').forEach(b=>b.disabled=true);
       if(i===q.correct){ btn.classList.add('correct'); score++; }
       else{ btn.classList.add('wrong'); document.querySelectorAll('.option')[q.correct].classList.add('correct'); }
-      document.getElementById('nextBtn').classList.remove('hidden');
+      $('nextBtn').classList.remove('hidden');
     };
     opts.appendChild(btn);
   });
 }
-function nextQuestion(){ currentIndex++; if(currentIndex < currentQuestions.length){ showQuestion(); } else{ finishQuiz(); } }
+function nextQuestion(){ currentIndex++; if(currentIndex < currentQuestions.length) showQuestion(); else finishQuiz(); }
 function finishQuiz(){
   const timeSec = Math.floor((Date.now()-startTime)/1000);
   const total = currentQuestions.length; const percent = Math.round((score/total)*100);
-  document.getElementById('quizScreen').classList.add('hidden');
-  document.getElementById('resultScreen').classList.remove('hidden');
-  document.getElementById('finalScore').innerText = `${score}/${total}`;
-  let msg = percent===100 ? "PERFECT! You are a PRO, Phil! 🔥" : percent>=70 ? "Great job Phil! You are learning fast!" : percent>=50 ? "Good start Phil! Go to Learn tab and review." : "Don't give up Phil! Go to Learn tab first, then try again.";
-  document.getElementById('resultMsg').innerText = `${msg} • Time: ${timeSec}s • ${percent}%`;
-  document.getElementById('resultQuote').innerText = QUOTES[Math.floor(Math.random()*QUOTES.length)];
-  let hist = JSON.parse(localStorage.getItem('philQuizHistory')||'[]');
-  let today = new Date().toDateString();
-  hist.unshift({date: today, score: score, total: total, percent: percent, time: timeSec});
-  localStorage.setItem('philQuizHistory', JSON.stringify(hist.slice(0,30)));
-  let totalScore = parseInt(localStorage.getItem('philQuizTotal')||'0') + score;
-  localStorage.setItem('philQuizTotal', totalScore);
-  let lastDate = localStorage.getItem('philQuizLastDate');
-  let streak = parseInt(localStorage.getItem('philQuizStreak')||'0');
-  if(lastDate !== today){ streak++; localStorage.setItem('philQuizStreak', streak); localStorage.setItem('philQuizLastDate', today); }
+  $('quizScreen').classList.add('hidden'); $('resultScreen').classList.remove('hidden');
+  $('finalScore').innerText = `${score}/${total}`;
+  const msg = percent===100 ? "PERFECT! You are a PRO, Phil! 🔥" : percent>=70 ? "Great job Phil! You are learning fast!" : percent>=50 ? "Good start Phil! Go to Learn tab and review." : "Don't give up Phil! Go to Learn tab first, then try again.";
+  $('resultMsg').innerText = `${msg} • Time: ${timeSec}s • ${percent}%`;
+  $('resultQuote').innerText = QUOTES[Math.floor(Math.random()*QUOTES.length)];
+  // Persist — history capped at 30, streak increments once per day
+  let hist = JSON.parse(localStorage.getItem(LS.HISTORY)||'[]');
+  hist.unshift({date:new Date().toDateString(), score, total, percent, time:timeSec});
+  localStorage.setItem(LS.HISTORY, JSON.stringify(hist.slice(0,30)));
+  localStorage.setItem(LS.TOTAL, (parseInt(localStorage.getItem(LS.TOTAL)||'0') + score));
+  const today = new Date().toDateString();
+  if(localStorage.getItem(LS.LAST) !== today){
+    localStorage.setItem(LS.STREAK, parseInt(localStorage.getItem(LS.STREAK)||'0')+1);
+    localStorage.setItem(LS.LAST, today);
+  }
   updateStats();
 }
-function showQuizHome(){ document.getElementById('resultScreen').classList.add('hidden'); document.getElementById('quizScreen').classList.add('hidden'); document.getElementById('quizMenu').classList.remove('hidden'); }
+function showQuizHome(){ $('resultScreen').classList.add('hidden'); $('quizScreen').classList.add('hidden'); $('quizMenu').classList.remove('hidden'); }
+// Quit is a direct transition. No confirmation overlay — it was the blocking bug.
+function quitQuiz(){
+  $('quizScreen').classList.add('hidden'); $('resultScreen').classList.add('hidden'); $('quizMenu').classList.remove('hidden');
+  goTo('home');
+}
+
+/* ========== STATS / PROFILE ========== */
+function getLevel(total){ return total<50 ? "Beginner 🌱" : total<200 ? "Intermediate 💪" : total<500 ? "Advanced 🔥" : "Pro Developer 👑"; }
 function updateStats(){
-  let hist = JSON.parse(localStorage.getItem('philQuizHistory')||'[]');
-  let total = parseInt(localStorage.getItem('philQuizTotal')||'0');
-  let streak = parseInt(localStorage.getItem('philQuizStreak')||'0');
-  document.getElementById('totalScore').innerText = total;
-  document.getElementById('streak').innerText = streak;
-  document.getElementById('streakTop').innerText = streak;
-  document.getElementById('quizzesTaken').innerText = hist.length;
-  document.getElementById('pTotal').innerText = total;
-  document.getElementById('pStreak').innerText = streak;
-  document.getElementById('pQuizzes').innerText = hist.length;
-  let level = total<50 ? "Beginner 🌱" : total<200 ? "Intermediate 💪" : total<500 ? "Advanced 🔥" : "Pro Developer 👑";
-  document.getElementById('levelLabel').innerText = `Level: ${level} • Total Points: ${total}`;
-  document.getElementById('profileLevel').innerText = level;
-  const list = document.getElementById('historyList');
+  const hist = JSON.parse(localStorage.getItem(LS.HISTORY)||'[]');
+  const total = parseInt(localStorage.getItem(LS.TOTAL)||'0');
+  const streak = parseInt(localStorage.getItem(LS.STREAK)||'0');
+  $('totalScore').innerText = total; $('streak').innerText = streak; $('streakTop').innerText = streak; $('quizzesTaken').innerText = hist.length;
+  $('pTotal').innerText = total; $('pStreak').innerText = streak; $('pQuizzes').innerText = hist.length;
+  const level = getLevel(total);
+  $('levelLabel').innerText = `Level: ${level} • Total Points: ${total}`;
+  $('profileLevel').innerText = level;
+  const list = $('historyList');
   list.innerHTML = hist.length===0 ? '<p style="color:#888;font-size:14px">No quizzes yet. Learn 10 terms, then take quiz!</p>' : '';
   hist.slice(0,5).forEach(h=>{ const div=document.createElement('div'); div.className='history-item'; div.innerHTML=`<span>${h.date}</span><b>${h.score}/${h.total} • ${h.percent}%</b>`; list.appendChild(div); });
 }
-// FIXED MODAL - Shows correct text, no generic "Are you sure?"
-function closeModal(){ document.getElementById('modalBg').classList.add('hidden'); pendingAction=null; }
-function confirmModal(){ const a = pendingAction; closeModal(); if(a) a(); }
-function askQuitQuiz(){
-  document.getElementById('modalTitle').innerText = 'Quit Quiz?';
-  document.getElementById('modalText').innerText = 'Your score for this quiz will not be saved. Are you sure you want to quit?';
-  document.getElementById('modalConfirmBtn').innerText = 'Yes, Quit';
-  pendingAction = ()=>{ document.getElementById('quizScreen').classList.add('hidden'); document.getElementById('resultScreen').classList.add('hidden'); document.getElementById('quizMenu').classList.remove('hidden'); goTo('home'); showToast('Quiz quit. No score saved.'); };
-  document.getElementById('modalBg').classList.remove('hidden');
-}
-function askClearHistory(){
-  document.getElementById('modalTitle').innerText = 'Delete All Data?';
-  document.getElementById('modalText').innerText = 'This will delete ALL your scores, streak and history. You will start from 0. Are you sure?';
-  document.getElementById('modalConfirmBtn').innerText = 'Yes, Delete All';
-  pendingAction = ()=>{ localStorage.clear(); updateStats(); showToast('All data deleted. Fresh start!'); };
-  document.getElementById('modalBg').classList.remove('hidden');
-}
-function showToast(msg){ const t=document.getElementById('toast'); t.innerText=msg; t.classList.remove('hidden'); setTimeout(()=>t.classList.add('hidden'), 2500); }
-document.getElementById('modalBg').addEventListener('click', (e)=>{ if(e.target.id==='modalBg') closeModal(); });
-document.getElementById('dateLabel').innerText = new Date().toDateString() + " • 500 Questions";
-document.getElementById('dailyQuote').innerText = "💡 " + QUOTES[Math.floor(Math.random()*QUOTES.length)];
-updateStats(); renderTerms();
-setInterval(()=>{ if(!document.getElementById('quizScreen').classList.contains('hidden')){ let s=Math.floor((Date.now()-startTime)/1000); document.getElementById('timer').innerText=`⏱ ${s}s`; } },1000);
-</script>
-<script>
-if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js'); }
+
+/* ========== PWA ========== */
 let deferredPrompt;
-window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; document.getElementById('installBtn').style.display='block'; });
-function installApp(){ if(deferredPrompt){ deferredPrompt.prompt(); deferredPrompt.userChoice.then(()=>{ deferredPrompt=null; }); } else { showToast('Tap 3 dots > Add to Home Screen'); } }
+window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; $('installBtn').style.display='block'; });
+function installApp(){
+  if(deferredPrompt){ deferredPrompt.prompt(); deferredPrompt.userChoice.then(()=>{ deferredPrompt=null; }); }
+  else { showToast('Tap 3 dots > Add to Home Screen'); }
+}
+if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js'); }
+
+/* ========== INIT ========== */
+$('dateLabel').innerText = new Date().toDateString() + " • 500 Questions";
+$('dailyQuote').innerText = "💡 " + QUOTES[Math.floor(Math.random()*QUOTES.length)];
+updateStats(); renderTerms();
+setInterval(()=>{ if(!$('quizScreen').classList.contains('hidden')){ const s=Math.floor((Date.now()-startTime)/1000); $('timer').innerText=`⏱ ${s}s`; } },1000);
 </script>
 </body>
 </html>
