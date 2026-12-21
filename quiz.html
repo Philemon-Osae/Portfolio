@@ -3,257 +3,375 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Phil's Dev Quiz - 500 Questions</title>
-<!-- PWA INSTALL -->
+<title>Phil's Dev Quiz - Learn & Play</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#00A651">
 <link rel="apple-touch-icon" href="profile.jpg">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Phil's Quiz">
 <style>
   *{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',system-ui,sans-serif}
-  body{background:#0A0F0D;color:#fff;min-height:100vh;padding:16px}
-  .container{max-width:480px;margin:0 auto}
-  .profile-card{background:linear-gradient(135deg,#00A651,#0A4D2E);border-radius:20px;padding:20px;display:flex;align-items:center;gap:14px;margin-bottom:14px}
-  .profile-card img{width:68px;height:68px;border-radius:50%;object-fit:cover;border:3px solid #FDB913;background:#fff}
-  .profile-card h1{font-size:24px;color:#fff}
-  .profile-card p{font-size:13px;color:#E8F5E9;opacity:.9}
-  .profile-card span{display:inline-block;background:#FDB913;color:#111;padding:3px 9px;border-radius:99px;font-size:11px;font-weight:800;margin-top:5px}
-  .stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:12px 0}
-  .stat{background:#1A2B22;border:1px solid #2A3F33;border-radius:16px;padding:14px;text-align:center}
-  .stat b{font-size:22px;color:#00E07A;display:block}
-  .stat span{font-size:11px;color:#aaa;text-transform:uppercase}
-  .card{background:#fff;color:#111;border-radius:20px;padding:20px;margin:12px 0}
-  .card h2{font-size:20px;margin-bottom:6px}
-  .card p{font-size:14px;color:#555;line-height:1.5}
-  .btn{width:100%;padding:16px;border:0;border-radius:14px;font-size:16px;font-weight:700;cursor:pointer;margin-top:10px}
-  .btn-green{background:#00A651;color:#fff}
-  .btn-yellow{background:#FDB913;color:#111}
-  .btn-white{background:#fff;color:#111;border:1px solid #ddd}
-  .btn-dark{background:#111;color:#fff}
-  .option{width:100%;text-align:left;background:#F5F5F5;border:2px solid transparent;padding:14px;border-radius:12px;margin-top:10px;font-size:15px;cursor:pointer}
-  .option:hover{border-color:#00A651}
-  .option.correct{background:#D1FAE5;border-color:#00A651}
-  .option.wrong{background:#FEE2E2;border-color:#EF4444}
-  .progress{height:8px;background:#eee;border-radius:99px;overflow:hidden;margin:10px 0}
-  .progress div{height:100%;background:#00A651;width:0%;transition:0.3s}
+  body{background:#F2F4F3;color:#111;padding-bottom:90px}
+  .container{max-width:520px;margin:0 auto;padding:16px 16px 0}
+  .topbar{display:flex;align-items:center;gap:12px;padding:10px 0}
+  .topbar img{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid #00A651}
+  .topbar h1{font-size:19px} .topbar p{font-size:12px;color:#666}
+  .topbar .streak{margin-left:auto;background:#FFF3CD;padding:8px 12px;border-radius:99px;font-weight:800;font-size:13px}
+  .hero{background:linear-gradient(135deg,#00A651,#0A4D2E);color:#fff;border-radius:20px;padding:22px}
+  .hero h2{font-size:23px;line-height:1.2} .hero p{font-size:14px;opacity:.9;margin:8px 0 14px;line-height:1.5}
+  .hero-btn{background:#FDB913;color:#111;border:0;padding:13px 18px;border-radius:12px;font-weight:800;font-size:14px}
+  .hero-btn2{background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.4);padding:13px 16px;border-radius:12px;font-weight:700;margin-left:8px}
+  .stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:14px 0}
+  .stat{background:#fff;border-radius:16px;padding:14px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+  .stat b{font-size:21px;color:#00A651;display:block} .stat span{font-size:11px;color:#888;text-transform:uppercase}
+  .card{background:#fff;border-radius:20px;padding:18px;margin:12px 0;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+  .card h3{font-size:17px;margin-bottom:6px} .card p{font-size:14px;color:#666;line-height:1.5}
+  .btn{width:100%;padding:15px;border:0;border-radius:14px;font-size:15px;font-weight:700;cursor:pointer;margin-top:10px}
+  .btn-green{background:#00A651;color:#fff} .btn-yellow{background:#FDB913;color:#111} .btn-white{background:#F1F1F1;color:#111;border:1px solid #e5e5e5} .btn-dark{background:#111;color:#fff}
+  .back-btn{background:#111;color:#fff;border:0;padding:12px 16px;border-radius:12px;font-weight:700;margin-bottom:12px;cursor:pointer;width:100%;text-align:left;font-size:14px}
+  .option{width:100%;text-align:left;background:#F6F6F6;border:2px solid transparent;padding:15px;border-radius:14px;margin-top:10px;font-size:15px;cursor:pointer;line-height:1.4}
+  .option.correct{background:#D1FAE5;border-color:#00A651} .option.wrong{background:#FEE2E2;border-color:#EF4444}
+  .progress{height:8px;background:#eee;border-radius:99px;overflow:hidden;margin:10px 0} .progress div{height:100%;background:#00A651;width:0%;transition:.3s}
   .quote{background:#E8F5E9;border-left:4px solid #00A651;padding:14px;border-radius:12px;font-size:14px;line-height:1.5;color:#0A4D2E;margin:12px 0}
-  .history-item{background:#1A2B22;padding:12px;border-radius:12px;display:flex;justify-content:space-between;margin-bottom:8px;font-size:14px}
-  .hidden{display:none}
-  .badge{display:inline-block;background:#FDB913;color:#111;padding:4px 10px;border-radius:99px;font-size:12px;font-weight:700}
+  .hidden{display:none} .badge{display:inline-block;background:#FDB913;color:#111;padding:4px 10px;border-radius:99px;font-size:11px;font-weight:800}
+  .search{width:100%;padding:14px 16px;border:1px solid #e5e5e5;border-radius:14px;font-size:15px;background:#fff;outline:none}
+  .chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0;scrollbar-width:none}
+  .chip{white-space:nowrap;padding:9px 14px;border-radius:99px;background:#eee;border:0;font-size:13px;font-weight:600;cursor:pointer}
+  .chip.active{background:#111;color:#fff}
+  .term{background:#fff;border-radius:16px;padding:16px;margin-bottom:10px;box-shadow:0 1px 6px rgba(0,0,0,.04);cursor:pointer}
+  .term b{font-size:16px} .term span{font-size:11px;background:#E8F5E9;color:#0A4D2E;padding:3px 8px;border-radius:99px;margin-left:6px;font-weight:700;text-transform:uppercase}
+  .term p{font-size:14px;color:#555;margin-top:6px;line-height:1.5}
+  .lesson-card{background:#111;color:#fff;border-radius:20px;padding:22px;text-align:center}
+  .lesson-card h2{font-size:28px;margin:10px 0} .lesson-card p{font-size:16px;line-height:1.6;color:#ddd}
+  .bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #e5e5e5;display:flex;justify-content:space-around;padding:10px 0 14px;z-index:99}
+  .nav-item{flex:1;text-align:center;background:none;border:0;font-size:11px;color:#888;cursor:pointer}
+  .nav-item.active{color:#00A651;font-weight:800}
+  .nav-item i{display:block;font-size:22px;margin-bottom:2px;font-style:normal}
+  .profile-big{text-align:center;padding:20px 0}
+  .profile-big img{width:100px;height:100px;border-radius:50%;object-fit:cover;border:4px solid #FDB913}
+  .history-item{background:#F8F8F8;padding:12px;border-radius:12px;display:flex;justify-content:space-between;margin-bottom:8px;font-size:14px}
   .score-big{font-size:64px;text-align:center;color:#00A651;font-weight:900}
-  .level{font-size:12px;color:#aaa;text-align:center;margin-top:6px}
-  #installBtn{background:#fff;color:#111;border:2px dashed #00A651}
 </style>
 </head>
 <body>
 <div class="container">
-  <div class="profile-card">
+  <div class="topbar">
     <img src="profile.jpg" alt="Phil" onerror="this.src='https://ui-avatars.com/api/?name=Phil&background=FDB913&color=111&bold=true'">
-    <div>
-      <h1>Hi, I'm Phil 👋</h1>
-      <p>Software Developer • Accra, Ghana<br>Learning daily • Building Adwuma Track</p>
-      <span>500 QUESTIONS • DAILY QUIZ</span>
-    </div>
+    <div><h1>Hi, Phil 👋</h1><p id="dateLabel">Today • Keep learning</p></div>
+    <div class="streak">🔥 <span id="streakTop">0</span></div>
   </div>
-  <p id="dateLabel" style="text-align:center;color:#aaa;font-size:13px"></p>
 
-  <button class="btn hidden" id="installBtn" onclick="installApp()">⬇️ Install To Home Screen</button>
-
-  <div class="stats">
-    <div class="stat"><b id="totalScore">0</b><span>Total Score</span></div>
-    <div class="stat"><b id="streak">0</b><span>Day Streak</span></div>
-    <div class="stat"><b id="quizzesTaken">0</b><span>Quizzes</span></div>
-  </div>
-  <p class="level" id="levelLabel">Level: Beginner • Keep playing to level up!</p>
-
-  <div id="home">
-    <div class="card">
-      <span class="badge">DAILY QUIZ • 10 QUESTIONS</span>
-      <h2>Today's Challenge for Phil</h2>
-      <p>500 questions total. Every day you get 10 different ones. Beat yesterday's score and screenshot it to Meta AI.</p>
-      <button class="btn btn-green" onclick="startQuiz('daily')">▶ Start Daily Quiz</button>
+  <!-- HOME -->
+  <div id="page-home">
+    <div class="hero">
+      <span class="badge">LEARN FIRST • THEN QUIZ</span>
+      <h2>Learn today.<br>Quiz tomorrow.<br>Become Pro.</h2>
+      <p>Don't guess. First learn the terms in Learn tab, then test yourself. 100 terms • 500 questions.</p>
+      <button class="hero-btn" onclick="goTo('learn')">📚 Learn Now</button>
+      <button class="hero-btn2" onclick="goTo('quiz')">▶ Quiz</button>
     </div>
+    <div class="stats">
+      <div class="stat"><b id="totalScore">0</b><span>Total Points</span></div>
+      <div class="stat"><b id="streak">0</b><span>Day Streak</span></div>
+      <div class="stat"><b id="quizzesTaken">0</b><span>Quizzes</span></div>
+    </div>
+    <p style="font-size:12px;text-align:center;color:#888" id="levelLabel">Level: Beginner 🌱</p>
     <div class="card">
-      <h2>Practice by Topic</h2>
-      <p>Choose one and master it.</p>
-      <button class="btn btn-white" onclick="startQuiz('frontend')">🎨 Frontend - HTML, CSS, JS, React</button>
-      <button class="btn btn-white" onclick="startQuiz('backend')">⚙️ Backend - API, Database, Server</button>
-      <button class="btn btn-white" onclick="startQuiz('mobile')">📱 Mobile - Flutter, Apps, Push</button>
-      <button class="btn btn-white" onclick="startQuiz('general')">🧠 General - Git, Testing, Agile</button>
-      <button class="btn btn-white" onclick="startQuiz('all')">🔥 Mixed - All 500 (20 Questions)</button>
+      <h3>How to use this app like a pro:</h3>
+      <p>1. Go to <b>Learn</b> → Read 10 terms<br>2. Go to <b>Quiz</b> → Take Daily Quiz<br>3. Check <b>Profile</b> → See your score<br>4. Screenshot score → Send to Meta AI</p>
     </div>
     <div class="quote" id="dailyQuote"></div>
-    <div>
-      <h3 style="margin:12px 0 10px">Your History 📊</h3>
+    <div class="card">
+      <h3>Today's Daily Quiz</h3>
+      <p>10 random questions. Beat yesterday's score.</p>
+      <button class="btn btn-green" onclick="startQuiz('daily')">▶ Start Daily Quiz</button>
+    </div>
+  </div>
+
+  <!-- LEARN -->
+  <div id="page-learn" class="hidden">
+    <button class="back-btn" onclick="goTo('home')">← Back to Home</button>
+    <h2 style="font-size:22px">Learn Terms 📚</h2>
+    <p style="font-size:13px;color:#666;margin:6px 0 12px">Learn first, then you can answer quiz easily. Tap any term to open lesson.</p>
+    <input class="search" id="searchBox" placeholder="🔍 Search e.g. API, CSS, Git..." oninput="renderTerms()">
+    <div class="chips">
+      <button class="chip active" data-cat="all" onclick="setCat('all',this)">All</button>
+      <button class="chip" data-cat="frontend" onclick="setCat('frontend',this)">Frontend</button>
+      <button class="chip" data-cat="backend" onclick="setCat('backend',this)">Backend</button>
+      <button class="chip" data-cat="mobile" onclick="setCat('mobile',this)">Mobile</button>
+      <button class="chip" data-cat="general" onclick="setCat('general',this)">General</button>
+    </div>
+    <div id="termList"></div>
+    <div id="lessonView" class="hidden">
+      <button class="back-btn" onclick="closeLesson()">← Back to All Terms</button>
+      <div class="lesson-card">
+        <span class="badge" id="lessonCat">FRONTEND</span>
+        <h2 id="lessonTerm">API</h2>
+        <p id="lessonDef">Definition here</p>
+        <p style="font-size:13px;color:#aaa;margin-top:10px" id="lessonCount">1 / 100</p>
+        <button class="btn btn-yellow" onclick="nextLesson()">Got it ✅ Next Term →</button>
+        <button class="btn btn-white" style="background:rgba(255,255,255,.15);color:#fff" onclick="closeLesson()">Back to List</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="page-quiz" class="hidden">
+    <button class="back-btn" onclick="goTo('home')">← Back to Home</button>
+    <h2 style="font-size:22px">Quiz 🎯</h2>
+    <p style="font-size:13px;color:#666;margin:6px 0 12px">You learnt? Now prove it.</p>
+    <div id="quizMenu">
+      <div class="card">
+        <span class="badge">DAILY • 10 Qs</span>
+        <h3>Daily Challenge</h3><p>10 random from 500 questions.</p>
+        <button class="btn btn-green" onclick="startQuiz('daily')">▶ Start Daily Quiz</button>
+      </div>
+      <div class="card">
+        <h3>Practice by Topic</h3>
+        <button class="btn btn-white" onclick="startQuiz('frontend')">🎨 Frontend</button>
+        <button class="btn btn-white" onclick="startQuiz('backend')">⚙️ Backend</button>
+        <button class="btn btn-white" onclick="startQuiz('mobile')">📱 Mobile</button>
+        <button class="btn btn-white" onclick="startQuiz('general')">🧠 General</button>
+        <button class="btn btn-white" onclick="startQuiz('all')">🔥 Mixed - 20 Qs</button>
+      </div>
+    </div>
+    <div id="quizScreen" class="hidden">
+      <button class="back-btn" onclick="quitQuiz()">← Back / Quit Quiz</button>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between"><span id="qCount">Q 1/10</span><span id="timer">⏱ 0s</span></div>
+        <div class="progress"><div id="progressBar"></div></div>
+        <h2 id="questionText" style="font-size:19px;line-height:1.4"></h2>
+        <div id="options"></div>
+        <button class="btn btn-green hidden" id="nextBtn" onclick="nextQuestion()">Next →</button>
+        <button class="btn btn-white" onclick="quitQuiz()">Quit Quiz</button>
+      </div>
+    </div>
+    <div id="resultScreen" class="hidden">
+      <button class="back-btn" onclick="showQuizHome()">← Back to Quiz Menu</button>
+      <div class="card" style="text-align:center">
+        <h3>Well Done, Phil! 🎉</h3>
+        <div class="score-big" id="finalScore"></div>
+        <p id="resultMsg"></p>
+        <div class="quote" id="resultQuote"></div>
+        <p style="font-size:13px;color:#888">Screenshot this and send to Meta AI!</p>
+        <button class="btn btn-green" onclick="showQuizHome()">Back to Quiz</button>
+        <button class="btn btn-yellow" onclick="startQuiz('daily')">Play Again</button>
+        <button class="btn btn-white" onclick="goTo('home')">Back to Home</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROFILE -->
+  <div id="page-profile" class="hidden">
+    <button class="back-btn" onclick="goTo('home')">← Back to Home</button>
+    <div class="profile-big">
+      <img src="profile.jpg" alt="Phil" onerror="this.src='https://ui-avatars.com/api/?name=Phil&background=FDB913&color=111&bold=true'">
+      <h2 style="margin-top:10px">Philemon Osae-Hienno Kodua</h2>
+      <p style="color:#666;font-size:13px">Full-Stack Developer • Accra, Ghana<br>GCTU • Techten Planets Intern</p>
+      <span class="badge" id="profileLevel">Beginner 🌱</span>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="pTotal">0</b><span>Total Points</span></div>
+      <div class="stat"><b id="pStreak">0</b><span>Streak</span></div>
+      <div class="stat"><b id="pQuizzes">0</b><span>Quizzes</span></div>
+    </div>
+    <div class="card">
+      <h3>Your History 📊</h3>
       <div id="historyList"></div>
       <button class="btn btn-dark" onclick="clearHistory()">Clear History</button>
     </div>
-  </div>
-
-  <div id="quizScreen" class="hidden">
     <div class="card">
-      <div style="display:flex;justify-content:space-between"><span id="qCount">Q 1/10</span><span id="timer">⏱ 0s</span></div>
-      <div class="progress"><div id="progressBar"></div></div>
-      <h2 id="questionText"></h2>
-      <div id="options"></div>
-      <button class="btn btn-green hidden" id="nextBtn" onclick="nextQuestion()">Next →</button>
+      <h3>About Phil</h3>
+      <p>Building Adwuma Track, ClassHub, and learning daily. Goal: Become Pro Developer in Ghana.</p>
+      <button class="btn btn-white" onclick="alert('Keep going Phil! You are doing great!')">💪 Motivate Me</button>
     </div>
-  </div>
-
-  <div id="resultScreen" class="hidden">
-    <div class="card" style="text-align:center">
-      <h2>Well Done, Phil! 🎉</h2>
-      <div class="score-big" id="finalScore"></div>
-      <p id="resultMsg"></p>
-      <div class="quote" id="resultQuote"></div>
-      <p style="font-size:13px;color:#888">Screenshot this and send to Meta AI!</p>
-      <button class="btn btn-green" onclick="showHome()">Back Home</button>
-      <button class="btn btn-yellow" onclick="startQuiz('daily')">Play Again</button>
-    </div>
+    <button class="btn btn-green" id="installBtn" onclick="installApp()" style="display:none">⬇️ Install To Home Screen</button>
   </div>
 </div>
 
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+  <button class="nav-item active" onclick="goTo('home',this)"><i>🏠</i>Home</button>
+  <button class="nav-item" onclick="goTo('learn',this)"><i>📚</i>Learn</button>
+  <button class="nav-item" onclick="goTo('quiz',this)"><i>🎯</i>Quiz</button>
+  <button class="nav-item" onclick="goTo('profile',this)"><i>👤</i>Profile</button>
+</nav>
+
 <script>
 const TERMS = [
-  {t:"API", d:"A way for two apps to talk to each other", cat:"backend", w:["A type of database","A design tool"]},
-  {t:"Authentication", d:"Proving who you are, like login", cat:"backend", w:["What you are allowed to do","Saving data"]},
-  {t:"Authorization", d:"What you are allowed to do after login", cat:"backend", w:["Proving who you are","Saving password"]},
-  {t:"Backend", d:"Server, database, logic users cannot see", cat:"backend", w:["Screens users see","A mobile app"]},
-  {t:"Frontend", d:"What users see and touch", cat:"frontend", w:["Server side","Database"]},
-  {t:"HTML", d:"Language that builds structure of web pages", cat:"frontend", w:["Language that styles websites","Language for database"]},
-  {t:"CSS", d:"Language that styles websites, colors, layout", cat:"frontend", w:["Language for servers","Language for apps only"]},
-  {t:"JavaScript", d:"Language that makes web pages interactive", cat:"frontend", w:["Language for design only","Language for databases only"]},
-  {t:"JSON", d:"Simple text format for sending data", cat:"backend", w:["A photo format","A video format"]},
-  {t:"Git", d:"Tool to track changes in code", cat:"general", w:["A website builder","A database"]},
-  {t:"GitHub", d:"Website to store Git code and work in teams", cat:"general", w:["A design tool","A phone brand"]},
-  {t:"Database", d:"Where app stores data permanently", cat:"backend", w:["A design file","A button"]},
-  {t:"SQL", d:"Language to talk to databases", cat:"backend", w:["A styling language","A mobile language"]},
-  {t:"CRUD", d:"Create, Read, Update, Delete", cat:"backend", w:["Copy, Run, Upload, Download","Code, Review, Update, Deploy"]},
-  {t:"REST API", d:"API using GET, POST, PUT, DELETE", cat:"backend", w:["A resting app","A type of CSS"]},
-  {t:"Server", d:"Computer that answers requests from users", cat:"backend", w:["A phone charger","A design tool"]},
-  {t:"Client", d:"Phone or browser that asks server for data", cat:"backend", w:["Server computer","A database"]},
-  {t:"Hosting", d:"Where website lives on internet", cat:"backend", w:["A phone shop","A design tool"]},
-  {t:"Domain", d:"Website name like adwuma.com", cat:"general", w:["A type of code","A password"]},
-  {t:"HTTPS", d:"Secure way browser and server talk", cat:"backend", w:["A file type","A phone model"]},
-  {t:"Cookie", d:"Small file website saves in browser", cat:"frontend", w:["A food","A virus"]},
-  {t:"Cache", d:"Saved data to make app load faster", cat:"backend", w:["A password","A payment method"]},
-  {t:"Token / JWT", d:"Small key that proves login", cat:"backend", w:["A coin","A file type"]},
-  {t:"Encryption", d:"Scrambling data so only allowed people can read it", cat:"backend", w:["Making app faster","Making app look nice"]},
-  {t:"Bug", d:"An error in code", cat:"general", w:["New feature","A server"]},
-  {t:"Debugging", d:"Finding and fixing bugs", cat:"general", w:["Deleting app","Making design"]},
-  {t:"Deployment", d:"Putting app live for users", cat:"general", w:["Deleting code","Testing on your phone"]},
-  {t:"Component", d:"Reusable piece of UI like button", cat:"frontend", w:["A server","A password"]},
-  {t:"State", d:"Current data in app like cart items", cat:"frontend", w:["A country","A type of server"]},
-  {t:"Variable", d:"A box that holds a value", cat:"general", w:["A type of screen","A bug"]},
-  {t:"Function", d:"Reusable block of code that does one job", cat:"general", w:["A website","A file"]},
-  {t:"Array", d:"List of items in order", cat:"general", w:["A single number","A color"]},
-  {t:"Loop", d:"Code that repeats", cat:"general", w:["Code that stops","Code that deletes"]},
-  {t:"Algorithm", d:"Step-by-step instructions to solve problem", cat:"general", w:["A type of virus","A design color"]},
-  {t:"UI", d:"User Interface, what users see", cat:"frontend", w:["A database","A server"]},
-  {t:"UX", d:"User Experience, how easy app feels", cat:"frontend", w:["A coding language","A type of phone"]},
-  {t:"Responsive Design", d:"Design that fits phone, tablet, desktop", cat:"frontend", w:["Design with only one color","Design for print"]},
-  {t:"Framework", d:"Ready-made structure to build faster", cat:"general", w:["A type of bug","A phone model"]},
-  {t:"Library", d:"Ready-made code you can use", cat:"general", w:["A building","A database"]},
-  {t:"Prototype", d:"Clickable demo like Figma file", cat:"general", w:["Final app","A bug"]},
-  {t:"Wireframe", d:"Simple sketch of screen layout", cat:"frontend", w:["Final design","A code file"]},
-  {t:"SEO", d:"Making website show on Google", cat:"frontend", w:["Making app faster","Making app secure"]},
-  {t:"Flutter", d:"Tool to build mobile apps with one code", cat:"mobile", w:["A website","A database"]},
-  {t:"React Native", d:"Tool to build mobile apps with JavaScript", cat:"mobile", w:["A website builder","A database"]},
-  {t:"Native App", d:"App built specifically for Android or iOS", cat:"mobile", w:["Website only","Web app"]},
-  {t:"Push Notification", d:"Message sent to phone even when app closed", cat:"mobile", w:["An email only","A phone call"]},
-  {t:"Offline-First", d:"App works without internet, syncs later", cat:"mobile", w:["App needs internet always","App without data"]},
-  {t:"Firebase", d:"Google backend for apps", cat:"mobile", w:["A design app","A phone brand"]},
-  {t:"PWA", d:"Website that behaves like mobile app", cat:"mobile", w:["A phone brand","A payment app"]},
-  {t:"Widget", d:"Small UI piece like button in Flutter", cat:"mobile", w:["A server","A database"]},
-  {t:"Agile", d:"Working in small cycles, building and improving", cat:"general", w:["Working alone","Working once"]},
-  {t:"Sprint", d:"Short period to build a set of features", cat:"general", w:["A race","A bug"]},
-  {t:"Version Control", d:"Tracking code changes like Git", cat:"general", w:["Controlling phone volume","Saving photos"]},
-  {t:"Pull Request", d:"Asking team to review and merge code", cat:"general", w:["Pulling a phone","A payment"]},
-  {t:"Branch", d:"Separate copy of code to work safely", cat:"general", w:["A tree","A file"]},
-  {t:"Merge", d:"Combining code from branch into main", cat:"general", w:["Deleting code","Copying file"]},
-  {t:"Commit", d:"Saving a change in Git", cat:"general", w:["Deleting code","Sending email"]},
-  {t:"Testing", d:"Checking code works", cat:"general", w:["Deleting code","Designing logo"]},
-  {t:"Unit Test", d:"Test for one small piece of code", cat:"general", w:["Test for whole app","Test for design"]},
-  {t:"API Key", d:"Secret code that lets app use another service", cat:"backend", w:["A password for phone","A design key"]},
+  {t:"API", d:"A way for two apps to talk to each other and share data. Example: Your app asks Google Maps API for location.", cat:"backend", w:["A type of database","A design tool"]},
+  {t:"Authentication", d:"Proving who you are, like login with email and password.", cat:"backend", w:["What you are allowed to do","Saving data"]},
+  {t:"Authorization", d:"What you are allowed to do after login. Example: Admin can delete, user cannot.", cat:"backend", w:["Proving who you are","Saving password"]},
+  {t:"Backend", d:"Server, database, logic users cannot see. It handles data and rules.", cat:"backend", w:["Screens users see","A mobile app"]},
+  {t:"Frontend", d:"What users see and touch - screens, buttons, colors.", cat:"frontend", w:["Server side","Database"]},
+  {t:"HTML", d:"Language that builds structure of web pages - headings, paragraphs, buttons.", cat:"frontend", w:["Language that styles websites","Language for database"]},
+  {t:"CSS", d:"Language that styles websites - colors, layout, fonts, spacing.", cat:"frontend", w:["Language for servers","Language for apps only"]},
+  {t:"JavaScript", d:"Language that makes web pages interactive - clicks, quizzes, animations.", cat:"frontend", w:["Language for design only","Language for databases only"]},
+  {t:"JSON", d:"Simple text format for sending data between app and server. Looks like { name: Phil }", cat:"backend", w:["A photo format","A video format"]},
+  {t:"Git", d:"Tool to track changes in code. You can go back if you break something.", cat:"general", w:["A website builder","A database"]},
+  {t:"GitHub", d:"Website to store Git code and work in teams. Your portfolio is on GitHub.", cat:"general", w:["A design tool","A phone brand"]},
+  {t:"Database", d:"Where app stores data permanently - users, products, scores.", cat:"backend", w:["A design file","A button"]},
+  {t:"SQL", d:"Language to talk to databases. Example: SELECT * FROM users", cat:"backend", w:["A phone","A database"]},
+  {t:"CRUD", d:"Create, Read, Update, Delete - the 4 basic things you do with data.", cat:"backend", w:["Copy, Run, Upload, Download","Code, Review, Update, Deploy"]},
+  {t:"REST API", d:"API using GET, POST, PUT, DELETE. GET = get data, POST = create data.", cat:"backend", w:["A resting app","A type of CSS"]},
+  {t:"Server", d:"Computer that answers requests from users, 24/7 on internet.", cat:"backend", w:["A phone charger","A design tool"]},
+  {t:"Client", d:"Phone or browser that asks server for data.", cat:"backend", w:["Server computer","A database"]},
+  {t:"Hosting", d:"Where website lives on internet. Example: Vercel, Netlify.", cat:"backend", w:["A phone shop","A design tool"]},
+  {t:"Domain", d:"Website name like adwuma.com or philemon-portfolio-ten.vercel.app", cat:"general", w:["A type of code","A password"]},
+  {t:"HTTPS", d:"Secure way browser and server talk. The padlock in browser.", cat:"backend", w:["A file type","A phone model"]},
+  {t:"Cookie", d:"Small file website saves in browser to remember you, like login.", cat:"frontend", w:["A food","A virus"]},
+  {t:"Cache", d:"Saved data to make app load faster next time.", cat:"backend", w:["A password","A payment method"]},
+  {t:"Token / JWT", d:"Small key that proves login. App shows token, server knows you are logged in.", cat:"backend", w:["A coin","A file type"]},
+  {t:"Encryption", d:"Scrambling data so only allowed people can read it. Keeps passwords safe.", cat:"backend", w:["Making app faster","Making app look nice"]},
+  {t:"Bug", d:"An error in code. App crashes or behaves wrong because of bug.", cat:"general", w:["New feature","A server"]},
+  {t:"Debugging", d:"Finding and fixing bugs. Using console.log and testing.", cat:"general", w:["Deleting app","Making design"]},
+  {t:"Deployment", d:"Putting app live for users. From your laptop to Vercel.", cat:"general", w:["Deleting code","Testing on your phone"]},
+  {t:"Component", d:"Reusable piece of UI like button, card. Use it many times.", cat:"frontend", w:["A server","A password"]},
+  {t:"State", d:"Current data in app like cart items, quiz score, logged-in user.", cat:"frontend", w:["A country","A type of server"]},
+  {t:"Variable", d:"A box that holds a value. Example: let name = 'Phil'", cat:"general", w:["A type of screen","A bug"]},
+  {t:"Function", d:"Reusable block of code that does one job. Example: calculateTotal()", cat:"general", w:["A website","A file"]},
+  {t:"Array", d:"List of items in order. Example: ['Ama','Kofi','Phil']", cat:"general", w:["A single number","A color"]},
+  {t:"Loop", d:"Code that repeats. Example: For each product, show it.", cat:"general", w:["Code that stops","Code that deletes"]},
+  {t:"Algorithm", d:"Step-by-step instructions to solve problem. Like recipe for code.", cat:"general", w:["A type of virus","A design color"]},
+  {t:"UI", d:"User Interface, what users see - buttons, colors, layout.", cat:"frontend", w:["A database","A server"]},
+  {t:"UX", d:"User Experience, how easy and pleasant app feels.", cat:"frontend", w:["A coding language","A type of phone"]},
+  {t:"Responsive Design", d:"Design that fits phone, tablet, desktop automatically.", cat:"frontend", w:["Design with only one color","Design for print"]},
+  {t:"Framework", d:"Ready-made structure to build faster. Example: Flutter, React.", cat:"general", w:["A type of bug","A phone model"]},
+  {t:"Library", d:"Ready-made code you can use. Example: Chart library.", cat:"general", w:["A building","A database"]},
+  {t:"Prototype", d:"Clickable demo like Figma file. Shows how app will work before coding.", cat:"general", w:["Final app","A bug"]},
+  {t:"Wireframe", d:"Simple sketch of screen layout. Boxes and lines, no colors.", cat:"frontend", w:["Final design","A code file"]},
+  {t:"SEO", d:"Making website show on Google when people search.", cat:"frontend", w:["Making app faster","Making app secure"]},
+  {t:"Flutter", d:"Tool to build mobile apps with one code for Android + iOS.", cat:"mobile", w:["A website","A database"]},
+  {t:"React Native", d:"Tool to build mobile apps with JavaScript.", cat:"mobile", w:["A website builder","A database"]},
+  {t:"Native App", d:"App built specifically for Android or iOS.", cat:"mobile", w:["Website only","Web app"]},
+  {t:"Push Notification", d:"Message sent to phone even when app closed.", cat:"mobile", w:["An email only","A phone call"]},
+  {t:"Offline-First", d:"App works without internet, syncs later. Good for Ghana.", cat:"mobile", w:["App needs internet always","App without data"]},
+  {t:"Firebase", d:"Google backend for apps - auth, database, hosting.", cat:"mobile", w:["A design app","A phone brand"]},
+  {t:"PWA", d:"Website that behaves like mobile app. Can be installed. Like this quiz!", cat:"mobile", w:["A phone brand","A payment app"]},
+  {t:"Widget", d:"Small UI piece like button in Flutter.", cat:"mobile", w:["A server","A database"]},
+  {t:"Agile", d:"Working in small cycles, building and improving step by step.", cat:"general", w:["Working alone","Working once"]},
+  {t:"Sprint", d:"Short period to build a set of features, usually 1-2 weeks.", cat:"general", w:["A race","A bug"]},
+  {t:"Version Control", d:"Tracking code changes like Git. You can undo mistakes.", cat:"general", w:["Controlling phone volume","Saving photos"]},
+  {t:"Pull Request", d:"Asking team to review and merge your code.", cat:"general", w:["Pulling a phone","A payment"]},
+  {t:"Branch", d:"Separate copy of code to work safely without breaking main.", cat:"general", w:["A tree","A file"]},
+  {t:"Merge", d:"Combining code from branch into main.", cat:"general", w:["Deleting code","Copying file"]},
+  {t:"Commit", d:"Saving a change in Git with a message.", cat:"general", w:["Deleting code","Sending email"]},
+  {t:"Testing", d:"Checking code works. Finding bugs before users find them.", cat:"general", w:["Deleting code","Designing logo"]},
+  {t:"Unit Test", d:"Test for one small piece of code.", cat:"general", w:["Test for whole app","Test for design"]},
+  {t:"API Key", d:"Secret code that lets app use another service. Keep it secret!", cat:"backend", w:["A password for phone","A design key"]},
   {t:"Endpoint", d:"Specific URL in an API like /api/products", cat:"backend", w:["End of website","A server"]},
-  {t:"Middleware", d:"Code that runs in middle of request", cat:"backend", w:["A design tool","A database"]},
-  {t:"CORS", d:"Rule that controls which websites can call API", cat:"backend", w:["A design tool","A phone setting"]},
-  {t:"Webhook", d:"Automatic message when something happens", cat:"backend", w:["A website hook","A phone call"]},
-  {t:"CDN", d:"Servers around world deliver files faster", cat:"backend", w:["A phone network","A design tool"]},
-  {t:"Cloud", d:"Computers on internet that host your app", cat:"backend", w:["Weather","A phone"]},
-  {t:"Scalability", d:"App still works when many users join", cat:"backend", w:["App looks good","App is cheap"]},
-  {t:"Backup", d:"Copy of data in case something breaks", cat:"backend", w:["A bug","A design"]},
-  {t:"Session", d:"Temporary login period", cat:"backend", w:["A meeting","A class"]},
-  {t:"Validation", d:"Checking if user input is correct", cat:"frontend", w:["Deleting input","Saving input"]},
-  {t:"DOM", d:"Structure of web page that code can change", cat:"frontend", w:["A database","A server"]},
-  {t:"Flexbox", d:"CSS layout for rows and columns", cat:"frontend", w:["A phone","A database"]},
-  {t:"Grid", d:"CSS layout for complex rows and columns", cat:"frontend", w:["A table in Excel","A phone"]},
-  {t:"Media Query", d:"CSS that changes layout for phone vs desktop", cat:"frontend", w:["A question","A video"]},
-  {t:"Tailwind CSS", d:"Utility CSS framework for fast styling", cat:"frontend", w:["A phone","A database"]},
-  {t:"TypeScript", d:"JavaScript with types for fewer errors", cat:"frontend", w:["A new phone","A design tool"]},
-  {t:"Node.js", d:"Lets you run JavaScript on server", cat:"backend", w:["A phone","A database"]},
-  {t:"NPM", d:"Tool to install JavaScript libraries", cat:"general", w:["A phone","A design tool"]},
-  {t:"IDE", d:"App where you write code like VS Code", cat:"general", w:["A phone","A database"]},
-  {t:"OOP", d:"Organizing code with objects", cat:"general", w:["A phone brand","A design"]},
-  {t:"Class", d:"Blueprint for creating objects", cat:"general", w:["A school class","A file"]},
-  {t:"Object", d:"Thing with data and actions", cat:"general", w:["A physical object only","A file"]},
-  {t:"Inheritance", d:"One class reusing code from another", cat:"general", w:["Getting money","A bug"]},
-  {t:"Boolean", d:"True or false value", cat:"general", w:["A number","A text"]},
-  {t:"String", d:"Text value like 'Ama'", cat:"general", w:["A number","A boolean"]},
-  {t:"Integer", d:"Whole number like 5", cat:"general", w:["A text","A decimal only"]},
-  {t:"Syntax", d:"Grammar rules of programming language", cat:"general", w:["A design","A phone"]},
-  {t:"Compiler", d:"Turns code into program", cat:"general", w:["A design tool","A phone"]},
-  {t:"Runtime", d:"When code is actually running", cat:"general", w:["When code is sleeping","When code is deleted"]},
-  {t:"Performance", d:"How fast and smooth app is", cat:"general", w:["How pretty app is","How expensive app is"]},
-  {t:"Accessibility", d:"Making app usable for people with disabilities", cat:"frontend", w:["Making app pretty","Making app fast"]},
-  {t:"Local Storage", d:"Saving small data inside browser or phone", cat:"frontend", w:["A physical box","A server"]},
-  {t:"Async / Await", d:"Code that waits without freezing app", cat:"general", w:["Code that stops forever","Code that deletes"]},
-  {t:"Promise", d:"Future value in JavaScript", cat:"frontend", w:["A commitment","A file"]},
-  {t:"Callback", d:"Function that runs after another finishes", cat:"general", w:["A phone call","A bug"]},
-  {t:"Event", d:"Something that happens like click", cat:"frontend", w:["A party","A bug"]},
-  {t:"Route", d:"URL path that shows specific screen", cat:"general", w:["A road map","A server"]},
-  {t:"Query", d:"Question to database to get data", cat:"backend", w:["A design question","A bug"]},
-  {t:"Migration", d:"Changing database structure safely", cat:"backend", w:["Moving house","Deleting data"]},
-  {t:"Schema", d:"Structure of your database", cat:"backend", w:["A design","A phone"]},
-  {t:"Primary Key", d:"Unique ID for a row in database", cat:"backend", w:["A password","A door key"]},
-  {t:"SaaS", d:"Software you pay monthly for like Adwuma Track", cat:"general", w:["A phone","A free app"]},
-  {t:"MVP", d:"Smallest version of app that works", cat:"general", w:["Most valuable player","A phone"]},
-  {t:"User Story", d:"As a user, I want to... describes feature", cat:"general", w:["A book story","A bug report"]},
-  {t:"Full Stack", d:"Developer who does frontend + backend", cat:"general", w:["Developer who does design only","Developer who does mobile only"]},
-  {t:"DevOps", d:"Work of building, testing, running apps smoothly", cat:"general", w:["A phone","A design"]},
-  {t:"Docker", d:"Tool to package app + everything it needs", cat:"general", w:["A ship","A phone"]},
-  {t:"SSL", d:"Certificate that makes website HTTPS / secure", cat:"backend", w:["A phone","A design"]},
-  {t:"XSS", d:"Hack that injects bad code into website", cat:"backend", w:["A design tool","A phone setting"]},
-  {t:"Open Source", d:"Code anyone can see and use", cat:"general", w:["Code no one can see","Paid code only"]}
+  {t:"Middleware", d:"Code that runs in middle of request. Example: Check if logged in.", cat:"backend", w:["A design tool","A database"]},
+  {t:"CORS", d:"Rule that controls which websites can call your API.", cat:"backend", w:["A design tool","A phone setting"]},
+  {t:"Webhook", d:"Automatic message when something happens. Example: Payment done -> send message.", cat:"backend", w:["A website hook","A phone call"]},
+  {t:"CDN", d:"Servers around world deliver files faster.", cat:"backend", w:["A phone network","A design tool"]},
+  {t:"Cloud", d:"Computers on internet that host your app.", cat:"backend", w:["Weather","A phone"]},
+  {t:"Scalability", d:"App still works when many users join. From 10 users to 10,000.", cat:"backend", w:["App looks good","App is cheap"]},
+  {t:"Backup", d:"Copy of data in case something breaks.", cat:"backend", w:["A bug","A design"]},
+  {t:"Session", d:"Temporary login period. When you close app, session ends.", cat:"backend", w:["A meeting","A class"]},
+  {t:"Validation", d:"Checking if user input is correct. Example: Is email valid?", cat:"frontend", w:["Deleting input","Saving input"]},
+  {t:"DOM", d:"Structure of web page that code can change. Browser turns HTML into DOM.", cat:"frontend", w:["A database","A server"]},
+  {t:"Flexbox", d:"CSS layout for rows and columns. Easy to center things.", cat:"frontend", w:["A phone","A database"]},
+  {t:"Grid", d:"CSS layout for complex rows and columns.", cat:"frontend", w:["A table in Excel","A phone"]},
+  {t:"Media Query", d:"CSS that changes layout for phone vs desktop.", cat:"frontend", w:["A question","A video"]},
+  {t:"Tailwind CSS", d:"Utility CSS framework for fast styling. Use classes like p-4, bg-green-500.", cat:"frontend", w:["A phone","A database"]},
+  {t:"TypeScript", d:"JavaScript with types for fewer errors.", cat:"frontend", w:["A new phone","A design tool"]},
+  {t:"Node.js", d:"Lets you run JavaScript on server.", cat:"backend", w:["A phone","A database"]},
+  {t:"NPM", d:"Tool to install JavaScript libraries. npm install ...", cat:"general", w:["A phone","A design tool"]},
+  {t:"IDE", d:"App where you write code like VS Code.", cat:"general", w:["A phone","A database"]},
+  {t:"OOP", d:"Organizing code with objects. Object = data + actions.", cat:"general", w:["A phone brand","A design"]},
+  {t:"Class", d:"Blueprint for creating objects. Example: class User {}", cat:"general", w:["A school class","A file"]},
+  {t:"Object", d:"Thing with data and actions. Example: Product { name, price }", cat:"general", w:["A physical object only","A file"]},
+  {t:"Inheritance", d:"One class reusing code from another class.", cat:"general", w:["Getting money","A bug"]},
+  {t:"Boolean", d:"True or false value.", cat:"general", w:["A number","A text"]},
+  {t:"String", d:"Text value like 'Ama' or 'Phil'", cat:"general", w:["A number","A boolean"]},
+  {t:"Integer", d:"Whole number like 5, 100", cat:"general", w:["A text","A decimal only"]},
+  {t:"Syntax", d:"Grammar rules of programming language. If you miss ; it breaks.", cat:"general", w:["A design","A phone"]},
+  {t:"Compiler", d:"Turns code into program computer can run.", cat:"general", w:["A design tool","A phone"]},
+  {t:"Runtime", d:"When code is actually running.", cat:"general", w:["When code is sleeping","When code is deleted"]},
+  {t:"Performance", d:"How fast and smooth app is.", cat:"general", w:["How pretty app is","How expensive app is"]},
+  {t:"Accessibility", d:"Making app usable for people with disabilities. Big text, clear colors.", cat:"frontend", w:["Making app pretty","Making app fast"]},
+  {t:"Local Storage", d:"Saving small data inside browser or phone. This quiz uses it for scores.", cat:"frontend", w:["A physical box","A server"]},
+  {t:"Async / Await", d:"Code that waits without freezing app. Example: Wait for data to load.", cat:"general", w:["Code that stops forever","Code that deletes"]},
+  {t:"Promise", d:"Future value in JavaScript. Data will come later.", cat:"frontend", w:["A commitment","A file"]},
+  {t:"Callback", d:"Function that runs after another finishes.", cat:"general", w:["A phone call","A bug"]},
+  {t:"Event", d:"Something that happens like click, tap, typing.", cat:"frontend", w:["A party","A bug"]},
+  {t:"Route", d:"URL path that shows specific screen. /quiz shows quiz page.", cat:"general", w:["A road map","A server"]},
+  {t:"Query", d:"Question to database to get data. Example: Give me all products.", cat:"backend", w:["A design question","A bug"]},
+  {t:"Migration", d:"Changing database structure safely. Adding new column.", cat:"backend", w:["Moving house","Deleting data"]},
+  {t:"Schema", d:"Structure of your database. What tables and columns you have.", cat:"backend", w:["A design","A phone"]},
+  {t:"Primary Key", d:"Unique ID for a row in database. Example: user_id 1, 2, 3", cat:"backend", w:["A password","A door key"]},
+  {t:"SaaS", d:"Software you pay monthly for like Adwuma Track, Netflix.", cat:"general", w:["A phone","A free app"]},
+  {t:"MVP", d:"Smallest version of app that works. Build small, test, improve.", cat:"general", w:["Most valuable player","A phone"]},
+  {t:"User Story", d:"As a user, I want to... describes feature from user view.", cat:"general", w:["A book story","A bug report"]},
+  {t:"Full Stack", d:"Developer who does frontend + backend + database.", cat:"general", w:["Developer who does design only","Developer who does mobile only"]},
+  {t:"DevOps", d:"Work of building, testing, running apps smoothly.", cat:"general", w:["A phone","A design"]},
+  {t:"Docker", d:"Tool to package app + everything it needs to run anywhere.", cat:"general", w:["A ship","A phone"]},
+  {t:"SSL", d:"Certificate that makes website HTTPS / secure.", cat:"backend", w:["A phone","A design"]},
+  {t:"XSS", d:"Hack that injects bad code into website. Must protect against it.", cat:"backend", w:["A design tool","A phone setting"]},
+  {t:"Open Source", d:"Code anyone can see and use. Example: React is open source.", cat:"general", w:["Code no one can see","Paid code only"]}
 ];
 let QUESTIONS = [];
 TERMS.forEach(term=>{
   const correct = term.d;
   const wrongs = [...term.w, "A type of phone", "A new social media app", "A computer virus", "A design color"];
-  function makeQ(qText, correctAns, distractors){
-    let opts = [correctAns, ...distractors.slice(0,2)];
+  function makeQ(qText){
+    let opts = [correct, ...wrongs.slice(0,2)];
     opts = opts.sort(()=>Math.random()-0.5);
-    return {q:qText, a:opts, correct:opts.indexOf(correctAns), cat:term.cat, term:term.t};
+    return {q:qText, a:opts, correct:opts.indexOf(correct), cat:term.cat, term:term.t};
   }
-  QUESTIONS.push(makeQ(`What is ${term.t}?`, correct, wrongs));
-  QUESTIONS.push(makeQ(`What does ${term.t} mean in software development?`, correct, wrongs));
-  QUESTIONS.push(makeQ(`Which one is the correct meaning of ${term.t}?`, correct, wrongs));
-  QUESTIONS.push(makeQ(`If someone says "${term.t}", what do they mean?`, correct, wrongs));
-  QUESTIONS.push(makeQ(`Phil, what is ${term.t} used for?`, correct, wrongs));
+  QUESTIONS.push(makeQ(`What is ${term.t}?`));
+  QUESTIONS.push(makeQ(`What does ${term.t} mean?`));
+  QUESTIONS.push(makeQ(`Which is correct for ${term.t}?`));
+  QUESTIONS.push(makeQ(`If someone says "${term.t}", what do they mean?`));
+  QUESTIONS.push(makeQ(`Phil, what is ${term.t} used for?`));
 });
-const QUOTES = [
-  "Small wins every day become big skills. Keep going, Phil! 💪",
-  "Every bug you fix makes you stronger. You are becoming a real developer.",
-  "Consistency beats talent. One quiz a day = 365 quizzes a year.",
-  "Don't compare to others. Compare to yesterday's you.",
-  "You are building Adwuma Track AND your skills. That is double growth.",
-  "The best developers were once confused too. Keep pushing!",
-  "Your future clients in Accra will trust you because you learned this properly.",
-  "500 questions. You can do this. One day at a time, Phil."
-];
+const QUOTES = ["Small wins every day become big skills. Keep going, Phil! 💪","Every bug you fix makes you stronger.","Consistency beats talent. One quiz a day = 365 a year.","Don't compare to others. Compare to yesterday's you.","You are building Adwuma Track AND your skills. Double growth.","The best developers were once confused too. Keep pushing!","Your future clients in Accra will trust you because you learned properly."];
+let currentCat='all', lessonIndex=0, filteredTerms=TERMS;
 let currentQuestions=[], currentIndex=0, score=0, startTime=0;
+
+function goTo(page, btn){
+  ['home','learn','quiz','profile'].forEach(p=>document.getElementById('page-'+p).classList.add('hidden'));
+  document.getElementById('page-'+page).classList.remove('hidden');
+  document.querySelectorAll('.nav-item').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  else document.querySelectorAll('.nav-item').forEach(b=>{ if(b.textContent.toLowerCase().includes(page)) b.classList.add('active') });
+  if(page==='learn') renderTerms();
+  if(page==='profile') updateStats();
+  window.scrollTo(0,0);
+}
+function setCat(cat, btn){
+  currentCat=cat;
+  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+  btn.classList.add('active');
+  renderTerms();
+}
+function renderTerms(){
+  const q = (document.getElementById('searchBox').value||'').toLowerCase();
+  filteredTerms = TERMS.filter(t => (currentCat==='all' || t.cat===currentCat) && (t.t.toLowerCase().includes(q) || t.d.toLowerCase().includes(q)));
+  const list = document.getElementById('termList');
+  document.getElementById('lessonView').classList.add('hidden');
+  list.classList.remove('hidden');
+  list.innerHTML = `<p style="font-size:13px;color:#888;margin:6px 0">Showing ${filteredTerms.length} terms • Tap to learn</p>` + filteredTerms.map((t,i)=>`<div class="term" onclick="openLesson(${TERMS.indexOf(t)})"><b>${t.t}</b><span>${t.cat}</span><p>${t.d}</p></div>`).join('');
+}
+function openLesson(idx){
+  lessonIndex = idx;
+  const t = TERMS[lessonIndex];
+  document.getElementById('lessonCat').innerText = t.cat;
+  document.getElementById('lessonTerm').innerText = t.t;
+  document.getElementById('lessonDef').innerText = t.d;
+  document.getElementById('lessonCount').innerText = `${lessonIndex+1} / ${TERMS.length} • Tap Got It to go next`;
+  document.getElementById('lessonView').classList.remove('hidden');
+  document.getElementById('termList').classList.add('hidden');
+  window.scrollTo(0,0);
+}
+function nextLesson(){
+  lessonIndex = (lessonIndex+1) % TERMS.length;
+  openLesson(lessonIndex);
+}
+function closeLesson(){
+  document.getElementById('lessonView').classList.add('hidden');
+  document.getElementById('termList').classList.remove('hidden');
+}
 function shuffle(arr){ return [...arr].sort(()=>Math.random()-0.5) }
 function startQuiz(mode){
   let pool = QUESTIONS;
@@ -263,7 +381,7 @@ function startQuiz(mode){
   if(mode==='general') pool = QUESTIONS.filter(q=>q.cat==='general');
   currentQuestions = shuffle(pool).slice(0, mode==='all'?20:10);
   currentIndex=0; score=0; startTime=Date.now();
-  document.getElementById('home').classList.add('hidden');
+  document.getElementById('quizMenu').classList.add('hidden');
   document.getElementById('resultScreen').classList.add('hidden');
   document.getElementById('quizScreen').classList.remove('hidden');
   showQuestion();
@@ -274,11 +392,9 @@ function showQuestion(){
   document.getElementById('progressBar').style.width = `${(currentIndex/currentQuestions.length)*100}%`;
   document.getElementById('questionText').innerText = q.q;
   document.getElementById('nextBtn').classList.add('hidden');
-  const opts = document.getElementById('options');
-  opts.innerHTML='';
+  const opts = document.getElementById('options'); opts.innerHTML='';
   q.a.forEach((opt,i)=>{
-    const btn=document.createElement('button');
-    btn.className='option'; btn.innerText=opt;
+    const btn=document.createElement('button'); btn.className='option'; btn.innerText=opt;
     btn.onclick=()=>{
       document.querySelectorAll('.option').forEach(b=>b.disabled=true);
       if(i===q.correct){ btn.classList.add('correct'); score++; }
@@ -288,19 +404,14 @@ function showQuestion(){
     opts.appendChild(btn);
   });
 }
-function nextQuestion(){
-  currentIndex++;
-  if(currentIndex < currentQuestions.length){ showQuestion(); }
-  else{ finishQuiz(); }
-}
+function nextQuestion(){ currentIndex++; if(currentIndex < currentQuestions.length){ showQuestion(); } else{ finishQuiz(); } }
 function finishQuiz(){
   const timeSec = Math.floor((Date.now()-startTime)/1000);
-  const total = currentQuestions.length;
-  const percent = Math.round((score/total)*100);
+  const total = currentQuestions.length; const percent = Math.round((score/total)*100);
   document.getElementById('quizScreen').classList.add('hidden');
   document.getElementById('resultScreen').classList.remove('hidden');
   document.getElementById('finalScore').innerText = `${score}/${total}`;
-  let msg = percent===100 ? "PERFECT! You are a PRO, Phil! 🔥" : percent>=70 ? "Great job Phil! You are learning fast!" : percent>=50 ? "Good start Phil! Review and try again." : "Don't give up Phil! Try again tomorrow.";
+  let msg = percent===100 ? "PERFECT! You are a PRO, Phil! 🔥" : percent>=70 ? "Great job Phil! You are learning fast!" : percent>=50 ? "Good start Phil! Go to Learn tab and review." : "Don't give up Phil! Go to Learn tab first, then try again.";
   document.getElementById('resultMsg').innerText = `${msg} • Time: ${timeSec}s • ${percent}%`;
   document.getElementById('resultQuote').innerText = QUOTES[Math.floor(Math.random()*QUOTES.length)];
   let hist = JSON.parse(localStorage.getItem('philQuizHistory')||'[]');
@@ -314,52 +425,50 @@ function finishQuiz(){
   if(lastDate !== today){ streak++; localStorage.setItem('philQuizStreak', streak); localStorage.setItem('philQuizLastDate', today); }
   updateStats();
 }
-function updateStats(){
-  let hist = JSON.parse(localStorage.getItem('philQuizHistory')||'[]');
-  document.getElementById('totalScore').innerText = localStorage.getItem('philQuizTotal')||'0';
-  document.getElementById('streak').innerText = localStorage.getItem('philQuizStreak')||'0';
-  document.getElementById('quizzesTaken').innerText = hist.length;
-  let total = parseInt(localStorage.getItem('philQuizTotal')||'0');
-  let level = total<50 ? "Beginner 🌱" : total<200 ? "Intermediate 💪" : total<500 ? "Advanced 🔥" : "Pro Developer 👑";
-  document.getElementById('levelLabel').innerText = `Level: ${level} • Total Points: ${total} • 500 Questions in Bank`;
-  const list = document.getElementById('historyList');
-  list.innerHTML = hist.length===0 ? '<p style="color:#aaa;font-size:14px">No quizzes yet. Start your first one today, Phil!</p>' : '';
-  hist.slice(0,5).forEach(h=>{
-    const div=document.createElement('div');
-    div.className='history-item';
-    div.innerHTML=`<span>${h.date}</span><b>${h.score}/${h.total} • ${h.percent}%</b>`;
-    list.appendChild(div);
-  });
-}
-function showHome(){
+function showQuizHome(){ 
   document.getElementById('resultScreen').classList.add('hidden');
   document.getElementById('quizScreen').classList.add('hidden');
-  document.getElementById('home').classList.remove('hidden');
-  updateStats();
+  document.getElementById('quizMenu').classList.remove('hidden');
+}
+function quitQuiz(){
+  if(confirm('Quit this quiz, Phil? Your score for this quiz will not be saved.')){
+    document.getElementById('quizScreen').classList.add('hidden');
+    document.getElementById('resultScreen').classList.add('hidden');
+    document.getElementById('quizMenu').classList.remove('hidden');
+    goTo('home');
+  }
+}
+function updateStats(){
+  let hist = JSON.parse(localStorage.getItem('philQuizHistory')||'[]');
+  let total = parseInt(localStorage.getItem('philQuizTotal')||'0');
+  let streak = parseInt(localStorage.getItem('philQuizStreak')||'0');
+  document.getElementById('totalScore').innerText = total;
+  document.getElementById('streak').innerText = streak;
+  document.getElementById('streakTop').innerText = streak;
+  document.getElementById('quizzesTaken').innerText = hist.length;
+  document.getElementById('pTotal').innerText = total;
+  document.getElementById('pStreak').innerText = streak;
+  document.getElementById('pQuizzes').innerText = hist.length;
+  let level = total<50 ? "Beginner 🌱" : total<200 ? "Intermediate 💪" : total<500 ? "Advanced 🔥" : "Pro Developer 👑";
+  document.getElementById('levelLabel').innerText = `Level: ${level} • Total Points: ${total}`;
+  document.getElementById('profileLevel').innerText = level;
+  const list = document.getElementById('historyList');
+  list.innerHTML = hist.length===0 ? '<p style="color:#888;font-size:14px">No quizzes yet. Learn 10 terms, then take quiz!</p>' : '';
+  hist.slice(0,5).forEach(h=>{ const div=document.createElement('div'); div.className='history-item'; div.innerHTML=`<span>${h.date}</span><b>${h.score}/${h.total} • ${h.percent}%</b>`; list.appendChild(div); });
 }
 function clearHistory(){ if(confirm('Clear all scores, Phil?')){ localStorage.clear(); updateStats(); } }
-document.getElementById('dateLabel').innerText = new Date().toDateString() + " • 500 Questions Ready";
+document.getElementById('dateLabel').innerText = new Date().toDateString() + " • 500 Questions";
 document.getElementById('dailyQuote').innerText = "💡 " + QUOTES[Math.floor(Math.random()*QUOTES.length)];
-updateStats();
+updateStats(); renderTerms();
 setInterval(()=>{ if(!document.getElementById('quizScreen').classList.contains('hidden')){ let s=Math.floor((Date.now()-startTime)/1000); document.getElementById('timer').innerText=`⏱ ${s}s`; } },1000);
 </script>
 <script>
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('sw.js');
-}
+if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js'); }
 let deferredPrompt;
-window.addEventListener('beforeinstallprompt', (e) => {
-  e.preventDefault();
-  deferredPrompt = e;
-  document.getElementById('installBtn').classList.remove('hidden');
-});
+window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; document.getElementById('installBtn').style.display='block'; });
 function installApp(){
-  if(deferredPrompt){
-    deferredPrompt.prompt();
-    deferredPrompt.userChoice.then(()=>{ deferredPrompt=null; document.getElementById('installBtn').classList.add('hidden'); });
-  } else {
-    alert("On Android: Tap 3 dots > Add to Home Screen\nOn iPhone: Share > Add to Home Screen");
-  }
+  if(deferredPrompt){ deferredPrompt.prompt(); deferredPrompt.userChoice.then(()=>{ deferredPrompt=null; }); }
+  else { alert("On Android: Tap 3 dots > Add to Home Screen\nOn iPhone: Share > Add to Home Screen"); }
 }
 </script>
 </body>
