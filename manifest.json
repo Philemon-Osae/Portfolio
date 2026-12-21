@@ -1,0 +1,30 @@
+{
+  "name": "Phil's Dev Quiz",
+  "short_name": "Phil Quiz",
+  "description": "Phil's 500 Questions Developer Quiz - Learn Daily",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0A0F0D",
+  "theme_color": "#00A651",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "profile.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any"
+    },
+    {
+      "src": "profile.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    },
+    {
+      "src": "profile.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "maskable"
+    }
+  ]
+}
