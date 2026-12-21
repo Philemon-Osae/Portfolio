@@ -27,7 +27,7 @@
   .card{background:#fff;border-radius:20px;padding:18px;margin:12px 0;box-shadow:0 2px 10px rgba(0,0,0,.05)}
   .card h3{font-size:17px;margin-bottom:6px} .card p{font-size:14px;color:#666;line-height:1.5}
   .btn{width:100%;padding:15px;border:0;border-radius:14px;font-size:15px;font-weight:700;cursor:pointer;margin-top:10px}
-  .btn-green{background:#00A651;color:#fff} .btn-yellow{background:#FDB913;color:#111} .btn-white{background:#F1F1F1;color:#111;border:1px solid #e5e5e5} .btn-dark{background:#111;color:#fff}
+  .btn-green{background:#00A651;color:#fff} .btn-yellow{background:#FDB913;color:#111} .btn-white{background:#F1F1F1;color:#111;border:1px solid #e5e5e5} .btn-dark{background:#111;color:#fff} .btn-red{background:#FEE2E2;color:#B91C1C}
   .back-btn{background:#111;color:#fff;border:0;padding:12px 16px;border-radius:12px;font-weight:700;margin-bottom:12px;cursor:pointer;width:100%;text-align:left;font-size:14px}
   .option{width:100%;text-align:left;background:#F6F6F6;border:2px solid transparent;padding:15px;border-radius:14px;margin-top:10px;font-size:15px;cursor:pointer;line-height:1.4}
   .option.correct{background:#D1FAE5;border-color:#00A651} .option.wrong{background:#FEE2E2;border-color:#EF4444}
@@ -43,7 +43,7 @@
   .term p{font-size:14px;color:#555;margin-top:6px;line-height:1.5}
   .lesson-card{background:#111;color:#fff;border-radius:20px;padding:22px;text-align:center}
   .lesson-card h2{font-size:28px;margin:10px 0} .lesson-card p{font-size:16px;line-height:1.6;color:#ddd}
-  .bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #e5e5e5;display:flex;justify-content:space-around;padding:10px 0 14px;z-index:99}
+  .bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #e5e5e5;display:flex;justify-content:space-around;padding:10px 0 14px;z-index:90}
   .nav-item{flex:1;text-align:center;background:none;border:0;font-size:11px;color:#888;cursor:pointer}
   .nav-item.active{color:#00A651;font-weight:800}
   .nav-item i{display:block;font-size:22px;margin-bottom:2px;font-style:normal}
@@ -51,6 +51,12 @@
   .profile-big img{width:100px;height:100px;border-radius:50%;object-fit:cover;border:4px solid #FDB913}
   .history-item{background:#F8F8F8;padding:12px;border-radius:12px;display:flex;justify-content:space-between;margin-bottom:8px;font-size:14px}
   .score-big{font-size:64px;text-align:center;color:#00A651;font-weight:900}
+  .small-link{font-size:12px;color:#999;text-align:center;display:block;margin-top:16px;cursor:pointer;text-decoration:underline}
+  .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;z-index:999;padding:20px}
+  .modal{background:#fff;border-radius:20px;padding:22px;width:100%;max-width:360px;text-align:center}
+  .modal h3{font-size:18px;margin-bottom:8px} .modal p{font-size:14px;color:#666;line-height:1.5}
+  .modal .row{display:flex;gap:10px;margin-top:16px} .modal .row button{flex:1}
+  .toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:12px 18px;border-radius:99px;font-size:13px;font-weight:700;z-index:1000;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -60,143 +66,60 @@
     <div><h1>Hi, Phil 👋</h1><p id="dateLabel">Today • Keep learning</p></div>
     <div class="streak">🔥 <span id="streakTop">0</span></div>
   </div>
-
-  <!-- HOME -->
   <div id="page-home">
-    <div class="hero">
-      <span class="badge">LEARN FIRST • THEN QUIZ</span>
-      <h2>Learn today.<br>Quiz tomorrow.<br>Become Pro.</h2>
-      <p>Don't guess. First learn the terms in Learn tab, then test yourself. 100 terms • 500 questions.</p>
-      <button class="hero-btn" onclick="goTo('learn')">📚 Learn Now</button>
-      <button class="hero-btn2" onclick="goTo('quiz')">▶ Quiz</button>
-    </div>
-    <div class="stats">
-      <div class="stat"><b id="totalScore">0</b><span>Total Points</span></div>
-      <div class="stat"><b id="streak">0</b><span>Day Streak</span></div>
-      <div class="stat"><b id="quizzesTaken">0</b><span>Quizzes</span></div>
-    </div>
+    <div class="hero"><span class="badge">LEARN FIRST • THEN QUIZ</span><h2>Learn today.<br>Quiz tomorrow.<br>Become Pro.</h2><p>Don't guess. First learn the terms in Learn tab, then test yourself. 100 terms • 500 questions.</p><button class="hero-btn" onclick="goTo('learn')">📚 Learn Now</button><button class="hero-btn2" onclick="goTo('quiz')">▶ Quiz</button></div>
+    <div class="stats"><div class="stat"><b id="totalScore">0</b><span>Total Points</span></div><div class="stat"><b id="streak">0</b><span>Day Streak</span></div><div class="stat"><b id="quizzesTaken">0</b><span>Quizzes</span></div></div>
     <p style="font-size:12px;text-align:center;color:#888" id="levelLabel">Level: Beginner 🌱</p>
-    <div class="card">
-      <h3>How to use this app like a pro:</h3>
-      <p>1. Go to <b>Learn</b> → Read 10 terms<br>2. Go to <b>Quiz</b> → Take Daily Quiz<br>3. Check <b>Profile</b> → See your score<br>4. Screenshot score → Send to Meta AI</p>
-    </div>
+    <div class="card"><h3>How to use this app like a pro:</h3><p>1. Go to <b>Learn</b> → Read 10 terms<br>2. Go to <b>Quiz</b> → Take Daily Quiz<br>3. Check <b>Profile</b> → See your score<br>4. Screenshot score → Send to Meta AI</p></div>
     <div class="quote" id="dailyQuote"></div>
-    <div class="card">
-      <h3>Today's Daily Quiz</h3>
-      <p>10 random questions. Beat yesterday's score.</p>
-      <button class="btn btn-green" onclick="startQuiz('daily')">▶ Start Daily Quiz</button>
-    </div>
+    <div class="card"><h3>Today's Daily Quiz</h3><p>10 random questions. Beat yesterday's score.</p><button class="btn btn-green" onclick="startQuiz('daily')">▶ Start Daily Quiz</button></div>
   </div>
-
-  <!-- LEARN -->
   <div id="page-learn" class="hidden">
     <button class="back-btn" onclick="goTo('home')">← Back to Home</button>
     <h2 style="font-size:22px">Learn Terms 📚</h2>
     <p style="font-size:13px;color:#666;margin:6px 0 12px">Learn first, then you can answer quiz easily. Tap any term to open lesson.</p>
     <input class="search" id="searchBox" placeholder="🔍 Search e.g. API, CSS, Git..." oninput="renderTerms()">
-    <div class="chips">
-      <button class="chip active" data-cat="all" onclick="setCat('all',this)">All</button>
-      <button class="chip" data-cat="frontend" onclick="setCat('frontend',this)">Frontend</button>
-      <button class="chip" data-cat="backend" onclick="setCat('backend',this)">Backend</button>
-      <button class="chip" data-cat="mobile" onclick="setCat('mobile',this)">Mobile</button>
-      <button class="chip" data-cat="general" onclick="setCat('general',this)">General</button>
-    </div>
+    <div class="chips"><button class="chip active" onclick="setCat('all',this)">All</button><button class="chip" onclick="setCat('frontend',this)">Frontend</button><button class="chip" onclick="setCat('backend',this)">Backend</button><button class="chip" onclick="setCat('mobile',this)">Mobile</button><button class="chip" onclick="setCat('general',this)">General</button></div>
     <div id="termList"></div>
-    <div id="lessonView" class="hidden">
-      <button class="back-btn" onclick="closeLesson()">← Back to All Terms</button>
-      <div class="lesson-card">
-        <span class="badge" id="lessonCat">FRONTEND</span>
-        <h2 id="lessonTerm">API</h2>
-        <p id="lessonDef">Definition here</p>
-        <p style="font-size:13px;color:#aaa;margin-top:10px" id="lessonCount">1 / 100</p>
-        <button class="btn btn-yellow" onclick="nextLesson()">Got it ✅ Next Term →</button>
-        <button class="btn btn-white" style="background:rgba(255,255,255,.15);color:#fff" onclick="closeLesson()">Back to List</button>
-      </div>
-    </div>
+    <div id="lessonView" class="hidden"><button class="back-btn" onclick="closeLesson()">← Back to All Terms</button><div class="lesson-card"><span class="badge" id="lessonCat">FRONTEND</span><h2 id="lessonTerm">API</h2><p id="lessonDef"></p><p style="font-size:13px;color:#aaa;margin-top:10px" id="lessonCount"></p><button class="btn btn-yellow" onclick="nextLesson()">Got it ✅ Next Term →</button><button class="btn btn-white" style="background:rgba(255,255,255,.15);color:#fff" onclick="closeLesson()">Back to List</button></div></div>
   </div>
-
-  <!-- QUIZ -->
   <div id="page-quiz" class="hidden">
     <button class="back-btn" onclick="goTo('home')">← Back to Home</button>
-    <h2 style="font-size:22px">Quiz 🎯</h2>
-    <p style="font-size:13px;color:#666;margin:6px 0 12px">You learnt? Now prove it.</p>
+    <h2 style="font-size:22px">Quiz 🎯</h2><p style="font-size:13px;color:#666;margin:6px 0 12px">You learnt? Now prove it.</p>
     <div id="quizMenu">
-      <div class="card">
-        <span class="badge">DAILY • 10 Qs</span>
-        <h3>Daily Challenge</h3><p>10 random from 500 questions.</p>
-        <button class="btn btn-green" onclick="startQuiz('daily')">▶ Start Daily Quiz</button>
-      </div>
-      <div class="card">
-        <h3>Practice by Topic</h3>
-        <button class="btn btn-white" onclick="startQuiz('frontend')">🎨 Frontend</button>
-        <button class="btn btn-white" onclick="startQuiz('backend')">⚙️ Backend</button>
-        <button class="btn btn-white" onclick="startQuiz('mobile')">📱 Mobile</button>
-        <button class="btn btn-white" onclick="startQuiz('general')">🧠 General</button>
-        <button class="btn btn-white" onclick="startQuiz('all')">🔥 Mixed - 20 Qs</button>
-      </div>
+      <div class="card"><span class="badge">DAILY • 10 Qs</span><h3>Daily Challenge</h3><p>10 random from 500 questions.</p><button class="btn btn-green" onclick="startQuiz('daily')">▶ Start Daily Quiz</button></div>
+      <div class="card"><h3>Practice by Topic</h3><p style="margin-bottom:8px">Choose one and master it.</p><button class="btn btn-white" onclick="startQuiz('frontend')">🎨 Frontend</button><button class="btn btn-white" onclick="startQuiz('backend')">⚙️ Backend</button><button class="btn btn-white" onclick="startQuiz('mobile')">📱 Mobile</button><button class="btn btn-white" onclick="startQuiz('general')">🧠 General</button><button class="btn btn-white" onclick="startQuiz('all')">🔥 Mixed - 20 Qs</button></div>
     </div>
     <div id="quizScreen" class="hidden">
-      <button class="back-btn" onclick="quitQuiz()">← Back / Quit Quiz</button>
-      <div class="card">
-        <div style="display:flex;justify-content:space-between"><span id="qCount">Q 1/10</span><span id="timer">⏱ 0s</span></div>
-        <div class="progress"><div id="progressBar"></div></div>
-        <h2 id="questionText" style="font-size:19px;line-height:1.4"></h2>
-        <div id="options"></div>
-        <button class="btn btn-green hidden" id="nextBtn" onclick="nextQuestion()">Next →</button>
-        <button class="btn btn-white" onclick="quitQuiz()">Quit Quiz</button>
-      </div>
+      <button class="back-btn" onclick="askQuitQuiz()">← Back / Quit Quiz</button>
+      <div class="card"><div style="display:flex;justify-content:space-between"><span id="qCount">Q 1/10</span><span id="timer">⏱ 0s</span></div><div class="progress"><div id="progressBar"></div></div><h2 id="questionText" style="font-size:19px;line-height:1.4"></h2><div id="options"></div><button class="btn btn-green hidden" id="nextBtn" onclick="nextQuestion()">Next →</button><button class="btn btn-white" onclick="askQuitQuiz()">Quit Quiz</button></div>
     </div>
     <div id="resultScreen" class="hidden">
       <button class="back-btn" onclick="showQuizHome()">← Back to Quiz Menu</button>
-      <div class="card" style="text-align:center">
-        <h3>Well Done, Phil! 🎉</h3>
-        <div class="score-big" id="finalScore"></div>
-        <p id="resultMsg"></p>
-        <div class="quote" id="resultQuote"></div>
-        <p style="font-size:13px;color:#888">Screenshot this and send to Meta AI!</p>
-        <button class="btn btn-green" onclick="showQuizHome()">Back to Quiz</button>
-        <button class="btn btn-yellow" onclick="startQuiz('daily')">Play Again</button>
-        <button class="btn btn-white" onclick="goTo('home')">Back to Home</button>
-      </div>
+      <div class="card" style="text-align:center"><h3>Well Done, Phil! 🎉</h3><div class="score-big" id="finalScore"></div><p id="resultMsg"></p><div class="quote" id="resultQuote"></div><p style="font-size:13px;color:#888">Screenshot this and send to Meta AI!</p><button class="btn btn-green" onclick="showQuizHome()">Back to Quiz</button><button class="btn btn-yellow" onclick="startQuiz('daily')">Play Again</button><button class="btn btn-white" onclick="goTo('home')">Back to Home</button></div>
     </div>
   </div>
-
-  <!-- PROFILE -->
   <div id="page-profile" class="hidden">
     <button class="back-btn" onclick="goTo('home')">← Back to Home</button>
-    <div class="profile-big">
-      <img src="profile.jpg" alt="Phil" onerror="this.src='https://ui-avatars.com/api/?name=Phil&background=FDB913&color=111&bold=true'">
-      <h2 style="margin-top:10px">Philemon Osae-Hienno Kodua</h2>
-      <p style="color:#666;font-size:13px">Full-Stack Developer • Accra, Ghana<br>GCTU • Techten Planets Intern</p>
-      <span class="badge" id="profileLevel">Beginner 🌱</span>
-    </div>
-    <div class="stats">
-      <div class="stat"><b id="pTotal">0</b><span>Total Points</span></div>
-      <div class="stat"><b id="pStreak">0</b><span>Streak</span></div>
-      <div class="stat"><b id="pQuizzes">0</b><span>Quizzes</span></div>
-    </div>
-    <div class="card">
-      <h3>Your History 📊</h3>
-      <div id="historyList"></div>
-      <button class="btn btn-dark" onclick="clearHistory()">Clear History</button>
-    </div>
-    <div class="card">
-      <h3>About Phil</h3>
-      <p>Building Adwuma Track, ClassHub, and learning daily. Goal: Become Pro Developer in Ghana.</p>
-      <button class="btn btn-white" onclick="alert('Keep going Phil! You are doing great!')">💪 Motivate Me</button>
-    </div>
+    <div class="profile-big"><img src="profile.jpg" alt="Phil" onerror="this.src='https://ui-avatars.com/api/?name=Phil&background=FDB913&color=111&bold=true'"><h2 style="margin-top:10px">Philemon Osae-Hienno Kodua</h2><p style="color:#666;font-size:13px">Full-Stack Developer • Accra, Ghana<br>GCTU • Techten Planets Intern</p><span class="badge" id="profileLevel">Beginner 🌱</span></div>
+    <div class="stats"><div class="stat"><b id="pTotal">0</b><span>Total Points</span></div><div class="stat"><b id="pStreak">0</b><span>Streak</span></div><div class="stat"><b id="pQuizzes">0</b><span>Quizzes</span></div></div>
+    <div class="card"><h3>Your History 📊</h3><div id="historyList"></div></div>
+    <div class="card"><h3>About Phil</h3><p>Building Adwuma Track, ClassHub, and learning daily. Goal: Become Pro Developer in Ghana.</p><button class="btn btn-white" onclick="showToast('Keep going Phil! You are doing great!')">💪 Motivate Me</button></div>
     <button class="btn btn-green" id="installBtn" onclick="installApp()" style="display:none">⬇️ Install To Home Screen</button>
+    <span class="small-link" onclick="askClearHistory()">Delete my data</span>
+    <p style="font-size:11px;color:#aaa;text-align:center;margin-top:6px">This will delete all scores and history. Tap only if you really want to start over.</p>
   </div>
 </div>
-
-<!-- BOTTOM NAV -->
 <nav class="bottom-nav">
   <button class="nav-item active" onclick="goTo('home',this)"><i>🏠</i>Home</button>
   <button class="nav-item" onclick="goTo('learn',this)"><i>📚</i>Learn</button>
   <button class="nav-item" onclick="goTo('quiz',this)"><i>🎯</i>Quiz</button>
   <button class="nav-item" onclick="goTo('profile',this)"><i>👤</i>Profile</button>
 </nav>
-
+<div id="modalBg" class="modal-bg hidden">
+  <div class="modal"><h3 id="modalTitle">Are you sure?</h3><p id="modalText">This action cannot be undone.</p><div class="row"><button class="btn btn-white" style="margin:0" onclick="closeModal()">Cancel</button><button class="btn btn-red" style="margin:0" id="modalConfirmBtn" onclick="confirmModal()">Yes, Delete</button></div></div>
+</div>
+<div id="toast" class="toast hidden"></div>
 <script>
 const TERMS = [
   {t:"API", d:"A way for two apps to talk to each other and share data. Example: Your app asks Google Maps API for location.", cat:"backend", w:["A type of database","A design tool"]},
@@ -328,7 +251,7 @@ TERMS.forEach(term=>{
 const QUOTES = ["Small wins every day become big skills. Keep going, Phil! 💪","Every bug you fix makes you stronger.","Consistency beats talent. One quiz a day = 365 a year.","Don't compare to others. Compare to yesterday's you.","You are building Adwuma Track AND your skills. Double growth.","The best developers were once confused too. Keep pushing!","Your future clients in Accra will trust you because you learned properly."];
 let currentCat='all', lessonIndex=0, filteredTerms=TERMS;
 let currentQuestions=[], currentIndex=0, score=0, startTime=0;
-
+let pendingAction=null;
 function goTo(page, btn){
   ['home','learn','quiz','profile'].forEach(p=>document.getElementById('page-'+p).classList.add('hidden'));
   document.getElementById('page-'+page).classList.remove('hidden');
@@ -339,12 +262,7 @@ function goTo(page, btn){
   if(page==='profile') updateStats();
   window.scrollTo(0,0);
 }
-function setCat(cat, btn){
-  currentCat=cat;
-  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
-  btn.classList.add('active');
-  renderTerms();
-}
+function setCat(cat, btn){ currentCat=cat; document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active')); btn.classList.add('active'); renderTerms(); }
 function renderTerms(){
   const q = (document.getElementById('searchBox').value||'').toLowerCase();
   filteredTerms = TERMS.filter(t => (currentCat==='all' || t.cat===currentCat) && (t.t.toLowerCase().includes(q) || t.d.toLowerCase().includes(q)));
@@ -353,25 +271,9 @@ function renderTerms(){
   list.classList.remove('hidden');
   list.innerHTML = `<p style="font-size:13px;color:#888;margin:6px 0">Showing ${filteredTerms.length} terms • Tap to learn</p>` + filteredTerms.map((t,i)=>`<div class="term" onclick="openLesson(${TERMS.indexOf(t)})"><b>${t.t}</b><span>${t.cat}</span><p>${t.d}</p></div>`).join('');
 }
-function openLesson(idx){
-  lessonIndex = idx;
-  const t = TERMS[lessonIndex];
-  document.getElementById('lessonCat').innerText = t.cat;
-  document.getElementById('lessonTerm').innerText = t.t;
-  document.getElementById('lessonDef').innerText = t.d;
-  document.getElementById('lessonCount').innerText = `${lessonIndex+1} / ${TERMS.length} • Tap Got It to go next`;
-  document.getElementById('lessonView').classList.remove('hidden');
-  document.getElementById('termList').classList.add('hidden');
-  window.scrollTo(0,0);
-}
-function nextLesson(){
-  lessonIndex = (lessonIndex+1) % TERMS.length;
-  openLesson(lessonIndex);
-}
-function closeLesson(){
-  document.getElementById('lessonView').classList.add('hidden');
-  document.getElementById('termList').classList.remove('hidden');
-}
+function openLesson(idx){ lessonIndex = idx; const t = TERMS[lessonIndex]; document.getElementById('lessonCat').innerText = t.cat; document.getElementById('lessonTerm').innerText = t.t; document.getElementById('lessonDef').innerText = t.d; document.getElementById('lessonCount').innerText = `${lessonIndex+1} / ${TERMS.length} • Tap Got It to go next`; document.getElementById('lessonView').classList.remove('hidden'); document.getElementById('termList').classList.add('hidden'); window.scrollTo(0,0); }
+function nextLesson(){ lessonIndex = (lessonIndex+1) % TERMS.length; openLesson(lessonIndex); }
+function closeLesson(){ document.getElementById('lessonView').classList.add('hidden'); document.getElementById('termList').classList.remove('hidden'); }
 function shuffle(arr){ return [...arr].sort(()=>Math.random()-0.5) }
 function startQuiz(mode){
   let pool = QUESTIONS;
@@ -425,19 +327,7 @@ function finishQuiz(){
   if(lastDate !== today){ streak++; localStorage.setItem('philQuizStreak', streak); localStorage.setItem('philQuizLastDate', today); }
   updateStats();
 }
-function showQuizHome(){ 
-  document.getElementById('resultScreen').classList.add('hidden');
-  document.getElementById('quizScreen').classList.add('hidden');
-  document.getElementById('quizMenu').classList.remove('hidden');
-}
-function quitQuiz(){
-  if(confirm('Quit this quiz, Phil? Your score for this quiz will not be saved.')){
-    document.getElementById('quizScreen').classList.add('hidden');
-    document.getElementById('resultScreen').classList.add('hidden');
-    document.getElementById('quizMenu').classList.remove('hidden');
-    goTo('home');
-  }
-}
+function showQuizHome(){ document.getElementById('resultScreen').classList.add('hidden'); document.getElementById('quizScreen').classList.add('hidden'); document.getElementById('quizMenu').classList.remove('hidden'); }
 function updateStats(){
   let hist = JSON.parse(localStorage.getItem('philQuizHistory')||'[]');
   let total = parseInt(localStorage.getItem('philQuizTotal')||'0');
@@ -456,7 +346,12 @@ function updateStats(){
   list.innerHTML = hist.length===0 ? '<p style="color:#888;font-size:14px">No quizzes yet. Learn 10 terms, then take quiz!</p>' : '';
   hist.slice(0,5).forEach(h=>{ const div=document.createElement('div'); div.className='history-item'; div.innerHTML=`<span>${h.date}</span><b>${h.score}/${h.total} • ${h.percent}%</b>`; list.appendChild(div); });
 }
-function clearHistory(){ if(confirm('Clear all scores, Phil?')){ localStorage.clear(); updateStats(); } }
+function openModal(title, text, confirmLabel, action){ pendingAction = action; document.getElementById('modalTitle').innerText = title; document.getElementById('modalText').innerText = text; document.getElementById('modalConfirmBtn').innerText = confirmLabel; document.getElementById('modalBg').classList.remove('hidden'); }
+function closeModal(){ document.getElementById('modalBg').classList.add('hidden'); pendingAction=null; }
+function confirmModal(){ const a = pendingAction; closeModal(); if(a) a(); }
+function askQuitQuiz(){ openModal('Quit Quiz?', 'Your score for this quiz will not be saved. Are you sure you want to quit?', 'Yes, Quit', ()=>{ document.getElementById('quizScreen').classList.add('hidden'); document.getElementById('resultScreen').classList.add('hidden'); document.getElementById('quizMenu').classList.remove('hidden'); goTo('home'); showToast('Quiz quit. No score saved.'); }); }
+function askClearHistory(){ openModal('Delete All Data?', 'This will delete ALL your scores, streak and history. You will start from 0. Are you sure?', 'Yes, Delete All', ()=>{ localStorage.clear(); updateStats(); showToast('All data deleted. Fresh start!'); }); }
+function showToast(msg){ const t=document.getElementById('toast'); t.innerText=msg; t.classList.remove('hidden'); setTimeout(()=>t.classList.add('hidden'), 2500); }
 document.getElementById('dateLabel').innerText = new Date().toDateString() + " • 500 Questions";
 document.getElementById('dailyQuote').innerText = "💡 " + QUOTES[Math.floor(Math.random()*QUOTES.length)];
 updateStats(); renderTerms();
@@ -466,10 +361,7 @@ setInterval(()=>{ if(!document.getElementById('quizScreen').classList.contains('
 if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js'); }
 let deferredPrompt;
 window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; document.getElementById('installBtn').style.display='block'; });
-function installApp(){
-  if(deferredPrompt){ deferredPrompt.prompt(); deferredPrompt.userChoice.then(()=>{ deferredPrompt=null; }); }
-  else { alert("On Android: Tap 3 dots > Add to Home Screen\nOn iPhone: Share > Add to Home Screen"); }
-}
+function installApp(){ if(deferredPrompt){ deferredPrompt.prompt(); deferredPrompt.userChoice.then(()=>{ deferredPrompt=null; }); } else { showToast('Tap 3 dots > Add to Home Screen'); } }
 </script>
 </body>
 </html>
