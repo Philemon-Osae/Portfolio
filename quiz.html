@@ -12,12 +12,10 @@
   *{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',system-ui,-apple-system,sans-serif}
   body{background:var(--bg);color:var(--text);padding-bottom:92px}
   .container{max-width:520px;margin:0 auto;padding:16px 16px 0}
-  /* Header */
   .topbar{display:flex;align-items:center;gap:12px;padding:10px 0}
   .topbar img{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid var(--green)}
   .topbar h1{font-size:19px}.topbar p{font-size:12px;color:var(--muted)}
   .streak-pill{margin-left:auto;background:#FFF3CD;padding:8px 12px;border-radius:99px;font-weight:800;font-size:13px}
-  /* Hero / Cards */
   .hero{background:linear-gradient(135deg,var(--green),var(--green-dark));color:#fff;border-radius:20px;padding:22px}
   .hero h2{font-size:23px;line-height:1.2}.hero p{font-size:14px;opacity:.9;margin:8px 0 14px;line-height:1.5}
   .badge{display:inline-block;background:var(--yellow);color:#111;padding:4px 10px;border-radius:99px;font-size:11px;font-weight:800}
@@ -26,21 +24,18 @@
   .stat b{font-size:21px;color:var(--green);display:block}.stat span{font-size:11px;color:#888;text-transform:uppercase}
   .card{background:var(--card);border-radius:20px;padding:18px;margin:12px 0;box-shadow:0 2px 10px rgba(0,0,0,.05)}
   .card h3{font-size:17px;margin-bottom:6px}.card p{font-size:14px;color:var(--muted);line-height:1.5}
-  /* Buttons */
   .btn{width:100%;padding:15px;border:0;border-radius:14px;font-size:15px;font-weight:700;cursor:pointer;margin-top:10px}
   .btn-green{background:var(--green);color:#fff}.btn-yellow{background:var(--yellow);color:#111}.btn-white{background:#F1F1F1;color:#111;border:1px solid #e5e5e5}
   .btn:active{transform:scale(.98)}
   .hero-btn{background:var(--yellow);color:#111;border:0;padding:13px 18px;border-radius:12px;font-weight:800;font-size:14px;cursor:pointer}
   .hero-btn2{background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.4);padding:13px 16px;border-radius:12px;font-weight:700;cursor:pointer;margin-left:8px}
   .back-btn{background:#111;color:#fff;border:0;padding:12px 16px;border-radius:12px;font-weight:700;margin-bottom:12px;cursor:pointer;width:100%;text-align:left;font-size:14px}
-  /* Quiz */
   .option{width:100%;text-align:left;background:#F6F6F6;border:2px solid transparent;padding:15px;border-radius:14px;margin-top:10px;font-size:15px;cursor:pointer;line-height:1.4}
   .option:disabled{cursor:default;opacity:.95}
   .option.correct{background:#D1FAE5;border-color:var(--green)}.option.wrong{background:#FEE2E2;border-color:#EF4444}
   .progress{height:8px;background:#eee;border-radius:99px;overflow:hidden;margin:10px 0}.progress div{height:100%;background:var(--green);width:0%;transition:width .3s}
   .quote{background:#E8F5E9;border-left:4px solid var(--green);padding:14px;border-radius:12px;font-size:14px;line-height:1.5;color:var(--green-dark);margin:12px 0}
   .hidden{display:none!important}
-  /* Learn */
   .search{width:100%;padding:14px 16px;border:1px solid var(--border);border-radius:14px;font-size:15px;background:#fff;outline:none}
   .chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0;scrollbar-width:none}
   .chip{white-space:nowrap;padding:9px 14px;border-radius:99px;background:#eee;border:0;font-size:13px;font-weight:600;cursor:pointer}
@@ -50,7 +45,6 @@
   .term p{font-size:14px;color:#555;margin-top:6px;line-height:1.5}
   .lesson-card{background:#111;color:#fff;border-radius:20px;padding:22px;text-align:center}
   .lesson-card h2{font-size:28px;margin:10px 0}.lesson-card p{font-size:16px;line-height:1.6;color:#ddd}
-  /* Nav / Profile */
   .bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--border);display:flex;justify-content:space-around;padding:10px 0 14px;z-index:90}
   .nav-item{flex:1;text-align:center;background:none;border:0;font-size:11px;color:#888;cursor:pointer}
   .nav-item.active{color:var(--green);font-weight:800}.nav-item i{display:block;font-size:22px;margin-bottom:2px;font-style:normal}
@@ -114,7 +108,8 @@
     <div class="stats"><div class="stat"><b id="pTotal">0</b><span>Total Points</span></div><div class="stat"><b id="pStreak">0</b><span>Streak</span></div><div class="stat"><b id="pQuizzes">0</b><span>Quizzes</span></div></div>
     <div class="card"><h3>Your History 📊</h3><div id="historyList"></div></div>
     <div class="card"><h3>About Phil</h3><p>Building Adwuma Track, ClassHub, and learning daily. Goal: Become Pro Developer in Ghana.</p><button class="btn btn-white" onclick="showToast('Keep going Phil! You are doing great!')">💪 Motivate Me</button></div>
-    <button class="btn btn-green" id="installBtn" onclick="installApp()" style="display:none">⬇️ Install To Home Screen</button>
+    <button class="btn btn-green" id="installBtn" onclick="installApp()">⬇️ Install To Home Screen</button>
+    <p id="installHint" style="font-size:12px;color:#888;text-align:center;margin-top:8px;line-height:1.5">If no popup appears, open this link in <b>Chrome</b> → Tap <b>⋮ 3 dots</b> → <b>Add to Home screen</b></p>
   </main>
 </div>
 
@@ -266,7 +261,7 @@ TERMS.forEach(term=>{
 /* ========== HELPERS ========== */
 const $ = (id)=>document.getElementById(id);
 const shuffle = (arr)=>[...arr].sort(()=>Math.random()-0.5);
-function showToast(msg){ const t=$('toast'); t.innerText=msg; t.classList.remove('hidden'); setTimeout(()=>t.classList.add('hidden'),2500); }
+function showToast(msg){ const t=$('toast'); t.innerText=msg; t.classList.remove('hidden'); setTimeout(()=>t.classList.add('hidden'),3000); }
 
 /* ========== NAVIGATION ========== */
 function goTo(page, btn){
@@ -337,7 +332,6 @@ function finishQuiz(){
   const msg = percent===100 ? "PERFECT! You are a PRO, Phil! 🔥" : percent>=70 ? "Great job Phil! You are learning fast!" : percent>=50 ? "Good start Phil! Go to Learn tab and review." : "Don't give up Phil! Go to Learn tab first, then try again.";
   $('resultMsg').innerText = `${msg} • Time: ${timeSec}s • ${percent}%`;
   $('resultQuote').innerText = QUOTES[Math.floor(Math.random()*QUOTES.length)];
-  // Persist — history capped at 30, streak increments once per day
   let hist = JSON.parse(localStorage.getItem(LS.HISTORY)||'[]');
   hist.unshift({date:new Date().toDateString(), score, total, percent, time:timeSec});
   localStorage.setItem(LS.HISTORY, JSON.stringify(hist.slice(0,30)));
@@ -350,7 +344,6 @@ function finishQuiz(){
   updateStats();
 }
 function showQuizHome(){ $('resultScreen').classList.add('hidden'); $('quizScreen').classList.add('hidden'); $('quizMenu').classList.remove('hidden'); }
-// Quit is a direct transition. No confirmation overlay — it was the blocking bug.
 function quitQuiz(){
   $('quizScreen').classList.add('hidden'); $('resultScreen').classList.add('hidden'); $('quizMenu').classList.remove('hidden');
   goTo('home');
@@ -372,12 +365,43 @@ function updateStats(){
   hist.slice(0,5).forEach(h=>{ const div=document.createElement('div'); div.className='history-item'; div.innerHTML=`<span>${h.date}</span><b>${h.score}/${h.total} • ${h.percent}%</b>`; list.appendChild(div); });
 }
 
-/* ========== PWA ========== */
-let deferredPrompt;
-window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; $('installBtn').style.display='block'; });
+/* ========== PWA / INSTALL — V8 FIX ========== */
+// Button is always visible. deferredPrompt is a bonus, not a requirement.
+let deferredPrompt = null;
+let installPromptReady = false;
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  installPromptReady = true;
+  const btn = $('installBtn');
+  if (btn) btn.innerText = '⬇️ Install App — Tap to Install';
+});
+window.addEventListener('appinstalled', () => {
+  deferredPrompt = null; installPromptReady = false;
+  showToast('✅ App installed! Check your home screen');
+  const btn = $('installBtn'); if (btn) btn.style.display = 'none';
+  const hint = $('installHint'); if (hint) hint.style.display = 'none';
+});
 function installApp(){
-  if(deferredPrompt){ deferredPrompt.prompt(); deferredPrompt.userChoice.then(()=>{ deferredPrompt=null; }); }
-  else { showToast('Tap 3 dots > Add to Home Screen'); }
+  if (installPromptReady && deferredPrompt) {
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then((choice) => {
+      if (choice.outcome === 'accepted') showToast('Installing... check home screen');
+      else showToast('Install cancelled — you can try again anytime');
+      deferredPrompt = null; installPromptReady = false;
+    });
+    return;
+  }
+  const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  if (isIOS) showToast('iPhone: Tap Share ⬆️ > Add to Home Screen');
+  else showToast('Open in Chrome > ⋮ 3 dots > Add to Home Screen');
+  const hint = $('installHint');
+  if (hint) {
+    hint.innerHTML = isIOS
+      ? 'iPhone: Tap <b>Share ⬆️</b> at bottom → <b>Add to Home Screen</b>'
+      : 'Android: Open this link in <b>Chrome</b> → Tap <b>⋮ 3 dots</b> top-right → <b>Add to Home Screen</b> / <b>Install app</b>';
+    hint.style.color = '#111'; hint.style.fontWeight = '700';
+  }
 }
 if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js'); }
 
