@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Phil's Dev Quiz — Learn & Play</title>
 <link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
 <meta name="theme-color" content="#00A651">
 <meta name="description" content="Personal learning app for Philemon Kodua. 100 dev terms, 500 quiz questions, streaks and history.">
 <style>
@@ -51,7 +52,7 @@
   .profile-big{text-align:center;padding:20px 0}.profile-big img{width:100px;height:100px;border-radius:50%;object-fit:cover;border:4px solid var(--yellow)}
   .history-item{background:#F8F8F8;padding:12px;border-radius:12px;display:flex;justify-content:space-between;margin-bottom:8px;font-size:14px}
   .score-big{font-size:64px;text-align:center;color:var(--green);font-weight:900}
-  .toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:12px 18px;border-radius:99px;font-size:13px;font-weight:700;z-index:1000;white-space:nowrap}
+  .toast{position:fixed;top:16px;left:16px;right:16px;margin:0 auto;max-width:480px;background:#111;color:#fff;padding:14px 16px;border-radius:14px;font-size:13px;font-weight:700;z-index:1000;text-align:center;line-height:1.4;white-space:normal}
 </style>
 </head>
 <body>
@@ -108,8 +109,8 @@
     <div class="stats"><div class="stat"><b id="pTotal">0</b><span>Total Points</span></div><div class="stat"><b id="pStreak">0</b><span>Streak</span></div><div class="stat"><b id="pQuizzes">0</b><span>Quizzes</span></div></div>
     <div class="card"><h3>Your History 📊</h3><div id="historyList"></div></div>
     <div class="card"><h3>About Phil</h3><p>Building Adwuma Track, ClassHub, and learning daily. Goal: Become Pro Developer in Ghana.</p><button class="btn btn-white" onclick="showToast('Keep going Phil! You are doing great!')">💪 Motivate Me</button></div>
+    <p id="installHint" style="font-size:12px;color:#888;text-align:center;margin:4px 0 8px;line-height:1.5">Open in <b>Chrome</b> → <b>⋮ 3 dots</b> → <b>Add to Home screen</b></p>
     <button class="btn btn-green" id="installBtn" onclick="installApp()">⬇️ Install To Home Screen</button>
-    <p id="installHint" style="font-size:12px;color:#888;text-align:center;margin-top:8px;line-height:1.5">If no popup appears, open this link in <b>Chrome</b> → Tap <b>⋮ 3 dots</b> → <b>Add to Home screen</b></p>
   </main>
 </div>
 
@@ -365,8 +366,7 @@ function updateStats(){
   hist.slice(0,5).forEach(h=>{ const div=document.createElement('div'); div.className='history-item'; div.innerHTML=`<span>${h.date}</span><b>${h.score}/${h.total} • ${h.percent}%</b>`; list.appendChild(div); });
 }
 
-/* ========== PWA / INSTALL — V8 FIX ========== */
-// Button is always visible. deferredPrompt is a bonus, not a requirement.
+/* ========== PWA / INSTALL — V9 ========== */
 let deferredPrompt = null;
 let installPromptReady = false;
 window.addEventListener('beforeinstallprompt', (e) => {
