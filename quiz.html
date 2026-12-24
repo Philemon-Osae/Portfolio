@@ -9,407 +9,174 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="theme-color" content="#0C3B2E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --paper:#EEF2F0; --card:#FFFFFF; --ink:#122019; --muted:#5A6B63;
-    --line:#D8E0DB; --green:#0C3B2E; --leaf:#0E7C5B; --mark:#FFD83D;
-    --red:#9E2B25; --red-bg:#FDECEA; --green-bg:#E6F3ED;
-    --radius:14px; --space:16px; --max:560px;
-    --font-head:"Libre Franklin",system-ui,sans-serif;
-    --font-body:system-ui,-apple-system,"Segoe UI",sans-serif;
-    --font-num:"IBM Plex Mono",ui-monospace,monospace;
-  }
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.5;padding-bottom:96px}
-  .wrap{max-width:var(--max);margin:0 auto;padding:16px 16px 0}
-  h1,h2,h3{font-family:var(--font-head);line-height:1.12;letter-spacing:-.02em;margin:0}
-  h1{font-size:20px} h2{font-size:28px} h3{font-size:20px}
-  p{margin:0} button{font:inherit;cursor:pointer}
-  .hidden{display:none!important}
-  :focus-visible{outline:3px solid var(--mark);outline-offset:2px}
-
-  /* Top bar */
-  .topbar{display:flex;align-items:center;gap:12px;padding:8px 0 16px}
-  .topbar img{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid var(--green)}
-  .topbar .who{flex:1;min-width:0}
-  .topbar .who p{font-size:14px;color:var(--muted)}
-  .streak{font-family:var(--font-num);font-weight:600;font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 12px;white-space:nowrap}
-  .streak strong{color:var(--green)}
-
-  /* Home: one anchor, not a gradient billboard */
-  .intro{padding:20px 0 8px}
-  .intro p{color:var(--muted);margin-top:8px;max-width:48ch}
-  .intro .mark{background:var(--mark);padding:0 4px;box-decoration-break:clone}
-  .actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
-  .btn{min-height:48px;border-radius:12px;border:1px solid transparent;padding:12px 16px;font-weight:700;text-align:center}
-  .btn:active{transform:translateY(1px)}
-  .btn-primary{background:var(--green);color:#fff}
-  .btn-secondary{background:var(--card);color:var(--ink);border-color:var(--line)}
-  .btn-yellow{background:var(--mark);color:var(--ink)}
-
-  /* Numbers as a table, not 3 identical cards */
-  .ledger{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin:16px 0}
-  .ledger div{display:flex;justify-content:space-between;align-items:baseline;padding:14px 16px}
-  .ledger div + div{border-top:1px solid var(--line)}
-  .ledger dt{font-size:15px;color:var(--muted)} .ledger dd{margin:0;font-family:var(--font-num);font-weight:600;font-size:18px}
-  .level{font-size:14px;color:var(--muted);text-align:center;margin:4px 0 18px}
-
-  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin:14px 0}
-  .card h3{margin-bottom:6px}
-  .card .sub{color:var(--muted);font-size:15px}
-  .field{margin-top:14px}
-  label{display:block;font-weight:700;margin-bottom:6px}
-  input[type="search"],select{width:100%;min-height:48px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;background:#fff}
-  .term-list{margin-top:14px}
-  .term{padding:14px 0;border-top:1px solid var(--line)}
-  .term:first-child{border-top:0;padding-top:0}
-  .term b{font-family:var(--font-head);font-size:18px}
-  .term .cat{font-size:13px;color:var(--muted);text-transform:capitalize}
-  .term p{margin-top:4px}
-  .term .memory{margin-top:8px;background:#FFF7CC;padding:10px 12px;border-radius:8px;font-size:15px}
-  .term .memory strong{font-weight:700}
-
-  /* Quiz */
-  .quiz-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-  .quiz-head span{font-family:var(--font-num);font-size:14px;color:var(--muted)}
-  .progress{height:8px;background:#DCE6E0;border-radius:99px;overflow:hidden;margin:12px 0 18px}
-  .progress i{display:block;height:100%;background:var(--green);width:0%}
-  .option{width:100%;text-align:left;min-height:52px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0;display:flex;gap:10px;align-items:flex-start}
-  .option .key{font-family:var(--font-num);font-weight:600;color:var(--muted);flex:0 0 22px}
-  .option[aria-pressed="true"]{border-color:var(--ink)}
-  .option.correct{background:var(--green-bg);border-color:var(--leaf);color:#0A3D2F}
-  .option.wrong{background:var(--red-bg);border-color:var(--red)}
-  .option:disabled{opacity:1;cursor:default}
-  .explain{margin-top:14px;padding:14px;background:#FFF7CC;border-radius:10px;font-size:15px}
-  .explain b{display:block}
-  .row{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
-  .row .btn{flex:1}
-  .back{border:0;background:transparent;color:var(--green);font-weight:700;min-height:44px;padding:8px 0;text-align:left}
-  .score{font-family:var(--font-num);font-size:64px;line-height:1;text-align:center;color:var(--green);margin:10px 0}
-  .quote{margin:14px 0;padding:14px;background:#FFF7CC;border-radius:10px;font-size:15px}
-  .review-item{padding:14px 0;border-top:1px solid var(--line)}
-  .review-item:first-child{border-top:0}
-  .pill{display:inline-block;font-size:13px;font-weight:700;padding:4px 8px;border-radius:999px}
-  .pill.ok{background:var(--green-bg);color:#0A3D2F} .pill.no{background:var(--red-bg);color:var(--red)}
-  .history-item{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:15px}
-  .history-item:first-child{border-top:0}
-  .empty{padding:22px 0;text-align:center;color:var(--muted)}
-  .error{color:var(--red);font-size:14px;margin-top:6px}
-
-  /* Bottom nav: nav goes to places, actions get buttons */
-  .nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);z-index:10}
-  .nav-inner{max-width:var(--max);margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
-  .nav-item{border:0;background:transparent;padding:10px 4px;min-height:64px;font-size:13px;color:var(--muted)}
-  .nav-item[aria-current="page"]{color:var(--green);font-weight:800}
-  .nav-item span{display:block;font-size:20px;line-height:1}
-  .toast{position:fixed;top:14px;left:14px;right:14px;margin:0 auto;max-width:var(--max);background:var(--ink);color:#fff;padding:13px 16px;border-radius:12px;font-size:14px;font-weight:600;z-index:50;text-align:center}
-  @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+:root{--paper:#EEF2F0;--card:#fff;--ink:#122019;--muted:#5A6B63;--line:#D8E0DB;--green:#0C3B2E;--leaf:#0E7C5B;--mark:#FFD83D;--red:#9E2B25;--red-bg:#FDECEA;--green-bg:#E6F3ED;--radius:14px;--max:560px;--fh:"Libre Franklin",system-ui,sans-serif;--fb:system-ui,-apple-system,"Segoe UI",sans-serif;--fn:"IBM Plex Mono",monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fb);font-size:17px;line-height:1.5;padding-bottom:96px}.wrap{max-width:var(--max);margin:0 auto;padding:16px 16px 0}h1,h2,h3{font-family:var(--fh);line-height:1.12;letter-spacing:-.02em;margin:0}h1{font-size:20px}h2{font-size:28px}h3{font-size:20px}p{margin:0}button{font:inherit;cursor:pointer}.hidden{display:none!important}:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+.topbar{display:flex;align-items:center;gap:12px;padding:8px 0 16px}.topbar img{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid var(--green)}.topbar .who{flex:1}.topbar .who p{font-size:14px;color:var(--muted)}.streak{font-family:var(--fn);font-weight:600;font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 12px;white-space:nowrap}.streak strong{color:var(--green)}
+.intro{padding:20px 0 8px}.intro p{color:var(--muted);margin-top:8px;max-width:48ch}.intro .mark{background:var(--mark);padding:0 4px}.actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}.btn{min-height:48px;border-radius:12px;border:1px solid transparent;padding:12px 16px;font-weight:700;text-align:center}.btn-primary{background:var(--green);color:#fff}.btn-secondary{background:var(--card);color:var(--ink);border-color:var(--line)}.btn-yellow{background:var(--mark);color:var(--ink)}
+.ledger{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin:16px 0}.ledger div{display:flex;justify-content:space-between;padding:14px 16px}.ledger div+div{border-top:1px solid var(--line)}.ledger dt{font-size:15px;color:var(--muted)}.ledger dd{margin:0;font-family:var(--fn);font-weight:600;font-size:18px}.level{font-size:14px;color:var(--muted);text-align:center;margin:4px 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin:14px 0}.card h3{margin-bottom:6px}.card .sub{color:var(--muted);font-size:15px}.field{margin-top:14px}label{display:block;font-weight:700;margin-bottom:6px}input[type=search],select{width:100%;min-height:48px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;background:#fff}.term{padding:14px 0;border-top:1px solid var(--line)}.term:first-child{border-top:0;padding-top:0}.term b{font-family:var(--fh);font-size:18px}.term .cat{font-size:13px;color:var(--muted);text-transform:capitalize}.term p{margin-top:4px}.term .memory{margin-top:8px;background:#FFF7CC;padding:10px 12px;border-radius:8px;font-size:15px}
+.quiz-head{display:flex;justify-content:space-between}.quiz-head span{font-family:var(--fn);font-size:14px;color:var(--muted)}.progress{height:8px;background:#DCE6E0;border-radius:99px;overflow:hidden;margin:12px 0 18px}.progress i{display:block;height:100%;background:var(--green);width:0%}.option{width:100%;text-align:left;min-height:52px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0;display:flex;gap:10px}.option .key{font-family:var(--fn);font-weight:600;color:var(--muted);flex:0 0 22px}.option.correct{background:var(--green-bg);border-color:var(--leaf)}.option.wrong{background:var(--red-bg);border-color:var(--red)}.option:disabled{opacity:1}.explain{margin-top:14px;padding:14px;background:#FFF7CC;border-radius:10px;font-size:15px}.explain b{display:block}.row{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}.row .btn{flex:1}.back{border:0;background:transparent;color:var(--green);font-weight:700;min-height:44px;padding:8px 0;text-align:left}.score{font-family:var(--fn);font-size:64px;text-align:center;color:var(--green);margin:10px 0}.quote{margin:14px 0;padding:14px;background:#FFF7CC;border-radius:10px;font-size:15px}.review-item{padding:14px 0;border-top:1px solid var(--line)}.review-item:first-child{border-top:0}.pill{display:inline-block;font-size:13px;font-weight:700;padding:4px 8px;border-radius:999px}.pill.ok{background:var(--green-bg);color:#0A3D2F}.pill.no{background:var(--red-bg);color:var(--red)}.history-item{display:flex;justify-content:space-between;padding:12px 0;border-top:1px solid var(--line);font-size:15px}.history-item:first-child{border-top:0}.empty{padding:22px 0;text-align:center;color:var(--muted)}.error{color:var(--red);font-size:14px;margin-top:6px}
+.nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);z-index:10}.nav-inner{max-width:var(--max);margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}.nav-item{border:0;background:transparent;padding:10px 4px;min-height:64px;font-size:13px;color:var(--muted)}.nav-item[aria-current="page"]{color:var(--green);font-weight:800}.nav-item span{display:block;font-size:20px}.toast{position:fixed;top:14px;left:14px;right:14px;margin:0 auto;max-width:var(--max);background:var(--ink);color:#fff;padding:13px 16px;border-radius:12px;font-size:14px;font-weight:600;z-index:50;text-align:center}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header class="topbar">
-    <img src="profile.jpg" alt="Phil" onerror="this.src='https://ui-avatars.com/api/?name=Phil&background=0C3B2E&color=fff&bold=true'">
-    <div class="who"><h1>Hi, Phil</h1><p id="dateLabel">Today</p></div>
-    <div class="streak" aria-label="Day streak"><span aria-hidden="true">🔥 </span><strong id="streakTop">0</strong> day streak</div>
-  </header>
-
-  <!-- HOME -->
-  <main id="page-home">
-    <section class="intro">
-      <h2>Learn the terms.<br>Then <span class="mark">prove you know them.</span></h2>
-      <p>Read a term in Learn. Test yourself in Quiz. 100 terms, 500 questions, built from your own notes.</p>
-    </section>
-    <div class="actions">
-      <button class="btn btn-primary" data-nav="learn">Learn terms</button>
-      <button class="btn btn-secondary" data-nav="quiz">Take a quiz</button>
-    </div>
-    <dl class="ledger" aria-label="Your progress">
-      <div><dt>Total points</dt><dd id="totalScore">0</dd></div>
-      <div><dt>Day streak</dt><dd id="streak">0</dd></div>
-      <div><dt>Quizzes finished</dt><dd id="quizzesTaken">0</dd></div>
-    </dl>
-    <p class="level" id="levelLabel">Level: Beginner</p>
-    <section class="card" aria-labelledby="daily-title">
-      <h3 id="daily-title">Today's goal</h3>
-      <p class="sub">Finish one quiz. Consistency beats talent.</p>
-      <div class="row"><button class="btn btn-primary" id="dailyBtn">Start today's quiz</button></div>
-      <p class="sub" id="dailyDone" style="margin-top:10px"></p>
-    </section>
-    <section class="card" aria-labelledby="tip-title">
-      <h3 id="tip-title">A term to remember</h3>
-      <p class="sub" id="dailyTerm"></p>
-      <div class="row"><button class="btn btn-secondary" data-nav="learn">Open Learn</button></div>
-    </section>
-  </main>
-
-  <!-- LEARN -->
-  <main id="page-learn" class="hidden">
-    <h2>Learn</h2>
-    <p class="sub" style="color:var(--muted);margin-top:6px">Read first. Quiz second. Tap a term to see how to remember it.</p>
-    <div class="field"><label for="searchInput">Search terms</label><input id="searchInput" type="search" placeholder="Search frontend, backend, Git…" autocomplete="off"></div>
-    <div class="field"><label for="catSelect">Category</label><select id="catSelect"><option value="all">All categories</option><option value="frontend">Frontend</option><option value="backend">Backend</option><option value="general">General</option></select></div>
-    <p id="termCount" class="sub" style="margin-top:12px;color:var(--muted)"></p>
-    <div id="termList" class="term-list"></div>
-    <div id="learnEmpty" class="empty hidden">No term matches that search. Try a shorter word.</div>
-  </main>
-
-  <!-- QUIZ -->
-  <main id="page-quiz" class="hidden">
-    <div id="quizHome">
-      <h2>Quiz</h2>
-      <p class="sub" style="color:var(--muted);margin-top:6px">Pick a set. You get 10 questions, then a review of every answer.</p>
-      <section class="card"><h3>Mixed set</h3><p class="sub">20 questions from every category.</p><div class="row"><button class="btn btn-primary" data-quiz="all">Start mixed quiz</button></div></section>
-      <section class="card"><h3>Frontend</h3><p class="sub">HTML, CSS, JavaScript and what users see.</p><div class="row"><button class="btn btn-secondary" data-quiz="frontend">Start frontend quiz</button></div></section>
-      <section class="card"><h3>Backend</h3><p class="sub">Servers, APIs, databases and data.</p><div class="row"><button class="btn btn-secondary" data-quiz="backend">Start backend quiz</button></div></section>
-      <section class="card"><h3>General</h3><p class="sub">Git, variables, loops and how code thinks.</p><div class="row"><button class="btn btn-secondary" data-quiz="general">Start general quiz</button></div></section>
-      <section class="card"><h3>Daily quiz</h3><p class="sub">10 questions. One a day keeps the streak alive.</p><div class="row"><button class="btn btn-yellow" data-quiz="daily">Start daily quiz</button></div></section>
-    </div>
-
-    <div id="quizScreen" class="hidden">
-      <button class="back" id="quitTop">← Quit quiz</button>
-      <div class="card">
-        <div class="quiz-head"><span id="qCount">Question 1 of 10</span><span id="timer">0s</span></div>
-        <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
-        <h3 id="questionText" style="font-size:22px"></h3>
-        <div id="options" role="group" aria-label="Answers"></div>
-        <div id="explain" class="explain hidden"></div>
-        <p id="quizError" class="error hidden" role="alert">Pick an answer first.</p>
-        <div class="row"><button class="btn btn-primary hidden" id="nextBtn">Next question</button><button class="btn btn-secondary" id="quitBtn">Quit quiz</button></div>
-      </div>
-    </div>
-
-    <div id="resultScreen" class="hidden">
-      <button class="back" id="backToQuizMenu">← Back to quiz menu</button>
-      <div class="card" style="text-align:center">
-        <h3>Well done, Phil</h3>
-        <div class="score" id="finalScore">0 / 10</div>
-        <p id="resultMsg"></p>
-        <div class="quote" id="resultQuote"></div>
-        <div class="row"><button class="btn btn-primary" id="playAgainBtn">Play again</button><button class="btn btn-secondary" id="goHomeBtn">Back to home</button></div>
-      </div>
-      <section class="card"><h3>Review</h3><p class="sub">What you got right, what to revise, and the definition for each.</p><div id="reviewList"></div></section>
-    </div>
-  </main>
-
-  <!-- PROFILE -->
-  <main id="page-profile" class="hidden">
-    <div style="text-align:center;padding:12px 0 6px"><img src="profile.jpg" alt="Phil" style="width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid var(--mark)" onerror="this.src='https://ui-avatars.com/api/?name=Phil&background=0C3B2E&color=fff&bold=true'"><h2 style="margin-top:10px">Philemon Osae-Hienno Kodua</h2><p style="color:var(--muted);font-size:14px">Full-stack developer • Accra, Ghana<br>GCTU • Techten Planets Intern</p><p style="margin-top:10px"><span class="pill ok" id="profileLevel">Beginner</span></p></div>
-    <dl class="ledger"><div><dt>Total points</dt><dd id="pTotal">0</dd></div><div><dt>Day streak</dt><dd id="pStreak">0</dd></div><div><dt>Quizzes finished</dt><dd id="pQuizzes">0</dd></div></dl>
-    <section class="card"><h3>History</h3><p class="sub">Your last quizzes, newest first.</p><div id="historyList"></div><div id="historyEmpty" class="empty">No quiz yet. Start one from the Quiz tab.</div></section>
-    <section class="card"><h3>Reset</h3><p class="sub">Clears points, streak and history on this phone only.</p><div class="row"><button class="btn btn-secondary" id="resetBtn">Reset all progress</button></div></section>
-  </main>
+<header class="topbar"><img src="profile.jpg" alt="Phil" onerror="this.src='https://ui-avatars.com/api/?name=Phil&background=0C3B2E&color=fff&bold=true'"><div class="who"><h1>Hi, Phil</h1><p id="dateLabel">Today</p></div><div class="streak">🔥 <strong id="streakTop">0</strong> day streak</div></header>
+<main id="page-home"><section class="intro"><h2>Learn the terms.<br>Then <span class="mark">prove you know them.</span></h2><p>Read a term in Learn. Test yourself in Quiz. 100 terms, 500 questions, built from your own notes.</p></section><div class="actions"><button class="btn btn-primary" data-nav="learn">Learn terms</button><button class="btn btn-secondary" data-nav="quiz">Take a quiz</button></div><dl class="ledger"><div><dt>Total points</dt><dd id="totalScore">0</dd></div><div><dt>Day streak</dt><dd id="streak">0</dd></div><div><dt>Quizzes finished</dt><dd id="quizzesTaken">0</dd></div></dl><p class="level" id="levelLabel">Level: Beginner</p><section class="card"><h3>Today's goal</h3><p class="sub">Finish one quiz. Consistency beats talent.</p><div class="row"><button class="btn btn-primary" id="dailyBtn">Start today's quiz</button></div><p class="sub" id="dailyDone" style="margin-top:10px"></p></section><section class="card"><h3>A term to remember</h3><p class="sub" id="dailyTerm"></p><div class="row"><button class="btn btn-secondary" data-nav="learn">Open Learn</button></div></section></main>
+<main id="page-learn" class="hidden"><h2>Learn</h2><p class="sub" style="color:var(--muted);margin-top:6px">Read first. Quiz second.</p><div class="field"><label for="searchInput">Search terms</label><input id="searchInput" type="search" placeholder="Search frontend, backend, Git…" autocomplete="off"></div><div class="field"><label for="catSelect">Category</label><select id="catSelect"><option value="all">All categories</option><option value="frontend">Frontend</option><option value="backend">Backend</option><option value="general">General</option><option value="mobile">Mobile</option></select></div><p id="termCount" class="sub" style="margin-top:12px;color:var(--muted)"></p><div id="termList"></div><div id="learnEmpty" class="empty hidden">No term matches that search. Try a shorter word.</div></main>
+<main id="page-quiz" class="hidden"><div id="quizHome"><h2>Quiz</h2><p class="sub" style="color:var(--muted);margin-top:6px">Pick a set. You get 10 questions, then a review of every answer.</p><section class="card"><h3>Mixed set</h3><p class="sub">20 questions from every category.</p><div class="row"><button class="btn btn-primary" data-quiz="all">Start mixed quiz</button></div></section><section class="card"><h3>Frontend</h3><p class="sub">HTML, CSS, JavaScript and what users see.</p><div class="row"><button class="btn btn-secondary" data-quiz="frontend">Start frontend quiz</button></div></section><section class="card"><h3>Backend</h3><p class="sub">Servers, APIs, databases and data.</p><div class="row"><button class="btn btn-secondary" data-quiz="backend">Start backend quiz</button></div></section><section class="card"><h3>General</h3><p class="sub">Git, variables, loops and how code thinks.</p><div class="row"><button class="btn btn-secondary" data-quiz="general">Start general quiz</button></div></section><section class="card"><h3>Mobile</h3><p class="sub">Flutter, PWA, push and offline.</p><div class="row"><button class="btn btn-secondary" data-quiz="mobile">Start mobile quiz</button></div></section><section class="card"><h3>Daily quiz</h3><p class="sub">10 questions. One a day keeps the streak alive.</p><div class="row"><button class="btn btn-yellow" data-quiz="daily">Start daily quiz</button></div></section></div><div id="quizScreen" class="hidden"><button class="back" id="quitTop">← Quit quiz</button><div class="card"><div class="quiz-head"><span id="qCount">Question 1 of 10</span><span id="timer">0s</span></div><div class="progress"><i id="progressBar"></i></div><h3 id="questionText" style="font-size:22px"></h3><div id="options"></div><div id="explain" class="explain hidden"></div><p id="quizError" class="error hidden">Pick an answer first.</p><div class="row"><button class="btn btn-primary hidden" id="nextBtn">Next question</button><button class="btn btn-secondary" id="quitBtn">Quit quiz</button></div></div></div><div id="resultScreen" class="hidden"><button class="back" id="backToQuizMenu">← Back to quiz menu</button><div class="card" style="text-align:center"><h3>Well done, Phil</h3><div class="score" id="finalScore">0 / 10</div><p id="resultMsg"></p><div class="quote" id="resultQuote"></div><div class="row"><button class="btn btn-primary" id="playAgainBtn">Play again</button><button class="btn btn-secondary" id="goHomeBtn">Back to home</button></div></div><section class="card"><h3>Review</h3><p class="sub">What you got right, what to revise, and the definition for each.</p><div id="reviewList"></div></section></div></main>
+<main id="page-profile" class="hidden"><div style="text-align:center;padding:12px 0 6px"><img src="profile.jpg" alt="Phil" style="width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid var(--mark)" onerror="this.src='https://ui-avatars.com/api/?name=Phil&background=0C3B2E&color=fff&bold=true'"><h2 style="margin-top:10px">Philemon Osae-Hienno Kodua</h2><p style="color:var(--muted);font-size:14px">Full-stack developer • Accra, Ghana<br>GCTU • Techten Planets Intern</p><p style="margin-top:10px"><span class="pill ok" id="profileLevel">Beginner</span></p></div><dl class="ledger"><div><dt>Total points</dt><dd id="pTotal">0</dd></div><div><dt>Day streak</dt><dd id="pStreak">0</dd></div><div><dt>Quizzes finished</dt><dd id="pQuizzes">0</dd></div></dl><section class="card"><h3>History</h3><p class="sub">Your last quizzes, newest first.</p><div id="historyList"></div><div id="historyEmpty" class="empty">No quiz yet. Start one from the Quiz tab.</div></section><section class="card"><h3>Reset</h3><p class="sub">Clears points, streak and history on this phone only.</p><div class="row"><button class="btn btn-secondary" id="resetBtn">Reset all progress</button></div></section></main>
 </div>
-
-<nav class="nav" aria-label="Main navigation"><div class="nav-inner">
-  <button class="nav-item" data-nav="home" aria-current="page"><span aria-hidden="true">⌂</span>Home</button>
-  <button class="nav-item" data-nav="learn"><span aria-hidden="true">≡</span>Learn</button>
-  <button class="nav-item" data-nav="quiz"><span aria-hidden="true">?</span>Quiz</button>
-  <button class="nav-item" data-nav="profile"><span aria-hidden="true">○</span>Profile</button>
-</div></nav>
-<div id="toast" class="toast hidden" role="status"></div>
-
+<nav class="nav"><div class="nav-inner"><button class="nav-item" data-nav="home" aria-current="page"><span>⌂</span>Home</button><button class="nav-item" data-nav="learn"><span>≡</span>Learn</button><button class="nav-item" data-nav="quiz"><span>?</span>Quiz</button><button class="nav-item" data-nav="profile"><span>○</span>Profile</button></div></nav>
+<div id="toast" class="toast hidden"></div>
 <script>
-/* 1. DATA — paste your original TERMS array here, unchanged.
-   Keep the same shape: {t, d, ex, when, iv, mem, cat, w:[...]} */
-const TERMS = [
-  // PASTE YOUR 100 TERMS HERE — example shape:
-  // {t:"Frontend", d:"What users see and touch…", ex:"…", when:"…", iv:"…", mem:"Frontend = Dining room…", cat:"frontend", w:["Server side","Database"]},
+const TERMS=[
+{t:"API",d:"A way for two apps to talk to each other and share data.",ex:"In Adwuma Track, your app asks the server API: 'Give me all jobs'. The API replies with the jobs list in JSON.",when:"Every time your app needs data it does not have.",iv:"An API is an interface that lets two software systems communicate.",mem:"API = Waiter in a restaurant. You tell waiter what you want, waiter brings it.",cat:"backend",w:["A type of database","A design tool"]},
+{t:"Authentication",d:"Proving who you are, like login with email and password.",ex:"Phil logs into Adwuma Track with phil@gmail.com + password.",when:"At login, at signup, when token expires.",iv:"Authentication is verifying identity.",mem:"Authentication = Showing your Ghana Card at the gate.",cat:"backend",w:["What you are allowed to do","Saving data"]},
+{t:"Authorization",d:"What you are allowed to do after login. Example: Admin can delete, user cannot.",ex:"In ClassHub, a student can VIEW class, but only a teacher can DELETE class.",when:"After login, every time you try to do something.",iv:"Authorization checks permissions based on role.",mem:"Authorization = After entering party, can you enter VIP room?",cat:"backend",w:["Proving who you are","Saving password"]},
+{t:"Backend",d:"Server, database, logic users cannot see. It handles data and rules.",ex:"When a worker clicks 'Apply', backend saves it and notifies employer.",when:"Always running in background.",iv:"Backend is server-side logic, database and APIs.",mem:"Backend = Kitchen. Users see dining room, food is made in kitchen.",cat:"backend",w:["Screens users see","A mobile app"]},
+{t:"Frontend",d:"What users see and touch - screens, buttons, colors.",ex:"The green buttons, job cards, and search bar in Adwuma Track are frontend.",when:"Every screen you open.",iv:"Frontend is the user interface.",mem:"Frontend = Dining room + menu + waiter smile.",cat:"frontend",w:["Server side","Database"]},
+{t:"HTML",d:"Language that builds structure of web pages - headings, paragraphs, buttons.",ex:"[h1]Adwuma Track[/h1] creates the big title.",when:"When you build any webpage structure.",iv:"HTML is markup, not programming.",mem:"HTML = Bones / skeleton. Gives shape, no beauty yet.",cat:"frontend",w:["Language that styles websites","Language for database"]},
+{t:"CSS",d:"Language that styles websites - colors, layout, fonts, spacing.",ex:"Your quiz app green, yellow buttons, rounded cards — all CSS.",when:"After HTML, to make it beautiful and responsive.",iv:"CSS controls presentation.",mem:"CSS = Clothes + makeup. Same person, different look.",cat:"frontend",w:["Language for servers","Language for apps only"]},
+{t:"JavaScript",d:"Language that makes web pages interactive - clicks, quizzes, animations.",ex:"When you tap an answer, JavaScript checks if correct, turns it green/red.",when:"When you need clicks, timers, quiz logic.",iv:"JavaScript adds interactivity and logic.",mem:"JavaScript = Muscles + brain. Makes skeleton move and think.",cat:"frontend",w:["Language for design only","Language for databases only"]},
+{t:"JSON",d:"Simple text format for sending data between app and server.",ex:"API returns: { name: Phil, job: Plumber }. Your app reads that and shows it in a card.",when:"Every API call.",iv:"JSON is lightweight data format.",mem:"JSON = Packing list. Label + value: name: Phil, age: 21.",cat:"backend",w:["A photo format","A video format"]},
+{t:"Git",d:"Tool to track changes in code. You can go back if you break something.",ex:"You change Adwuma Track and it breaks. With Git, you go back to yesterday's version.",when:"Every day while coding.",iv:"Git is version control.",mem:"Git = Save points in a game. Die? Go back to last save.",cat:"general",w:["A website builder","A database"]},
+{t:"GitHub",d:"Website to store Git code and work in teams. Your portfolio is on GitHub.",ex:"You push your ClassHub code to GitHub. A recruiter sees your projects.",when:"When you want backup, share code, show portfolio.",iv:"GitHub hosts Git repos in cloud.",mem:"GitHub = Google Drive for code + teamwork.",cat:"general",w:["A design tool","A phone brand"]},
+{t:"Database",d:"Where app stores data permanently - users, products, scores.",ex:"All users, jobs in Adwuma Track live in database.",when:"When you signup, save score, upload.",iv:"Database stores structured data persistently.",mem:"Database = Warehouse / storeroom.",cat:"backend",w:["A design file","A button"]},
+{t:"SQL",d:"Language to talk to databases. Example: SELECT * FROM users",ex:"To find all plumbers in Accra: SELECT * FROM workers WHERE job='Plumber'",when:"When you need to get, add, update, delete data.",iv:"SQL is Structured Query Language.",mem:"SQL = Asking warehouse keeper: 'Bring me all red boxes'.",cat:"backend",w:["A phone","A database"]},
+{t:"CRUD",d:"Create, Read, Update, Delete - the 4 basic things you do with data.",ex:"Adwuma Track: Create job, Read jobs list, Update job price, Delete job.",when:"In every app.",iv:"CRUD covers all data operations.",mem:"CRUD = Birth, See, Change, Die of data.",cat:"backend",w:["Copy, Run, Upload, Download","Code, Review, Update, Deploy"]},
+{t:"REST API",d:"API using GET, POST, PUT, DELETE. GET = get data, POST = create data.",ex:"GET /jobs = get jobs. POST /jobs = create new job.",when:"When building APIs for mobile/web apps.",iv:"REST uses HTTP methods and URLs.",mem:"REST = Menu: Look (GET), Order (POST), Change (PUT), Cancel (DELETE).",cat:"backend",w:["A resting app","A type of CSS"]},
+{t:"Server",d:"Computer that answers requests from users, 24/7 on internet.",ex:"Your Vercel server is always awake. At 2am, someone opens Adwuma Track — server answers.",when:"Always.",iv:"Server is a computer that serves requests.",mem:"Server = Shopkeeper who never sleeps.",cat:"backend",w:["A phone charger","A design tool"]},
+{t:"Client",d:"Phone or browser that asks server for data.",ex:"Your phone with Chrome is the client. It asks server: 'Give me jobs'.",when:"Every time you open app, click, search.",iv:"Client-server: client requests, server responds.",mem:"Client = Customer. Server = Shopkeeper.",cat:"backend",w:["Server computer","A database"]},
+{t:"Hosting",d:"Where website lives on internet. Example: Vercel, Netlify.",ex:"You push quiz to Vercel. Vercel gives you link: phil-quiz.vercel.app.",when:"When you finish app and want others to see it live.",iv:"Hosting is putting your app on a server accessible via internet.",mem:"Hosting = Renting a shop space so customers can find you.",cat:"backend",w:["A phone shop","A design tool"]},
+{t:"Domain",d:"Website name like adwuma.com",ex:"adwumatrack.com is easier than 123.45.67.89 IP address.",when:"When you launch real product, buy domain.",iv:"Domain is human-readable address mapped to IP via DNS.",mem:"Domain = House address.",cat:"general",w:["A type of code","A password"]},
+{t:"HTTPS",d:"Secure way browser and server talk. The padlock in browser.",ex:"When user enters password, HTTPS scrambles it so thief on same WiFi cannot read it.",when:"Always for login, payment, personal data.",iv:"HTTPS is HTTP over TLS, encrypted.",mem:"HTTPS = Sealed envelope. HTTP = Postcard anyone can read.",cat:"backend",w:["A file type","A phone model"]},
+{t:"Cookie",d:"Small file website saves in browser to remember you, like login.",ex:"You login to ClassHub, close tab, open again — still logged in. Cookie remembered you.",when:"Login, remembering cart, language, dark mode.",iv:"Cookie is small data stored by browser.",mem:"Cookie = Stamp on hand at party.",cat:"frontend",w:["A food","A virus"]},
+{t:"Cache",d:"Saved data to make app load faster next time.",ex:"Second time you open quiz app, images load instantly because cache saved them.",when:"When app loads often-used files.",iv:"Cache stores copies to avoid re-downloading.",mem:"Cache = Keeping food in fridge, not going to market every time.",cat:"backend",w:["A password","A payment method"]},
+{t:"Token / JWT",d:"Small key that proves login. App shows token, server knows you are logged in.",ex:"After login, server gives your app a JWT token. App shows it on every request.",when:"After login, on every API call.",iv:"JWT is signed token with user info.",mem:"Token = VIP wristband. Show it, no need to show ID again.",cat:"backend",w:["A coin","A file type"]},
+{t:"Encryption",d:"Scrambling data so only allowed people can read it. Keeps passwords safe.",ex:"Password 'phil123' is stored as hash. Even if hacker steals database, they cannot read real password.",when:"Storing passwords, sending payment.",iv:"Encryption converts data to unreadable form.",mem:"Encryption = Speaking in secret code only you and friend understand.",cat:"backend",w:["Making app faster","Making app look nice"]},
+{t:"Bug",d:"An error in code. App crashes or behaves wrong because of bug.",ex:"Quiz shows 11/10 score — that's a bug.",when:"During development, testing, after deploy.",iv:"Bug is defect causing wrong behavior.",mem:"Bug = Cockroach in kitchen.",cat:"general",w:["New feature","A server"]},
+{t:"Debugging",d:"Finding and fixing bugs. Using console.log and testing.",ex:"Quiz score not adding? You add console.log(score) after each answer.",when:"When app misbehaves.",iv:"Debugging is systematic process: reproduce, isolate, fix, verify.",mem:"Debugging = Detective work. Follow clues to find thief.",cat:"general",w:["Deleting app","Making design"]},
+{t:"Deployment",d:"Putting app live for users. From your laptop to Vercel.",ex:"You finish quiz on laptop, push to GitHub, Vercel builds and gives live link.",when:"After testing, when feature is ready.",iv:"Deployment is releasing code to production server.",mem:"Deployment = Moving from kitchen to serving customers.",cat:"general",w:["Deleting code","Testing on your phone"]},
+{t:"Component",d:"Reusable piece of UI like button, card. Use it many times.",ex:"Job Card component used 50 times for 50 jobs. Change it once, all 50 update.",when:"When same UI repeats.",iv:"Component is reusable UI + logic unit.",mem:"Component = LEGO block. Build once, use everywhere.",cat:"frontend",w:["A server","A password"]},
+{t:"State",d:"Current data in app like cart items, quiz score, logged-in user.",ex:"In this quiz, score = 7, current question = 3. That is state.",when:"Every interaction changes state.",iv:"State is data that drives UI.",mem:"State = Mood. Happy, sad, tired — changes how you act.",cat:"frontend",w:["A country","A type of server"]},
+{t:"Variable",d:"A box that holds a value. Example: let name = 'Phil'",ex:"let score = 0; After correct answer, score = score + 1.",when:"Every time you need to store something that changes.",iv:"Variable stores value in memory, can change.",mem:"Variable = Labeled box. Put something inside, open later.",cat:"general",w:["A type of screen","A bug"]},
+{t:"Function",d:"Reusable block of code that does one job. Example: calculateTotal()",ex:"function addScore(){ score++ } — you call it every correct answer.",when:"When same logic repeats.",iv:"Function is reusable code block with inputs and output.",mem:"Function = Machine. Put yam in, get yam flour out.",cat:"general",w:["A website","A file"]},
+{t:"Array",d:"List of items in order. Example: ['Ama','Kofi','Phil']",ex:"jobs = ['Plumber','Electrician','Painter']. jobs[0] is Plumber.",when:"When you have list.",iv:"Array is ordered collection, accessed by index starting at 0.",mem:"Array = Class attendance list. Order matters.",cat:"general",w:["A single number","A color"]},
+{t:"Loop",d:"Code that repeats. Example: For each product, show it.",ex:"For each job in jobs list, show a Job Card. 100 jobs = loop shows 100 cards.",when:"When you need to repeat.",iv:"Loop repeats code. For, while.",mem:"Loop = Pounding fufu — repeat same action until done.",cat:"general",w:["Code that stops","Code that deletes"]},
+{t:"Algorithm",d:"Step-by-step instructions to solve problem. Like recipe for code.",ex:"How to find cheapest plumber: 1. Get all plumbers 2. Sort by price 3. Pick first.",when:"Before coding any logic.",iv:"Algorithm is finite steps to solve problem.",mem:"Algorithm = Recipe for jollof. Steps in order, result is jollof.",cat:"general",w:["A type of virus","A design color"]},
+{t:"UI",d:"User Interface, what users see - buttons, colors, layout.",ex:"Green buttons, job cards, bottom navigation = UI.",when:"Designing any screen.",iv:"UI is visual part users interact with.",mem:"UI = Face. First thing people see and judge.",cat:"frontend",w:["A database","A server"]},
+{t:"UX",d:"User Experience, how easy and pleasant app feels.",ex:"In Adwuma Track, user finds plumber in 3 taps, not 20 taps. That is good UX.",when:"Whole journey — onboarding, searching, paying.",iv:"UX is overall feeling, flow, ease.",mem:"UX = How you feel at party — welcomed, or lost and bored.",cat:"frontend",w:["A coding language","A type of phone"]},
+{t:"Responsive Design",d:"Design that fits phone, tablet, desktop automatically.",ex:"Your quiz app looks good on small phone and on laptop.",when:"Always — Ghana users are mostly on phones.",iv:"Responsive uses flex, grid, media queries.",mem:"Responsive = Water. Takes shape of any bottle.",cat:"frontend",w:["Design with only one color","Design for print"]},
+{t:"Framework",d:"Ready-made structure to build faster. Example: Flutter, React.",ex:"Flutter gives you buttons, navigation, ready-made.",when:"Starting new app, to move fast.",iv:"Framework provides structure + tools.",mem:"Framework = House frame already built. You just paint and furnish.",cat:"general",w:["A type of bug","A phone model"]},
+{t:"Library",d:"Ready-made code you can use. Example: Chart library.",ex:"Need chart for ClassHub attendance? Use chart library.",when:"When you need one feature.",iv:"Library is code you call.",mem:"Library = Borrow book from library.",cat:"general",w:["A building","A database"]},
+{t:"Prototype",d:"Clickable demo like Figma file. Shows how app will work before coding.",ex:"Before coding Adwuma Track, you make Figma prototype.",when:"Before coding, to test idea.",iv:"Prototype is early model to test idea.",mem:"Prototype = Mannequin in shop.",cat:"general",w:["Final app","A bug"]},
+{t:"Wireframe",d:"Simple sketch of screen layout. Boxes and lines, no colors.",ex:"Draw boxes: top = logo, middle = search, bottom = jobs list.",when:"At start of design.",iv:"Wireframe is low-fidelity layout.",mem:"Wireframe = Building plan. No paint yet.",cat:"frontend",w:["Final design","A code file"]},
+{t:"SEO",d:"Making website show on Google when people search.",ex:"Someone searches 'plumber Accra'. If Adwuma Track has good SEO, it appears on first page.",when:"For websites that need Google traffic.",iv:"SEO is optimizing content, speed, keywords.",mem:"SEO = Making your shop on main road, not hidden alley.",cat:"frontend",w:["Making app faster","Making app secure"]},
+{t:"Flutter",d:"Tool to build mobile apps with one code for Android + iOS.",ex:"You write Adwuma Track once in Flutter (Dart), it works on Android and iPhone.",when:"When you want mobile app for both stores.",iv:"Flutter is Google UI toolkit, Dart language.",mem:"Flutter = One key opens two doors (Android + iOS).",cat:"mobile",w:["A website","A database"]},
+{t:"React Native",d:"Tool to build mobile apps with JavaScript.",ex:"If you know JavaScript, you can build mobile app with React Native.",when:"When team knows JS/React and wants mobile app fast.",iv:"React Native uses JS + native components.",mem:"React Native = Speaking English in France.",cat:"mobile",w:["A website builder","A database"]},
+{t:"Native App",d:"App built specifically for Android or iOS.",ex:"App built only in Kotlin for Android is native.",when:"When you need max performance.",iv:"Native uses platform language — Swift, Kotlin.",mem:"Native = Speaking Twi in Kumasi.",cat:"mobile",w:["Website only","Web app"]},
+{t:"Push Notification",d:"Message sent to phone even when app closed.",ex:"'New job near you in Osu! Tap to apply.' — Adwuma Track sends push even if app closed.",when:"New job, message, payment, reminder.",iv:"Push is server to device message via FCM/APNs.",mem:"Push = Someone knocking your door to tell you news.",cat:"mobile",w:["An email only","A phone call"]},
+{t:"Offline-First",d:"App works without internet, syncs later. Good for Ghana.",ex:"Worker in village with no network can still view saved jobs.",when:"For users with poor network.",iv:"Offline-first stores data locally, syncs when online.",mem:"Offline-first = Carry water in bottle, not depend on tap always.",cat:"mobile",w:["App needs internet always","App without data"]},
+{t:"Firebase",d:"Google backend for apps - auth, database, hosting.",ex:"ClassHub uses Firebase Auth for login, Firestore for classes.",when:"When you want backend fast.",iv:"Firebase is BaaS — auth, DB, storage, hosting.",mem:"Firebase = Ready-made kitchen. Just cook.",cat:"mobile",w:["A design app","A phone brand"]},
+{t:"PWA",d:"Website that behaves like mobile app. Can be installed. Like this quiz!",ex:"This quiz is a PWA. You install it to home screen.",when:"When you want app feel without Play Store.",iv:"PWA is web app with manifest + service worker.",mem:"PWA = Website wearing app clothes.",cat:"mobile",w:["A phone brand","A payment app"]},
+{t:"Widget",d:"Small UI piece like button in Flutter.",ex:"In Flutter, everything is widget — Text, Button, Card, Image.",when:"Building Flutter UI.",iv:"Widget is building block of Flutter UI.",mem:"Widget = LEGO brick in Flutter world.",cat:"mobile",w:["A server","A database"]},
+{t:"Agile",d:"Working in small cycles, building and improving step by step.",ex:"Week 1: Build login. Week 2: Build jobs list. Week 3: Show client, get feedback.",when:"In real teams, to deliver fast.",iv:"Agile is iterative, customer feedback, small releases.",mem:"Agile = Cooking small, tasting, adjusting salt.",cat:"general",w:["Working alone","Working once"]},
+{t:"Sprint",d:"Short period to build a set of features, usually 1-2 weeks.",ex:"Sprint 1: Login + Signup. Sprint 2: Jobs list.",when:"In Agile, work is divided into sprints.",iv:"Sprint is time-boxed iteration in Scrum.",mem:"Sprint = 100m race, not marathon.",cat:"general",w:["A race","A bug"]},
+{t:"Version Control",d:"Tracking code changes like Git. You can undo mistakes.",ex:"You and teammate both edit ClassHub. Version control merges.",when:"Always in team, and solo for safety.",iv:"Version control tracks history, branches.",mem:"Version Control = CCTV for code.",cat:"general",w:["Controlling phone volume","Saving photos"]},
+{t:"Pull Request",d:"Asking team to review and merge your code.",ex:"You finish login feature, open Pull Request: 'Please review my login code'.",when:"Before merging to main.",iv:"PR is request to merge branch, with review.",mem:"Pull Request = Asking teacher to mark your homework.",cat:"general",w:["Pulling a phone","A payment"]},
+{t:"Branch",d:"Separate copy of code to work safely without breaking main.",ex:"You create branch 'add-payment'. You break payment, main still works.",when:"When building new feature.",iv:"Branch is isolated copy for feature.",mem:"Branch = Side road. Try new route, if bad, return to main road.",cat:"general",w:["A tree","A file"]},
+{t:"Merge",d:"Combining code from branch into main.",ex:"Payment branch works, you merge it into main.",when:"After PR approved.",iv:"Merge combines branches.",mem:"Merge = Two rivers joining into one big river.",cat:"general",w:["Deleting code","Copying file"]},
+{t:"Commit",d:"Saving a change in Git with a message.",ex:"git commit -m 'Add login page'.",when:"After small complete change.",iv:"Commit is snapshot of changes with message.",mem:"Commit = Taking photo of progress.",cat:"general",w:["Deleting code","Sending email"]},
+{t:"Testing",d:"Checking code works. Finding bugs before users find them.",ex:"Before launching Adwuma Track, you test: Can user signup? Can user apply?",when:"After coding, before deploy.",iv:"Testing verifies code meets requirements.",mem:"Testing = Taste food before serving guests.",cat:"general",w:["Deleting code","Designing logo"]},
+{t:"Unit Test",d:"Test for one small piece of code.",ex:"Test only calculatePrice(): If price 100, fee 10%, result should be 110.",when:"For critical functions.",iv:"Unit test tests single unit in isolation.",mem:"Unit Test = Checking one ingredient, not whole soup.",cat:"general",w:["Test for whole app","Test for design"]},
+{t:"API Key",d:"Secret code that lets app use another service. Keep it secret!",ex:"To use Google Maps, Google gives you API Key. If you share it, strangers use your quota.",when:"When calling external service.",iv:"API Key authenticates app to service.",mem:"API Key = House key. Don't post photo of it online.",cat:"backend",w:["A password for phone","A design key"]},
+{t:"Endpoint",d:"Specific URL in an API like /api/products",ex:"GET https://adwuma.com/api/jobs is endpoint for jobs.",when:"When you design API.",iv:"Endpoint is URL + method that performs operation.",mem:"Endpoint = Specific counter in market.",cat:"backend",w:["End of website","A server"]},
+{t:"Middleware",d:"Code that runs in middle of request. Example: Check if logged in.",ex:"User asks for /admin. Middleware checks: Is he admin? If no, block.",when:"For auth, logging, rate limiting.",iv:"Middleware runs between request and handler.",mem:"Middleware = Security guard at gate.",cat:"backend",w:["A design tool","A database"]},
+{t:"CORS",d:"Rule that controls which websites can call your API.",ex:"Your API only allows adwuma.com frontend. If evil site tries, CORS blocks it.",when:"When frontend and backend are on different domains.",iv:"CORS is browser security.",mem:"CORS = Bouncer list. Only names on list enter.",cat:"backend",w:["A design tool","A phone setting"]},
+{t:"Webhook",d:"Automatic message when something happens. Example: Payment done -> send message.",ex:"User pays via Paystack. Paystack sends webhook: 'Payment success'.",when:"Payment, order, signup.",iv:"Webhook is HTTP callback on event.",mem:"Webhook = Alarm. When thief enters, alarm rings.",cat:"backend",w:["A website hook","A phone call"]},
+{t:"CDN",d:"Servers around world deliver files faster.",ex:"User in Accra gets images from server in Accra, not USA.",when:"For images, videos, CSS, JS.",iv:"CDN caches content at edge near user.",mem:"CDN = Having shops in every town.",cat:"backend",w:["A phone network","A design tool"]},
+{t:"Cloud",d:"Computers on internet that host your app.",ex:"Instead of buying server, you rent cloud server on AWS / Vercel.",when:"Hosting, scaling, backup.",iv:"Cloud is on-demand computing via internet.",mem:"Cloud = Renting taxi, not buying car.",cat:"backend",w:["Weather","A phone"]},
+{t:"Scalability",d:"App still works when many users join. From 10 users to 10,000.",ex:"Adwuma Track gets featured on TV, 10,000 users join at once. If scalable, app still fast.",when:"Designing database, server, caching for growth.",iv:"Scalability is handling increased load.",mem:"Scalability = Tro-tro that can add more seats when crowd comes.",cat:"backend",w:["App looks good","App is cheap"]},
+{t:"Backup",d:"Copy of data in case something breaks.",ex:"Every night, database copies to another place.",when:"Daily, automatic, before big change.",iv:"Backup is copy for recovery.",mem:"Backup = Photocopy of important document.",cat:"backend",w:["A bug","A design"]},
+{t:"Session",d:"Temporary login period. When you close app, session ends.",ex:"You login to bank app, leave phone 10 mins, session expires.",when:"Login, for security, after inactivity.",iv:"Session is temporary user state on server.",mem:"Session = Visiting pass. Expires after time.",cat:"backend",w:["A meeting","A class"]},
+{t:"Validation",d:"Checking if user input is correct. Example: Is email valid?",ex:"User types 'phil' as email, no @. Validation shows: 'Enter valid email'.",when:"On every form.",iv:"Validation checks input format.",mem:"Validation = Gatekeeper checking if your form is filled correctly.",cat:"frontend",w:["Deleting input","Saving input"]},
+{t:"DOM",d:"Structure of web page that code can change. Browser turns HTML into DOM.",ex:"JavaScript does document.getElementById('score').innerText = 10.",when:"When JS needs to change text.",iv:"DOM is tree representation of HTML.",mem:"DOM = Family tree of page.",cat:"frontend",w:["A database","A server"]},
+{t:"Flexbox",d:"CSS layout for rows and columns. Easy to center things.",ex:"Bottom nav with 4 items evenly spaced — Flexbox does it.",when:"For nav, cards row, centering.",iv:"Flexbox is 1D layout.",mem:"Flexbox = Arranging chairs in a row.",cat:"frontend",w:["A phone","A database"]},
+{t:"Grid",d:"CSS layout for complex rows and columns.",ex:"Stats: 3 boxes in row, gallery 2x2 — Grid.",when:"For complex 2D layout.",iv:"Grid is 2D layout.",mem:"Grid = Chess board. Rows and columns.",cat:"frontend",w:["A table in Excel","A phone"]},
+{t:"Media Query",d:"CSS that changes layout for phone vs desktop.",ex:"@media (max-width: 600px) { .stats { grid-template-columns: 1fr } }",when:"For responsive design.",iv:"Media query applies CSS based on screen width.",mem:"Media Query = If you are short, wear small shirt.",cat:"frontend",w:["A question","A video"]},
+{t:"Tailwind CSS",d:"Utility CSS framework for fast styling. Use classes like p-4, bg-green-500.",ex:"[button class='bg-green-500 text-white p-4 rounded']Apply[/button]",when:"When you want speed, consistent design.",iv:"Tailwind is utility-first CSS framework.",mem:"Tailwind = Ready-made spices.",cat:"frontend",w:["A phone","A database"]},
+{t:"TypeScript",d:"JavaScript with types for fewer errors.",ex:"In TS, you declare: let age: number = 21. If you try age = 'Phil', TS errors.",when:"For big apps, team.",iv:"TypeScript adds static types to JS.",mem:"TypeScript = Label on box: 'Only books'.",cat:"frontend",w:["A new phone","A design tool"]},
+{t:"Node.js",d:"Lets you run JavaScript on server.",ex:"With Node.js, you build Adwuma Track backend in JavaScript.",when:"Building backend, APIs, tools.",iv:"Node.js is JS runtime on server.",mem:"Node.js = JavaScript left browser, went to work on server.",cat:"backend",w:["A phone","A database"]},
+{t:"NPM",d:"Tool to install JavaScript libraries. npm install ...",ex:"npm install firebase — downloads Firebase library.",when:"When you need library.",iv:"NPM is package manager for JS.",mem:"NPM = Market for code.",cat:"general",w:["A phone","A design tool"]},
+{t:"IDE",d:"App where you write code like VS Code.",ex:"VS Code is IDE: writes code, highlights errors, suggests, runs terminal, Git.",when:"Every day coding.",iv:"IDE is integrated development environment.",mem:"IDE = Carpenter workshop.",cat:"general",w:["A phone","A database"]},
+{t:"OOP",d:"Organizing code with objects. Object = data + actions.",ex:"User object has name, email, and method login().",when:"For big apps, to organize.",iv:"OOP uses classes, objects, inheritance.",mem:"OOP = Real world in code.",cat:"general",w:["A phone brand","A design"]},
+{t:"Class",d:"Blueprint for creating objects. Example: class User {}",ex:"class User { name, email } — blueprint. Then Phil = new User().",when:"When you need many similar objects.",iv:"Class is template, object is instance.",mem:"Class = House plan. Object = Actual house.",cat:"general",w:["A school class","A file"]},
+{t:"Object",d:"Thing with data and actions. Example: Product { name, price }",ex:"job = { title: 'Plumber', price: 200, location: 'Accra' }",when:"When you group related data + actions.",iv:"Object is instance with properties and methods.",mem:"Object = Person. Has name + can talk.",cat:"general",w:["A physical object only","A file"]},
+{t:"Inheritance",d:"One class reusing code from another class.",ex:"class Admin extends User, adds deleteUser().",when:"When classes share common code.",iv:"Inheritance is child class reusing parent.",mem:"Inheritance = Child inherits father's house + builds extra room.",cat:"general",w:["Getting money","A bug"]},
+{t:"Boolean",d:"True or false value.",ex:"isLoggedIn = true, isAdmin = false.",when:"For yes/no, on/off, conditions.",iv:"Boolean is true/false.",mem:"Boolean = Light switch. On or Off.",cat:"general",w:["A number","A text"]},
+{t:"String",d:"Text value like 'Ama' or 'Phil'",ex:"let name = 'Phil Kodua'; let city = 'Accra'.",when:"For names, messages, addresses.",iv:"String is sequence of characters.",mem:"String = Sentence. Made of letters.",cat:"general",w:["A number","A boolean"]},
+{t:"Integer",d:"Whole number like 5, 100",ex:"score = 85, price = 200, age = 21",when:"For counts, scores, prices.",iv:"Integer is whole number, no fraction.",mem:"Integer = Whole yam, not half yam.",cat:"general",w:["A text","A decimal only"]},
+{t:"Syntax",d:"Grammar rules of programming language. If you miss ; it breaks.",ex:"In JS, if you write let name = 'Phil' without closing quote, syntax error.",when:"Every line you write must follow grammar.",iv:"Syntax is rules for writing code.",mem:"Syntax = Grammar in English.",cat:"general",w:["A design","A phone"]},
+{t:"Compiler",d:"Turns code into program computer can run.",ex:"You write Dart code, compiler turns it into Android app file (.apk).",when:"When you build app.",iv:"Compiler translates high-level code to machine code.",mem:"Compiler = Translator.",cat:"general",w:["A design tool","A phone"]},
+{t:"Runtime",d:"When code is actually running.",ex:"Your quiz timer runs at runtime — every second, it updates.",when:"When app is open and user uses it.",iv:"Runtime is execution period.",mem:"Runtime = Match day.",cat:"general",w:["When code is sleeping","When code is deleted"]},
+{t:"Performance",d:"How fast and smooth app is.",ex:"Adwuma Track loads in 1 sec = good performance. Loads in 10 secs, users leave.",when:"Always — optimize images, cache.",iv:"Performance is speed, responsiveness.",mem:"Performance = How fast tro-tro goes.",cat:"general",w:["How pretty app is","How expensive app is"]},
+{t:"Accessibility",d:"Making app usable for people with disabilities. Big text, clear colors.",ex:"Button has clear text 'Apply', not just icon.",when:"For all users.",iv:"Accessibility is designing for all abilities.",mem:"Accessibility = Ramp for wheelchair, not only stairs.",cat:"frontend",w:["Making app pretty","Making app fast"]},
+{t:"Local Storage",d:"Saving small data inside browser or phone. This quiz uses it for scores.",ex:"Your quiz score 19 is saved in Local Storage. Close app, open tomorrow, score still there.",when:"For small data — score, settings, theme.",iv:"Local Storage is key-value in browser, persists.",mem:"Local Storage = Pocket.",cat:"frontend",w:["A physical box","A server"]},
+{t:"Async / Await",d:"Code that waits without freezing app. Example: Wait for data to load.",ex:"App says: await fetchJobs(). While waiting, app shows loading spinner.",when:"Fetching API, reading file.",iv:"Async lets code wait without blocking UI.",mem:"Async = Order food, sit, chat, waiter brings food.",cat:"general",w:["Code that stops forever","Code that deletes"]},
+{t:"Promise",d:"Future value in JavaScript. Data will come later.",ex:"fetch('/jobs') returns Promise: 'I promise jobs will come'.",when:"With fetch, async operations.",iv:"Promise represents eventual result.",mem:"Promise = 'I will pay you tomorrow'.",cat:"frontend",w:["A commitment","A file"]},
+{t:"Callback",d:"Function that runs after another finishes.",ex:"After user taps 'Next', callback runs showNextQuestion().",when:"After event, after async.",iv:"Callback is function passed to another, called later.",mem:"Callback = 'Call me back when you arrive'.",cat:"general",w:["A phone call","A bug"]},
+{t:"Event",d:"Something that happens like click, tap, typing.",ex:"User taps button = click event. User types = input event.",when:"Every interaction.",iv:"Event is action user/system triggers.",mem:"Event = Knock on door. You hear, you open.",cat:"frontend",w:["A party","A bug"]},
+{t:"Route",d:"URL path that shows specific screen. /quiz shows quiz page.",ex:"/ = Home, /learn = Learn, /quiz = Quiz, /profile = Profile.",when:"Navigation, deep linking.",iv:"Route maps URL to screen.",mem:"Route = Road to village.",cat:"general",w:["A road map","A server"]},
+{t:"Query",d:"Question to database to get data. Example: Give me all products.",ex:"Query: 'Give me all jobs in Accra under GHS 200'.",when:"When you need data from DB.",iv:"Query is request to DB.",mem:"Query = Asking librarian: 'Give me books about Flutter'.",cat:"backend",w:["A design question","A bug"]},
+{t:"Migration",d:"Changing database structure safely. Adding new column.",ex:"You need to add 'phone' to users table. Migration adds column without deleting users.",when:"When DB structure changes.",iv:"Migration is versioned DB change.",mem:"Migration = Moving house without losing furniture.",cat:"backend",w:["Moving house","Deleting data"]},
+{t:"Schema",d:"Structure of your database. What tables and columns you have.",ex:"Users table: id, name, email, password. Jobs table: id, title, price.",when:"Designing DB before coding.",iv:"Schema defines tables, columns, relationships.",mem:"Schema = Building plan for warehouse.",cat:"backend",w:["A design","A phone"]},
+{t:"Primary Key",d:"Unique ID for a row in database. Example: user_id 1, 2, 3",ex:"Phil = user 1, Ama = user 2. No two users have same ID.",when:"Every table needs PK.",iv:"Primary Key uniquely identifies row.",mem:"Primary Key = Ghana Card number.",cat:"backend",w:["A password","A door key"]},
+{t:"SaaS",d:"Software you pay monthly for like Adwuma Track, Netflix.",ex:"Adwuma Track charges GHS 20/month to employers to post jobs.",when:"When you sell software as service.",iv:"SaaS is software delivered via cloud, subscription.",mem:"SaaS = Renting DSTV monthly.",cat:"general",w:["A phone","A free app"]},
+{t:"MVP",d:"Smallest version of app that works. Build small, test, improve.",ex:"Adwuma Track MVP: Only post job + apply. No payment, no chat yet.",when:"At start of startup.",iv:"MVP is minimal viable product.",mem:"MVP = Sell one type of food first.",cat:"general",w:["Most valuable player","A phone"]},
+{t:"User Story",d:"As a user, I want to... describes feature from user view.",ex:"'As a worker, I want to apply to jobs in one tap.'",when:"Planning features, in Agile.",iv:"User story is feature from user perspective.",mem:"User Story = Customer telling you what they want.",cat:"general",w:["A book story","A bug report"]},
+{t:"Full Stack",d:"Developer who does frontend + backend + database.",ex:"Phil is Full Stack: He designs UI, builds API, sets up database, deploys.",when:"In startups, small teams, freelance.",iv:"Full Stack covers frontend, backend, DB, DevOps basics.",mem:"Full Stack = Cook + waiter + cashier in one person.",cat:"general",w:["Developer who does design only","Developer who does mobile only"]},
+{t:"DevOps",d:"Work of building, testing, running apps smoothly.",ex:"DevOps sets up: When Phil pushes code, it auto-tests, auto-deploys to Vercel.",when:"After app grows.",iv:"DevOps is culture + tools for CI/CD.",mem:"DevOps = Pit crew in F1.",cat:"general",w:["A phone","A design"]},
+{t:"Docker",d:"Tool to package app + everything it needs to run anywhere.",ex:"Your app needs Node 18 + Postgres. Docker packs app + Node in container.",when:"When app must run same everywhere.",iv:"Docker containers package app + dependencies.",mem:"Docker = Lunch box.",cat:"general",w:["A ship","A phone"]},
+{t:"SSL",d:"Certificate that makes website HTTPS / secure.",ex:"Vercel gives you free SSL. Browser shows padlock.",when:"For any live site.",iv:"SSL/TLS certificate enables HTTPS encryption.",mem:"SSL = ID card for website.",cat:"backend",w:["A phone","A design"]},
+{t:"XSS",d:"Hack that injects bad code into website. Must protect against it.",ex:"Hacker posts comment with script tag. If site shows it as code, it runs and steals.",when:"Whenever you show user input.",iv:"XSS is Cross-Site Scripting.",mem:"XSS = Someone slipping bad note into your food.",cat:"backend",w:["A design tool","A phone setting"]},
+{t:"Open Source",d:"Code anyone can see and use. Example: React is open source.",ex:"React code is on GitHub, free. You can use it, read it, contribute fix.",when:"When you want free tools, learn, contribute.",iv:"Open Source is code with license allowing use, modify, share.",mem:"Open Source = Community borehole.",cat:"general",w:["Code no one can see","Paid code only"]}
 ];
-
-/* 2. STATE — one object, not loose globals */
-const LS = { HISTORY:'philQuizHistory_v2', TOTAL:'philQuizTotal_v2', STREAK:'philQuizStreak_v2', LAST:'philQuizLastDate_v2' };
-const state = { page:'home', cat:'all', query:'', questions:[], index:0, score:0, start:0, elapsed:0, timerId:null, answers:[], lastMode:'all' };
-const $ = (id)=>document.getElementById(id);
-const todayKey = ()=> new Date().toISOString().slice(0,10);
-const readNum = (k)=> parseInt(localStorage.getItem(k)||'0',10) || 0;
-const readHist = ()=> { try{ return JSON.parse(localStorage.getItem(LS.HISTORY)||'[]') }catch{ return [] } };
-
-/* 3. HELPERS — Fisher-Yates, not sort(()=>Math.random()-0.5) */
-function shuffle(arr){ const a=[...arr]; for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
-function levelFor(points){ if(points>=1000) return 'Pro'; if(points>=500) return 'Intermediate'; if(points>=200) return 'Rising'; return 'Beginner'; }
-function showToast(msg){ const t=$('toast'); t.textContent=msg; t.classList.remove('hidden'); clearTimeout(showToast._t); showToast._t=setTimeout(()=>t.classList.add('hidden'),3200); }
-
-/* 4. QUESTIONS — build from TERMS, 5 per term, no duplicate wrong answers */
-function buildQuestions(){
-  const pool=[];
-  const fillers=["A type of phone","A new social media app","A computer virus","A design colour"];
-  for(const term of TERMS){
-    const wrongs=[...new Set([...term.w, ...fillers])].filter(w=>w!==term.d).slice(0,2);
-    const stems=[`What is ${term.t}?`,`What does ${term.t} mean?`,`Which is correct for ${term.t}?`,`If someone says "${term.t}", what do they mean?`,`Phil, what is ${term.t} used for?`];
-    for(const qText of stems){
-      const opts=shuffle([term.d, ...wrongs]);
-      pool.push({ q:qText, options:opts, correct:opts.indexOf(term.d), term:term.t, definition:term.d, memory:term.mem, cat:term.cat });
-    }
-  }
-  return shuffle(pool);
-}
-const ALL_QUESTIONS = buildQuestions();
-
-/* 5. NAV */
-function goTo(page){
-  state.page=page;
-  for(const p of ['home','learn','quiz','profile']) $('page-'+p).classList.toggle('hidden', p!==page);
-  document.querySelectorAll('.nav-item').forEach(b=>{
-    const is = b.dataset.nav===page;
-    b.setAttribute('aria-current', is ? 'page' : 'false');
-  });
-  if(page==='learn') renderTerms();
-  if(page==='profile') updateStats();
-  if(page==='home') updateStats();
-  window.scrollTo({top:0, behavior:'auto'});
-}
-document.querySelectorAll('[data-nav]').forEach(b=> b.addEventListener('click', ()=> goTo(b.dataset.nav)));
-
-/* 6. LEARN */
-function renderTerms(){
-  const q=state.query.trim().toLowerCase();
-  const list=TERMS.filter(t=> (state.cat==='all'||t.cat===state.cat) && (!q || (t.t+' '+t.d+' '+t.mem).toLowerCase().includes(q)) );
-  $('termCount').textContent = `${list.length} of ${TERMS.length} terms`;
-  $('learnEmpty').classList.toggle('hidden', list.length>0);
-  $('termList').innerHTML='';
-  for(const t of list){
-    const el=document.createElement('article'); el.className='term';
-    el.innerHTML=`<p class="cat">${t.cat}</p><b></b><p class="def"></p><p class="sub ex"></p><div class="memory"><strong>Remember it:</strong> <span></span></div>`;
-    el.querySelector('b').textContent=t.t;
-    el.querySelector('.def').textContent=t.d;
-    el.querySelector('.ex').textContent=t.ex;
-    el.querySelector('.memory span').textContent=t.mem;
-    $('termList').appendChild(el);
-  }
-}
-$('searchInput').addEventListener('input', e=>{ state.query=e.target.value; renderTerms(); });
-$('catSelect').addEventListener('change', e=>{ state.cat=e.target.value; renderTerms(); });
-
-/* 7. QUIZ */
-function startQuiz(mode){
-  state.lastMode=mode;
-  let pool = mode==='daily' ? ALL_QUESTIONS.filter(q=>q.cat!=='__none__') : ALL_QUESTIONS;
-  if(mode!=='all' && mode!=='daily') pool = pool.filter(q=>q.cat===mode);
-  state.questions = shuffle(pool).slice(0, mode==='all' ? 20 : 10);
-  state.index=0; state.score=0; state.answers=[]; state.start=Date.now();
-  $('quizHome').classList.add('hidden'); $('resultScreen').classList.add('hidden'); $('quizScreen').classList.remove('hidden');
-  goTo('quiz');
-  startTimer(); renderQuestion();
-}
-function startTimer(){
-  clearInterval(state.timerId);
-  state.timerId=setInterval(()=>{ state.elapsed=Math.floor((Date.now()-state.start)/1000); $('timer').textContent=`${state.elapsed}s`; },500);
-}
-function renderQuestion(){
-  const q=state.questions[state.index];
-  $('qCount').textContent=`Question ${state.index+1} of ${state.questions.length}`;
-  $('progressBar').style.width=`${(state.index/state.questions.length)*100}%`;
-  $('questionText').textContent=q.q;
-  $('explain').classList.add('hidden'); $('quizError').classList.add('hidden'); $('nextBtn').classList.add('hidden');
-  const box=$('options'); box.innerHTML='';
-  q.options.forEach((opt,i)=>{
-    const b=document.createElement('button'); b.type='button'; b.className='option'; b.setAttribute('aria-pressed','false');
-    b.innerHTML=`<span class="key">${['A','B','C'][i]}</span><span></span>`;
-    b.querySelector('span:last-child').textContent=opt;
-    b.addEventListener('click', ()=> answer(i));
-    box.appendChild(b);
-  });
-  $('options').querySelector('button')?.focus();
-}
-function answer(choice){
-  const q=state.questions[state.index];
-  if(state.answers[state.index]!==undefined) return;
-  const isRight = choice===q.correct;
-  state.answers[state.index]={ choice, correct: isRight, q };
-  if(isRight) state.score++;
-  document.querySelectorAll('.option').forEach((b,i)=>{
-    b.disabled=true; b.setAttribute('aria-pressed', i===choice ? 'true':'false');
-    if(i===q.correct) b.classList.add('correct');
-    if(i===choice && !isRight) b.classList.add('wrong');
-  });
-  const ex=$('explain'); ex.classList.remove('hidden');
-  ex.innerHTML=`<b>${isRight ? 'Correct.' : 'Not quite — the answer is shown in green.'}</b><span></span><br><span></span>`;
-  ex.querySelectorAll('span')[0].textContent=q.definition;
-  ex.querySelectorAll('span')[1].textContent=`Remember it: ${q.memory}`;
-  $('nextBtn').classList.remove('hidden');
-  $('nextBtn').textContent = state.index===state.questions.length-1 ? 'See results' : 'Next question';
-  $('nextBtn').focus();
-}
-function nextQuestion(){
-  if(state.answers[state.index]===undefined){ $('quizError').classList.remove('hidden'); return; }
-  if(state.index < state.questions.length-1){ state.index++; renderQuestion(); } else finishQuiz();
-}
-function finishQuiz(){
-  clearInterval(state.timerId);
-  const total=state.questions.length;
-  const points=state.score*10;
-  const hist=readHist();
-  hist.unshift({ score:state.score, total, points, mode:state.lastMode, date:new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short'}), time:state.elapsed });
-  localStorage.setItem(LS.HISTORY, JSON.stringify(hist.slice(0,30)));
-  const newTotal=readNum(LS.TOTAL)+points;
-  localStorage.setItem(LS.TOTAL, String(newTotal));
-  const last=localStorage.getItem(LS.LAST);
-  const today=todayKey();
-  if(last!==today){
-    const y=new Date(); y.setDate(y.getDate()-1);
-    const streak = last===y.toISOString().slice(0,10) ? readNum(LS.STREAK)+1 : 1;
-    localStorage.setItem(LS.STREAK, String(streak)); localStorage.setItem(LS.LAST, today);
-  }
-  $('quizScreen').classList.add('hidden'); $('resultScreen').classList.remove('hidden');
-  $('progressBar').style.width='100%';
-  $('finalScore').textContent=`${state.score} / ${total}`;
-  $('resultMsg').textContent = state.score===total ? 'Perfect. You know these terms cold.' : state.score>=Math.ceil(total*0.7) ? `Strong. ${total-state.score} to revise below.` : `Good start. Revise the ones below, then try again.`;
-  $('resultQuote').textContent='Consistency beats talent. One quiz a day is 365 a year.';
-  const rev=$('reviewList'); rev.innerHTML='';
-  state.answers.forEach(a=>{
-    const d=document.createElement('div'); d.className='review-item';
-    d.innerHTML=`<p><span class="pill ${a.correct?'ok':'no'}">${a.correct?'Correct':'To revise'}</span></p><p style="margin-top:8px;font-weight:700"></p><p class="sub"></p><p style="margin-top:6px"></p>`;
-    d.querySelectorAll('p')[1].textContent=a.q.q;
-    d.querySelectorAll('p')[2].textContent=`Your answer: ${a.q.options[a.choice]}`;
-    d.querySelectorAll('p')[3].textContent=`Correct: ${a.q.definition}`;
-    rev.appendChild(d);
-  });
-  updateStats();
-}
-function quitQuiz(){ clearInterval(state.timerId); $('quizScreen').classList.add('hidden'); $('resultScreen').classList.add('hidden'); $('quizHome').classList.remove('hidden'); }
-document.querySelectorAll('[data-quiz]').forEach(b=> b.addEventListener('click', ()=> startQuiz(b.dataset.quiz)));
-$('nextBtn').addEventListener('click', nextQuestion);
-$('quitBtn').addEventListener('click', quitQuiz);
-$('quitTop').addEventListener('click', quitQuiz);
-$('backToQuizMenu').addEventListener('click', quitQuiz);
-$('playAgainBtn').addEventListener('click', ()=> startQuiz(state.lastMode));
-$('goHomeBtn').addEventListener('click', ()=> { quitQuiz(); goTo('home'); });
-$('dailyBtn').addEventListener('click', ()=> startQuiz('daily'));
-document.addEventListener('keydown', e=>{
-  if(state.page!=='quiz' || $('quizScreen').classList.contains('hidden')) return;
-  if(['1','2','3'].includes(e.key)) answer(Number(e.key)-1);
-  if(e.key==='Enter' && !$('nextBtn').classList.contains('hidden')) nextQuestion();
-});
-
-/* 8. STATS / PROFILE */
-function updateStats(){
-  const total=readNum(LS.TOTAL), streak=readNum(LS.STREAK), hist=readHist();
-  $('totalScore').textContent=total; $('pTotal').textContent=total;
-  $('streak').textContent=streak; $('pStreak').textContent=streak; $('streakTop').textContent=streak;
-  $('quizzesTaken').textContent=hist.length; $('pQuizzes').textContent=hist.length;
-  $('levelLabel').textContent=`Level: ${levelFor(total)}`; $('profileLevel').textContent=levelFor(total);
-  $('dailyDone').textContent = localStorage.getItem(LS.LAST)===todayKey() ? 'Done for today. Streak saved.' : 'Not done yet today.';
-  const list=$('historyList'); list.innerHTML='';
-  $('historyEmpty').classList.toggle('hidden', hist.length>0);
-  hist.slice(0,10).forEach(h=>{
-    const d=document.createElement('div'); d.className='history-item';
-    d.innerHTML=`<span></span><strong></strong>`; d.querySelector('span').textContent=`${h.date} • ${h.mode} • ${h.time}s`; d.querySelector('strong').textContent=`${h.score}/${h.total}`;
-    list.appendChild(d);
-  });
-}
-$('resetBtn').addEventListener('click', ()=>{
-  if(!confirm('Reset all points, streak and history on this phone?')) return;
-  Object.values(LS).forEach(k=> localStorage.removeItem(k)); updateStats(); showToast('Progress cleared.');
-});
-
-/* 9. INIT */
-$('dateLabel').textContent = new Date().toLocaleDateString('en-GB',{weekday:'long', day:'numeric', month:'long'});
-if(TERMS.length>0){ const t=TERMS[Math.floor(Math.random()*TERMS.length)]; $('dailyTerm').textContent=`${t.t} — ${t.d}`; }
-updateStats(); renderTerms();
-if('serviceWorker' in navigator){ navigator.serviceWorker.register('./sw.js').catch(()=>{}); }
+const LS={HISTORY:'philQuizHistory_v2',TOTAL:'philQuizTotal_v2',STREAK:'philQuizStreak_v2',LAST:'philQuizLastDate_v2'};
+const state={page:'home',cat:'all',query:'',questions:[],index:0,score:0,start:0,elapsed:0,timerId:null,answers:[],lastMode:'all'};
+const $=id=>document.getElementById(id);
+const todayKey=()=>new Date().toISOString().slice(0,10);
+const readNum=k=>parseInt(localStorage.getItem(k)||'0',10)||0;
+const readHist=()=>{try{return JSON.parse(localStorage.getItem(LS.HISTORY)||'[]')}catch{return[]}};
+function shuffle(a){const x=[...a];for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x}
+function levelFor(p){if(p>=1000)return'Pro';if(p>=500)return'Intermediate';if(p>=200)return'Rising';return'Beginner'}
+function showToast(m){const t=$('toast');t.textContent=m;t.classList.remove('hidden');clearTimeout(showToast._t);showToast._t=setTimeout(()=>t.classList.add('hidden'),3200)}
+function buildQuestions(){const pool=[];const fillers=["A type of phone","A new social media app","A computer virus","A design colour"];for(const term of TERMS){const wrongs=[...new Set([...term.w,...fillers])].filter(w=>w!==term.d).slice(0,2);const stems=[`What is ${term.t}?`,`What does ${term.t} mean?`,`Which is correct for ${term.t}?`,`If someone says "${term.t}", what do they mean?`,`Phil, what is ${term.t} used for?`];for(const qText of stems){const opts=shuffle([term.d,...wrongs]);pool.push({q:qText,options:opts,correct:opts.indexOf(term.d),term:term.t,definition:term.d,memory:term.mem,cat:term.cat})}}return shuffle(pool)}
+const ALL_QUESTIONS=buildQuestions();
+function goTo(page){state.page=page;for(const p of['home','learn','quiz','profile'])$('page-'+p).classList.toggle('hidden',p!==page);document.querySelectorAll('.nav-item').forEach(b=>b.setAttribute('aria-current',b.dataset.nav===page?'page':'false'));if(page==='learn')renderTerms();if(page==='profile')updateStats();if(page==='home')updateStats();window.scrollTo(0,0)}
+document.querySelectorAll('[data-nav]').forEach(b=>b.addEventListener('click',()=>goTo(b.dataset.nav)));
+function renderTerms(){const q=state.query.trim().toLowerCase();const list=TERMS.filter(t=>(state.cat==='all'||t.cat===state.cat)&&(!q||(t.t+' '+t.d+' '+t.mem).toLowerCase().includes(q)));$('termCount').textContent=`${list.length} of ${TERMS.length} terms`;$('learnEmpty').classList.toggle('hidden',list.length>0);$('termList').innerHTML='';for(const t of list){const el=document.createElement('article');el.className='term';el.innerHTML=`<p class="cat">${t.cat}</p><b></b><p class="def"></p><p class="sub ex"></p><div class="memory"><strong>Remember it:</strong> <span></span></div>`;el.querySelector('b').textContent=t.t;el.querySelector('.def').textContent=t.d;el.querySelector('.ex').textContent=t.ex;el.querySelector('.memory span').textContent=t.mem;$('termList').appendChild(el)}}
+$('searchInput').addEventListener('input',e=>{state.query=e.target.value;renderTerms()});
+$('catSelect').addEventListener('change',e=>{state.cat=e.target.value;renderTerms()});
+function startQuiz(mode){state.lastMode=mode;let pool=ALL_QUESTIONS;if(mode!=='all'&&mode!=='daily')pool=pool.filter(q=>q.cat===mode);state.questions=shuffle(pool).slice(0,mode==='all'?20:10);state.index=0;state.score=0;state.answers=[];state.start=Date.now();$('quizHome').classList.add('hidden');$('resultScreen').classList.add('hidden');$('quizScreen').classList.remove('hidden');goTo('quiz');startTimer();renderQuestion()}
+function startTimer(){clearInterval(state.timerId);state.timerId=setInterval(()=>{state.elapsed=Math.floor((Date.now()-state.start)/1000);$('timer').textContent=`${state.elapsed}s`},500)}
+function renderQuestion(){const q=state.questions[state.index];$('qCount').textContent=`Question ${state.index+1} of ${state.questions.length}`;$('progressBar').style.width=`${(state.index/state.questions.length)*100}%`;$('questionText').textContent=q.q;$('explain').classList.add('hidden');$('quizError').classList.add('hidden');$('nextBtn').classList.add('hidden');const box=$('options');box.innerHTML='';q.options.forEach((opt,i)=>{const b=document.createElement('button');b.type='button';b.className='option';b.innerHTML=`<span class="key">${['A','B','C'][i]}</span><span></span>`;b.querySelector('span:last-child').textContent=opt;b.addEventListener('click',()=>answer(i));box.appendChild(b)})}
+function answer(choice){const q=state.questions[state.index];if(state.answers[state.index]!==undefined)return;const isRight=choice===q.correct;state.answers[state.index]={choice,correct:isRight,q};if(isRight)state.score++;document.querySelectorAll('.option').forEach((b,i)=>{b.disabled=true;if(i===q.correct)b.classList.add('correct');if(i===choice&&!isRight)b.classList.add('wrong')});const ex=$('explain');ex.classList.remove('hidden');ex.innerHTML=`<b>${isRight?'Correct.':'Not quite — the answer is shown in green.'}</b><span></span><br><span></span>`;ex.querySelectorAll('span')[0].textContent=q.definition;ex.querySelectorAll('span')[1].textContent=`Remember it: ${q.memory}`;$('nextBtn').classList.remove('hidden');$('nextBtn').textContent=state.index===state.questions.length-1?'See results':'Next question';$('nextBtn').focus()}
+function nextQuestion(){if(state.answers[state.index]===undefined){$('quizError').classList.remove('hidden');return}if(state.index<state.questions.length-1){state.index++;renderQuestion()}else finishQuiz()}
+function finishQuiz(){clearInterval(state.timerId);const total=state.questions.length;const points=state.score*10;const hist=readHist();hist.unshift({score:state.score,total,points,mode:state.lastMode,date:new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short'}),time:state.elapsed});localStorage.setItem(LS.HISTORY,JSON.stringify(hist.slice(0,30)));const newTotal=readNum(LS.TOTAL)+points;localStorage.setItem(LS.TOTAL,String(newTotal));const last=localStorage.getItem(LS.LAST);const today=todayKey();if(last!==today){const y=new Date();y.setDate(y.getDate()-1);const streak=last===y.toISOString().slice(0,10)?readNum(LS.STREAK)+1:1;localStorage.setItem(LS.STREAK,String(streak));localStorage.setItem(LS.LAST,today)}$('quizScreen').classList.add('hidden');$('resultScreen').classList.remove('hidden');$('progressBar').style.width='100%';$('finalScore').textContent=`${state.score} / ${total}`;$('resultMsg').textContent=state.score===total?'Perfect. You know these terms cold.':state.score>=Math.ceil(total*0.7)?`Strong. ${total-state.score} to revise below.`:`Good start. Revise the ones below, then try again.`;$('resultQuote').textContent='Consistency beats talent. One quiz a day is 365 a year.';const rev=$('reviewList');rev.innerHTML='';state.answers.forEach(a=>{const d=document.createElement('div');d.className='review-item';d.innerHTML=`<p><span class="pill ${a.correct?'ok':'no'}">${a.correct?'Correct':'To revise'}</span></p><p style="margin-top:8px;font-weight:700"></p><p class="sub"></p><p style="margin-top:6px"></p>`;d.querySelectorAll('p')[1].textContent=a.q.q;d.querySelectorAll('p')[2].textContent=`Your answer: ${a.q.options[a.choice]}`;d.querySelectorAll('p')[3].textContent=`Correct: ${a.q.definition}`;rev.appendChild(d)});updateStats()}
+function quitQuiz(){clearInterval(state.timerId);$('quizScreen').classList.add('hidden');$('resultScreen').classList.add('hidden');$('quizHome').classList.remove('hidden')}
+document.querySelectorAll('[data-quiz]').forEach(b=>b.addEventListener('click',()=>startQuiz(b.dataset.quiz)));
+$('nextBtn').addEventListener('click',nextQuestion);$('quitBtn').addEventListener('click',quitQuiz);$('quitTop').addEventListener('click',quitQuiz);$('backToQuizMenu').addEventListener('click',quitQuiz);$('playAgainBtn').addEventListener('click',()=>startQuiz(state.lastMode));$('goHomeBtn').addEventListener('click',()=>{quitQuiz();goTo('home')});$('dailyBtn').addEventListener('click',()=>startQuiz('daily'));
+document.addEventListener('keydown',e=>{if(state.page!=='quiz'||$('quizScreen').classList.contains('hidden'))return;if(['1','2','3'].includes(e.key))answer(Number(e.key)-1);if(e.key==='Enter'&&!$('nextBtn').classList.contains('hidden'))nextQuestion()});
+function updateStats(){const total=readNum(LS.TOTAL),streak=readNum(LS.STREAK),hist=readHist();$('totalScore').textContent=total;$('pTotal').textContent=total;$('streak').textContent=streak;$('pStreak').textContent=streak;$('streakTop').textContent=streak;$('quizzesTaken').textContent=hist.length;$('pQuizzes').textContent=hist.length;$('levelLabel').textContent=`Level: ${levelFor(total)}`;$('profileLevel').textContent=levelFor(total);$('dailyDone').textContent=localStorage.getItem(LS.LAST)===todayKey()?'Done for today. Streak saved.':'Not done yet today.';const list=$('historyList');list.innerHTML='';$('historyEmpty').classList.toggle('hidden',hist.length>0);hist.slice(0,10).forEach(h=>{const d=document.createElement('div');d.className='history-item';d.innerHTML=`<span></span><strong></strong>`;d.querySelector('span').textContent=`${h.date} • ${h.mode} • ${h.time}s`;d.querySelector('strong').textContent=`${h.score}/${h.total}`;list.appendChild(d)})}
+$('resetBtn').addEventListener('click',()=>{if(!confirm('Reset all points, streak and history on this phone?'))return;Object.values(LS).forEach(k=>localStorage.removeItem(k));updateStats();showToast('Progress cleared.')});
+$('dateLabel').textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+if(TERMS.length>0){const t=TERMS[Math.floor(Math.random()*TERMS.length)];$('dailyTerm').textContent=`${t.t} — ${t.d}`}
+updateStats();renderTerms();
+if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').catch(()=>{})}
 </script>
 </body>
 </html>
