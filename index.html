@@ -1,83 +1,1408 @@
 <!doctype html>
 <html lang="en" data-theme="dark">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0C1116">
-<meta name="description" content="Philemon Osae-Hienno Kodua — Full-stack developer based in Accra. Software Development Intern at Techten Planets, BSc Web Application Development student at GCTU.">
-<meta name="author" content="Philemon Osae-Hienno Kodua">
-<title>Philemon Osae-Hienno Kodua — Full-Stack Developer</title>
-<meta property="og:title" content="Philemon Osae-Hienno Kodua | Full-Stack Developer">
-<meta property="og:description" content="Full-stack developer in Accra. Software Development Intern at Techten Planets. Building web and mobile applications with JavaScript, React Native and Supabase.">
-<meta property="og:url" content="https://philemon-portfolio-ten.vercel.app/">
-<meta property="og:type" content="website">
-<meta property="og:image" content="https://philemon-portfolio-ten.vercel.app/og-image.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://philemon-portfolio-ten.vercel.app/og-image.jpg">
-<meta name="google-site-verification" content="wQvwOsSiwISzVpbfcx9eXFs2h2bcJipBV-47EO8mG7A">
-<link rel="canonical" href="https://philemon-portfolio-ten.vercel.app/">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Philemon Osae-Hienno Kodua","url":"https://philemon-portfolio-ten.vercel.app/","image":"https://philemon-portfolio-ten.vercel.app/profile.jpg","jobTitle":"Full-Stack Developer","description":"Full-stack developer, BSc Web Application Development student at GCTU, Software Development Intern at Techten Planets and GSTEP Youth Steering Group Communications Coordinator.","address":{"@type":"PostalAddress","addressLocality":"Accra","addressCountry":"GH"},"email":"philemonosae1@gmail.com","sameAs":["https://github.com/Philemon-Osae","https://www.linkedin.com/in/philemon-osae-hienno-kodua-650492304"],"alumniOf":[{"@type":"EducationalOrganization","name":"Abomosu STEM Senior High School"}],"memberOf":{"@type":"Organization","name":"GSTEP Youth Steering Group"}}</script>
-<script>try{const s=localStorage.getItem('theme');if(s==='light'||s==='dark')document.documentElement.dataset.theme=s}catch(_){}</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="theme-color" content="#0C1116">
+
+  <meta name="description" content="Philemon Osae-Hienno Kodua — Full-stack developer based in Accra. Software Development Intern at Techten Planets, BSc Web Application Development student at GCTU.">
+
+  <meta name="author" content="Philemon Osae-Hienno Kodua">
+
+  <title>Philemon Osae-Hienno Kodua — Full-Stack Developer</title>
+
+  <meta property="og:title" content="Philemon Osae-Hienno Kodua | Full-Stack Developer">
+  <meta property="og:description" content="Full-stack developer in Accra. Software Development Intern at Techten Planets. Building web and mobile applications with JavaScript, React Native and Supabase.">
+  <meta property="og:url" content="https://philemon-portfolio-ten.vercel.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://philemon-portfolio-ten.vercel.app/og-image.jpg">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://philemon-portfolio-ten.vercel.app/og-image.jpg">
+
+  <meta name="google-site-verification" content="wQvwOsSiwISzVpbfcx9eXFs2h2bcJipBV-47EO8mG7A">
+
+  <link rel="canonical" href="https://philemon-portfolio-ten.vercel.app/">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Person structured data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Philemon Osae-Hienno Kodua",
+    "url": "https://philemon-portfolio-ten.vercel.app/",
+    "image": "https://philemon-portfolio-ten.vercel.app/profile.jpg",
+    "jobTitle": "Full-Stack Developer",
+    "description": "Full-stack developer, BSc Web Application Development student at GCTU, Software Development Intern at Techten Planets and GSTEP Youth Steering Group Communications Coordinator.",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Accra",
+      "addressCountry": "GH"
+    },
+    "email": "philemonosae1@gmail.com",
+    "sameAs": [
+      "https://github.com/Philemon-Osae",
+      "https://www.linkedin.com/in/philemon-osae-hienno-kodua-650492304"
+    ],
+    "alumniOf": [
+      {
+        "@type": "EducationalOrganization",
+        "name": "Abomosu STEM Senior High School"
+      }
+    ],
+    "memberOf": {
+      "@type": "Organization",
+      "name": "GSTEP Youth Steering Group"
+    }
+  }
+  </script>
+
+  <!-- Restore saved theme before page rendering -->
+  <script>
+    try {
+      const savedTheme = localStorage.getItem("theme");
+
+      if (savedTheme === "light" || savedTheme === "dark") {
+        document.documentElement.dataset.theme = savedTheme;
+      }
+    } catch (error) {
+      // Continue with the default theme.
+    }
+  </script>
+
 </head>
+
 <body>
-<header class="topbar"><div class="wrap nav">
-<a class="brand" href="#home" data-go="home" aria-label="Philemon Osae-Hienno Kodua home"><span class="brand-mark">PK</span><span>Philemon Osae</span></a>
-<nav class="nav-links" aria-label="Main navigation"><button data-go="home" aria-current="page">Home</button><button data-go="about">About</button><button data-go="experience">Experience</button><button data-go="work">Projects</button><button data-go="skills">Skills</button><button data-go="contact">Contact</button></nav>
-<div class="nav-actions"><button class="icon-btn" id="themeToggle" type="button" aria-label="Switch to light theme" title="Toggle theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></button><button class="menu-btn" id="menuBtn" type="button" aria-label="Open navigation menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
-</div></header>
-<div class="nav-drawer" id="navDrawer" hidden><div class="nav-panel"><button class="nav-close" id="navClose" aria-label="Close menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><button data-go="home" aria-current="page">Home</button><button data-go="about">About</button><button data-go="experience">Experience</button><button data-go="work">Projects</button><button data-go="skills">Skills</button><button data-go="contact">Contact</button></div></div>
-<main><div class="wrap">
-<section id="home" class="page active"><div class="hero"><div class="hero-grid"><div>
-<h1>Building web and mobile applications that people actually use.</h1>
-<p class="hero-copy">I'm <strong>Philemon Osae-Hienno Kodua</strong> — Software Development Intern at Techten Planets and a BSc Web Application Development student at GCTU. I work primarily with JavaScript, React Native, Node.js and Supabase.</p>
-<div class="hero-actions"><button class="btn btn-primary" data-go="work">View projects <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button><a class="btn" href="cv.html">View CV</a><button class="btn" data-go="contact">Contact</button></div>
-<p class="hero-note">Currently focused on JavaScript, React Native, Node.js and Supabase.</p>
-</div>
-<div class="portrait-wrap"><div class="portrait"><img src="profile.jpg" alt="Portrait of Philemon Osae-Hienno Kodua" width="680" height="850" fetchpriority="high" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><div class="portrait-placeholder" hidden>PK</div></div><div class="portrait-caption"><strong>Based in Accra</strong><span class="muted">Available for work</span></div></div></div>
-<div class="home-highlights"><div class="card"><b>Software Development Intern</b><span>Techten Planets · 2026 – Present</span></div><div class="card"><b>BSc Web Application Development</b><span>GCTU · Level 100</span></div><div class="card"><b>GSTEP Youth Ambassador</b><span>Eastern Region Communications Coordinator</span></div></div></div></section>
-<section id="about" class="page"><div class="page-head"><h1>From a school project to building real products.</h1><p>I started coding because a team needed someone to turn an idea into a working app. That still drives how I work.</p></div>
-<div class="about-grid"><div class="about-copy"><p>In <strong>2023</strong> my team entered the Ghana Science and Tech Explorer Prize (GSTEP) with a prenatal wellness concept called <strong>Healthy Habits</strong>. We had research and design, but no one to build the product. Through our coach I was introduced to <strong>Techten Planets</strong>, took on the programming, and we reached the finals.</p><p>That project became the start of a longer path: training at Techten Planets as a student, then becoming a Software Development Intern in 2026, and beginning a <strong>BSc in Web Application Development at GCTU</strong>.</p><p>I focus on practical applications — class portals, booking flows, mobile tools — and care about clear interfaces, solid data models, and features that still work after launch.</p></div>
-<div class="principles"><div class="principle"><b>Start from the problem</b><span>Understand who will use the product and what they need to accomplish before choosing tools.</span></div><div class="principle"><b>Ship and improve</b><span>Prefer working software with real feedback over long periods of theoretical planning.</span></div><div class="principle"><b>Respect the details</b><span>Responsive layouts, access control, data integrity and maintainability matter as much as the first feature.</span></div></div></div></section>
-<section id="experience" class="page"><div class="page-head"><h1>Experience &amp; education</h1><p>From early technical training through STEM school, university study, professional development and youth leadership.</p></div>
-<div class="journey">
-<article class="journey-card"><div class="meta">2026 — Present</div><h3>Techten Planets</h3><div class="role">Software Development Intern</div><p>Moved from student trainee into a formal internship. Working on practical software development tasks and continuing to grow through real project work.</p></article>
-<article class="journey-card"><div class="meta">2023 — 2026</div><h3>Techten Planets</h3><div class="role">Student Trainee</div><p>Began learning software development before senior high school and continued during vacations. Trained in JavaScript, React Native and Expo, and started building Healthy Habits with a teammate.</p></article>
-<article class="journey-card"><div class="meta">Oct 2026 — Present</div><h3>Ghana Communication Technology University</h3><div class="role">BSc Web Application Development · Level 100</div><p>Building a stronger foundation in web application development, software engineering and the technologies behind modern digital products.</p></article>
-<article class="journey-card"><div class="meta">Dec 2023 — Jun 2026</div><h3>Abomosu STEM Senior High School</h3><div class="role">Engineering</div><p>STEM pathway with practical exposure to C++ programming, Arduino kits and introductory hardware-based programming.</p></article>
-<article class="journey-card"><div class="meta">GSTEP 2023</div><h3>Healthy Habits — Finalist</h3><div class="role">Ghana Science and Tech Explorer Prize Challenge</div><p>Took the team’s prenatal wellness concept from idea to a working demonstration. Advanced to the finals and presented the project at the exhibition stand.</p></article>
-<article class="journey-card"><div class="meta">2025 · Year 4 Cohort</div><h3>GSTEP Youth Steering Group</h3><div class="role">Eastern Region Communications Coordinator · Youth Ambassador</div><p>Inducted in Koforidua as part of the Year 4 (2025) cohort. Represented the STEM initiative across the Eastern Region, supported student innovators and promoted STEM education in local schools and communities.</p></article>
-</div></section>
-<section id="work" class="page"><div class="page-head"><h1>Selected work</h1><p>Web applications, mobile experiments and interactive sites. ClassHub is the strongest technical example; PlumbNet, built for Mr David Adjei, shows a real client booking system; the rest show range across booking flows, audio and event experiences.</p></div>
-<div class="project-toolbar" role="group" aria-label="Filter projects"><button class="filter" type="button" data-filter="all" aria-pressed="true">All</button><button class="filter" type="button" data-filter="webapp" aria-pressed="false">Web apps</button><button class="filter" type="button" data-filter="website" aria-pressed="false">Websites</button><button class="filter" type="button" data-filter="mobile" aria-pressed="false">Mobile</button><button class="filter" type="button" data-filter="invite" aria-pressed="false">Invitations</button></div>
-<div class="projects" id="projectGrid">
-<article class="project featured" data-category="webapp"><div class="project-top"><span class="project-kind">Flagship · Web app</span><span class="status live">Live</span></div><h3>ClassHub — Secure Class Portal</h3><p>A resource hub for GCTU students that centralises course materials, past questions, announcements, timetables and student requests.</p><p class="detail">Designed around student and course-rep workflows, with authentication, role-based features, file storage and Supabase Row Level Security so access stays scoped correctly.</p><p class="stack">Built with HTML, CSS, JavaScript, Supabase, PostgreSQL, RLS, Vercel.</p><div class="project-links"><a href="https://classhub2.vercel.app" target="_blank" rel="noopener noreferrer">Live site ↗</a><a href="https://github.com/Philemon-Osae/classhub2" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></article>
-<article class="project featured" data-category="website"><div class="project-top"><span class="project-kind">Business Website · Booking · Client Project</span><span class="status live">Live</span></div><h3>PlumbNet H2O Engineering — Plumbing Company Website</h3><p>Multi-page website for PlumbNet H2O Engineering, owned by Mr David Adjei — a plumbing company in Accra with over 2 decades of experience — built to turn visitors into real bookings, not just show information.</p><p class="detail">Built for Mr David Adjei. Booking flow lets customers tick multiple services at once and pick one date, multiple dates, or every week for multiple weeks. Customers can download their booking as DOC / PDF and send it via WhatsApp or Email. Also includes quote requests, careers / job applications with DOC / PDF + WhatsApp + Email, services, FAQ and contact pages.</p><p class="stack">Built with HTML, CSS, JavaScript, WhatsApp, Email, SEO Sitemap, Vercel.</p><div class="project-links"><a href="https://plumbnet.vercel.app" target="_blank" rel="noopener noreferrer">Live site ↗</a><a href="https://github.com/Philemon-Osae/Plumbnet" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></article>
-<article class="project" data-category="mobile"><div class="project-top"><span class="project-kind">Mobile</span><span class="status">In progress</span></div><h3>Healthy Habits — Prenatal Wellness</h3><p>Prenatal wellness app concept for Ghana, started as the GSTEP 2023 finalist project and continued as a React Native + Expo build.</p><p class="detail">Explores guided wellness routines and an offline-first approach intended for community settings with limited connectivity.</p><p class="stack">Built with React Native, Expo, Mobile UX, Offline-first.</p><div class="project-links"><span class="muted">GSTEP 2023 finalist</span><a href="https://github.com/Philemon-Osae/healthyHabits" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></article>
-<article class="project" data-category="website"><div class="project-top"><span class="project-kind">Booking</span><span class="status live">Live</span></div><h3>Phil Tech — Campus Business Booking</h3><p>Service site that presents packages clearly and routes prospective customers into a direct WhatsApp booking conversation.</p><p class="stack">Built with HTML, CSS, JavaScript, WhatsApp.</p><div class="project-links"><a href="https://phil-tech-two.vercel.app" target="_blank" rel="noopener noreferrer">Live site ↗</a><a href="https://github.com/Philemon-Osae/phil-tech" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></article>
-<article class="project" data-category="website"><div class="project-top"><span class="project-kind">Interactive</span><span class="status live">Live</span></div><h3>Phil Jazzy — Drummer Portfolio</h3><p>Musician portfolio that combines booking presence with browser-based audio experiences built on the Web Audio API.</p><p class="stack">Built with JavaScript, Web Audio API, HTML, CSS.</p><div class="project-links"><a href="https://phil-jazzy.netlify.app" target="_blank" rel="noopener noreferrer">Live site ↗</a><a href="https://github.com/Philemon-Osae/Phil-Jazzy" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></article>
-<article class="project" data-category="webapp"><div class="project-top"><span class="project-kind">Booking system</span><span class="status live">Live</span></div><h3>Kwamepapaa — Booking &amp; Rental</h3><p>Booking and rental site with a quote calculator, bundle discounts and a WhatsApp-led enquiry flow.</p><p class="stack">Built with HTML, CSS, JavaScript, WhatsApp.</p><div class="project-links"><a href="https://kwamepapaa.netlify.app" target="_blank" rel="noopener noreferrer">Live site ↗</a><a href="https://github.com/Philemon-Osae/Kwamepapa-s-site" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></article>
-<article class="project" data-category="invite"><div class="project-top"><span class="project-kind">Event</span><span class="status live">Live</span></div><h3>Wedding Invitation GH — V1</h3><p>Digital wedding invitation with event information and guest-friendly planning details.</p><p class="stack">Built with HTML, CSS, JavaScript.</p><div class="project-links"><a href="https://weddinginvitation-gh.netlify.app" target="_blank" rel="noopener noreferrer">Live site ↗</a><a href="https://github.com/Philemon-Osae/wed" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></article>
-<article class="project" data-category="invite"><div class="project-top"><span class="project-kind">Event</span><span class="status live">Live</span></div><h3>Wedding Invitation GH — V2</h3><p>Second iteration of the digital invitation, refining presentation and guest experience.</p><p class="stack">Built with HTML, CSS, JavaScript.</p><div class="project-links"><a href="https://wedding-invitation-gh.netlify.app" target="_blank" rel="noopener noreferrer">Live site ↗</a></div></article>
-<article class="project" data-category="website"><div class="project-top"><span class="project-kind">Musician</span><span class="status live">Live</span></div><h3>Adom Trombonist</h3><p>Portfolio site for a trombonist — introduces the musician and makes it easy for visitors to get in touch.</p><p class="stack">Built with HTML, CSS, JavaScript.</p><div class="project-links"><a href="https://adom-the-trombonist-gh.netlify.app" target="_blank" rel="noopener noreferrer">Live site ↗</a><a href="https://github.com/Philemon-Osae/Adom-s-site" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></article>
-</div></section>
-<section id="skills" class="page"><div class="page-head"><h1>Tools I work with</h1><p>Practical stack built through training, university study and independent project work.</p></div>
-<div class="skills-grid">
-<div class="skill-group"><h3>Frontend</h3><p>HTML5<br>CSS3<br>JavaScript<br>React fundamentals<br>Responsive, mobile-first interfaces</p></div>
-<div class="skill-group"><h3>Mobile</h3><p>React Native<br>Expo<br>React Navigation<br>Mobile application workflows<br>Offline-first concepts</p></div>
-<div class="skill-group"><h3>Backend</h3><p>Node.js<br>Express.js<br>REST API fundamentals<br>Authentication concepts</p></div>
-<div class="skill-group"><h3>Databases</h3><p>Supabase<br>PostgreSQL<br>Row Level Security (RLS)<br>MySQL<br>Firebase</p></div>
-<div class="skill-group"><h3>Engineering foundations</h3><p>C++ fundamentals<br>Arduino programming<br>Hardware and software interaction<br>Problem solving</p></div>
-<div class="skill-group"><h3>Tools &amp; integrations</h3><p>Git &amp; GitHub<br>Vercel &amp; Netlify<br>Web Audio API<br>WhatsApp links<br>Expo Go</p></div>
-</div>
-<div class="page-head" style="margin-top:44px;margin-bottom:20px"><h1 style="font-size:clamp(1.4rem,2.8vw,1.95rem)">What I build</h1></div>
-<div class="service-grid"><article class="service"><h3>Websites &amp; landing pages</h3><p>Responsive sites for individuals, creatives, small businesses and organisations.</p></article><article class="service"><h3>Booking experiences</h3><p>Service and booking flows that present information clearly and help customers enquire.</p></article><article class="service"><h3>Web &amp; mobile applications</h3><p>Practical interfaces and data-backed features using JavaScript, React Native and Supabase.</p></article></div></section>
-<section id="contact" class="page"><div class="contact-panel"><div><h2>Open to opportunities and collaborations.</h2><p>If you have a project, internship, or role that fits, feel free to reach out.</p></div><a class="btn" href="mailto:philemonosae1@gmail.com">Email me <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
-<div class="contact-links"><a href="mailto:philemonosae1@gmail.com"><strong>Email</strong><span>philemonosae1@gmail.com</span></a><a href="https://github.com/Philemon-Osae" target="_blank" rel="noopener noreferrer"><strong>GitHub</strong><span>@Philemon-Osae</span></a><a href="https://www.linkedin.com/in/philemon-osae-hienno-kodua-650492304" target="_blank" rel="noopener noreferrer"><strong>LinkedIn</strong><span>Philemon Osae-Hienno Kodua</span></a></div></section>
-</div></main>
-<footer><div class="wrap footer-inner"><span>© <span id="year"></span> Philemon Osae-Hienno Kodua</span><span>Built in Accra, Ghana</span><span><a href="https://github.com/Philemon-Osae" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="https://www.linkedin.com/in/philemon-osae-hienno-kodua-650492304" target="_blank" rel="noopener noreferrer">LinkedIn</a></span></div></footer>
-<script src="script.js"></script>
+
+  <!-- HEADER -->
+  <header class="topbar">
+
+    <div class="wrap nav">
+
+      <a
+        class="brand"
+        href="#home"
+        data-go="home"
+        aria-label="Philemon Osae-Hienno Kodua home"
+      >
+        <span class="brand-mark">PK</span>
+        <span>Philemon Osae</span>
+      </a>
+
+      <!-- Desktop navigation -->
+      <nav class="nav-links" aria-label="Main navigation">
+
+        <button data-go="home" aria-current="page">Home</button>
+        <button data-go="about">About</button>
+        <button data-go="experience">Experience</button>
+        <button data-go="work">Projects</button>
+        <button data-go="skills">Skills</button>
+        <button data-go="contact">Contact</button>
+
+      </nav>
+
+      <div class="nav-actions">
+
+        <!-- Theme toggle -->
+        <button
+          class="icon-btn"
+          id="themeToggle"
+          type="button"
+          aria-label="Switch to light theme"
+          aria-pressed="false"
+          title="Toggle theme"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>
+          </svg>
+        </button>
+
+        <!-- Mobile menu -->
+        <button
+          class="menu-btn"
+          id="menuBtn"
+          type="button"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="navDrawer"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            aria-hidden="true"
+          >
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+
+      </div>
+
+    </div>
+
+  </header>
+
+
+  <!-- MOBILE NAVIGATION DRAWER -->
+  <div
+    class="nav-drawer"
+    id="navDrawer"
+    hidden
+  >
+
+    <div class="nav-panel">
+
+      <button
+        class="nav-close"
+        id="navClose"
+        type="button"
+        aria-label="Close menu"
+      >
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.2"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M6 6l12 12M18 6L6 18"/>
+        </svg>
+      </button>
+
+      <button data-go="home" aria-current="page">Home</button>
+      <button data-go="about">About</button>
+      <button data-go="experience">Experience</button>
+      <button data-go="work">Projects</button>
+      <button data-go="skills">Skills</button>
+      <button data-go="contact">Contact</button>
+
+    </div>
+
+  </div>
+
+
+  <!-- MAIN CONTENT -->
+  <main>
+
+    <div class="wrap">
+
+
+      <!-- HOME -->
+      <section id="home" class="page active">
+
+        <div class="hero">
+
+          <div class="hero-grid">
+
+            <div>
+
+              <h1>
+                Building web and mobile applications that people actually use.
+              </h1>
+
+              <p class="hero-copy">
+                I'm <strong>Philemon Osae-Hienno Kodua</strong> —
+                Software Development Intern at Techten Planets and a
+                BSc Web Application Development student at GCTU.
+                I work primarily with JavaScript, React Native,
+                Node.js and Supabase.
+              </p>
+
+              <div class="hero-actions">
+
+                <button
+                  class="btn btn-primary"
+                  data-go="work"
+                  type="button"
+                >
+                  View projects
+
+                  <svg
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M3 8h10M9 4l4 4-4 4"/>
+                  </svg>
+                </button>
+
+                <a class="btn" href="cv.html">
+                  View CV
+                </a>
+
+                <button
+                  class="btn"
+                  data-go="contact"
+                  type="button"
+                >
+                  Contact
+                </button>
+
+              </div>
+
+              <p class="hero-note">
+                Currently focused on JavaScript, React Native,
+                Node.js and Supabase.
+              </p>
+
+            </div>
+
+
+            <!-- PORTRAIT -->
+            <div class="portrait-wrap">
+
+              <div class="portrait">
+
+                <img
+                  src="profile.jpg"
+                  alt="Portrait of Philemon Osae-Hienno Kodua"
+                  width="680"
+                  height="850"
+                  fetchpriority="high"
+                  onerror="this.hidden=true;this.nextElementSibling.hidden=false"
+                >
+
+                <div class="portrait-placeholder" hidden>
+                  PK
+                </div>
+
+              </div>
+
+              <div class="portrait-caption">
+
+                <strong>Based in Accra</strong>
+
+                <span class="muted">
+                  Available for work
+                </span>
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <!-- HOME HIGHLIGHTS -->
+          <div class="home-highlights">
+
+            <div class="card">
+              <b>Software Development Intern</b>
+              <span>Techten Planets · 2026 – Present</span>
+            </div>
+
+            <div class="card">
+              <b>BSc Web Application Development</b>
+              <span>GCTU · Level 100</span>
+            </div>
+
+            <div class="card">
+              <b>GSTEP Youth Ambassador</b>
+              <span>Eastern Region Communications Coordinator</span>
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+
+      <!-- ABOUT -->
+      <section id="about" class="page">
+
+        <div class="page-head">
+
+          <h1>
+            From a school project to building real products.
+          </h1>
+
+          <p>
+            I started coding because a team needed someone to
+            turn an idea into a working app. That still drives
+            how I work.
+          </p>
+
+        </div>
+
+
+        <div class="about-grid">
+
+          <div class="about-copy">
+
+            <p>
+              In <strong>2023</strong> my team entered the
+              Ghana Science and Tech Explorer Prize (GSTEP)
+              with a prenatal wellness concept called
+              <strong>Healthy Habits</strong>. We had research
+              and design, but no one to build the product.
+              Through our coach I was introduced to
+              <strong>Techten Planets</strong>, took on the
+              programming, and we reached the finals.
+            </p>
+
+            <p>
+              That project became the start of a longer path:
+              software development training at Techten Planets,
+              followed by becoming a Software Development Intern
+              in 2026, and beginning a
+              <strong>BSc in Web Application Development at GCTU</strong>.
+            </p>
+
+            <p>
+              I focus on practical applications — class portals,
+              booking flows, mobile tools — and care about clear
+              interfaces, solid data models, and features that
+              still work after launch.
+            </p>
+
+          </div>
+
+
+          <div class="principles">
+
+            <div class="principle">
+              <b>Start from the problem</b>
+              <span>
+                Understand who will use the product and what
+                they need to accomplish before choosing tools.
+              </span>
+            </div>
+
+            <div class="principle">
+              <b>Ship and improve</b>
+              <span>
+                Prefer working software with real feedback
+                over long periods of theoretical planning.
+              </span>
+            </div>
+
+            <div class="principle">
+              <b>Respect the details</b>
+              <span>
+                Responsive layouts, access control, data integrity
+                and maintainability matter as much as the first feature.
+              </span>
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+
+      <!-- EXPERIENCE -->
+      <section id="experience" class="page">
+
+        <div class="page-head">
+
+          <h1>Experience &amp; education</h1>
+
+          <p>
+            From early technical training through STEM school,
+            university study, professional development and
+            youth leadership.
+          </p>
+
+        </div>
+
+
+        <div class="journey">
+
+
+          <article class="journey-card">
+
+            <div class="meta">2026 — Present</div>
+
+            <h3>Techten Planets</h3>
+
+            <div class="role">
+              Software Development Intern
+            </div>
+
+            <p>
+              Working on practical software development tasks
+              and continuing to grow through real project work.
+            </p>
+
+          </article>
+
+
+          <article class="journey-card">
+
+            <div class="meta">2023 — 2026</div>
+
+            <h3>Techten Planets</h3>
+
+            <div class="role">
+              Software Development Training
+            </div>
+
+            <p>
+              Began learning software development before senior
+              high school and continued during vacations.
+              Gained exposure to programming and application
+              development, including work on Healthy Habits.
+            </p>
+
+          </article>
+
+
+          <article class="journey-card">
+
+            <div class="meta">Oct 2026 — Present</div>
+
+            <h3>Ghana Communication Technology University</h3>
+
+            <div class="role">
+              BSc Web Application Development · Level 100
+            </div>
+
+            <p>
+              Building a stronger foundation in web application
+              development, software engineering and the
+              technologies behind modern digital products.
+            </p>
+
+          </article>
+
+
+          <article class="journey-card">
+
+            <div class="meta">Dec 2023 — Jun 2026</div>
+
+            <h3>Abomosu STEM Senior High School</h3>
+
+            <div class="role">Engineering</div>
+
+            <p>
+              STEM pathway with practical exposure to C++
+              programming, Arduino kits and introductory
+              hardware-based programming.
+            </p>
+
+          </article>
+
+
+          <article class="journey-card">
+
+            <div class="meta">GSTEP 2023</div>
+
+            <h3>Healthy Habits — Finalist</h3>
+
+            <div class="role">
+              Ghana Science and Tech Explorer Prize Challenge
+            </div>
+
+            <p>
+              Took the team's prenatal wellness concept from
+              idea to a working demonstration. Advanced to
+              the finals and presented the project at the
+              exhibition stand.
+            </p>
+
+          </article>
+
+
+          <article class="journey-card">
+
+            <div class="meta">2025 · Year 4 Cohort</div>
+
+            <h3>GSTEP Youth Steering Group</h3>
+
+            <div class="role">
+              Eastern Region Communications Coordinator · Youth Ambassador
+            </div>
+
+            <p>
+              Inducted in Koforidua as part of the Year 4
+              (2025) cohort. Served as Eastern Region
+              Communications Coordinator, supporting STEM
+              engagement and communication activities.
+            </p>
+
+          </article>
+
+
+        </div>
+
+      </section>
+
+
+
+      <!-- PROJECTS -->
+      <section id="work" class="page">
+
+        <div class="page-head">
+
+          <h1>Selected work</h1>
+
+          <p>
+            Web applications, mobile experiments and interactive
+            sites. ClassHub is the strongest technical example;
+            PlumbNet, built for Mr David Adjei, demonstrates a
+            real client booking website. The other projects
+            show range across booking flows, audio and event experiences.
+          </p>
+
+        </div>
+
+
+        <!-- PROJECT FILTERS -->
+        <div
+          class="project-toolbar"
+          role="group"
+          aria-label="Filter projects"
+        >
+
+          <button
+            class="filter"
+            type="button"
+            data-filter="all"
+            aria-pressed="true"
+          >
+            All
+          </button>
+
+          <button
+            class="filter"
+            type="button"
+            data-filter="webapp"
+            aria-pressed="false"
+          >
+            Web apps
+          </button>
+
+          <button
+            class="filter"
+            type="button"
+            data-filter="website"
+            aria-pressed="false"
+          >
+            Websites
+          </button>
+
+          <button
+            class="filter"
+            type="button"
+            data-filter="mobile"
+            aria-pressed="false"
+          >
+            Mobile
+          </button>
+
+          <button
+            class="filter"
+            type="button"
+            data-filter="invite"
+            aria-pressed="false"
+          >
+            Invitations
+          </button>
+
+        </div>
+
+
+        <!-- PROJECT GRID -->
+        <div class="projects" id="projectGrid">
+
+
+          <!-- CLASSHUB -->
+          <article
+            class="project featured"
+            data-category="webapp"
+          >
+
+            <div class="project-top">
+              <span class="project-kind">
+                Flagship · Web app
+              </span>
+
+              <span class="status live">Live</span>
+            </div>
+
+            <h3>ClassHub — Secure Class Portal</h3>
+
+            <p>
+              A resource hub for GCTU students that centralises
+              course materials, past questions, announcements,
+              timetables and student requests.
+            </p>
+
+            <p class="detail">
+              Designed around student and course-rep workflows,
+              with authentication, role-based features, file
+              storage and Supabase Row Level Security so access
+              stays scoped correctly.
+            </p>
+
+            <p class="stack">
+              Built with HTML, CSS, JavaScript, Supabase,
+              PostgreSQL, RLS, Vercel.
+            </p>
+
+            <div class="project-links">
+
+              <a
+                href="https://classhub2.vercel.app"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Live site ↗
+              </a>
+
+              <a
+                href="https://github.com/Philemon-Osae/classhub2"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                GitHub ↗
+              </a>
+
+            </div>
+
+          </article>
+
+
+
+          <!-- PLUMBNET -->
+          <article
+            class="project featured"
+            data-category="website"
+          >
+
+            <div class="project-top">
+
+              <span class="project-kind">
+                Business Website · Booking · Client Project
+              </span>
+
+              <span class="status live">Live</span>
+
+            </div>
+
+            <h3>
+              PlumbNet H2O Engineering — Plumbing Company Website
+            </h3>
+
+            <p>
+              Multi-page website for PlumbNet H2O Engineering,
+              owned by Mr David Adjei — a plumbing company in
+              Accra with over 2 decades of experience — built
+              to turn visitors into real bookings, not just
+              show information.
+            </p>
+
+            <p class="detail">
+              Built for Mr David Adjei. Booking flow lets
+              customers select multiple services and choose
+              one date, multiple dates, or recurring weekly
+              dates. Customers can download booking details
+              as DOC/PDF and send them via WhatsApp or Email.
+              Also includes quote requests, careers/job
+              applications, services, FAQ and contact pages.
+            </p>
+
+            <p class="stack">
+              Built with HTML, CSS, JavaScript, WhatsApp,
+              Email, SEO Sitemap, Vercel.
+            </p>
+
+            <div class="project-links">
+
+              <a
+                href="https://plumbnet.vercel.app"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Live site ↗
+              </a>
+
+              <a
+                href="https://github.com/Philemon-Osae/Plumbnet"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                GitHub ↗
+              </a>
+
+            </div>
+
+          </article>
+
+
+
+          <!-- HEALTHY HABITS -->
+          <article
+            class="project"
+            data-category="mobile"
+          >
+
+            <div class="project-top">
+
+              <span class="project-kind">Mobile</span>
+
+              <span class="status">In progress</span>
+
+            </div>
+
+            <h3>Healthy Habits — Prenatal Wellness</h3>
+
+            <p>
+              Prenatal wellness app concept for Ghana, started
+              as the GSTEP 2023 finalist project and continued
+              as a React Native + Expo build.
+            </p>
+
+            <p class="detail">
+              Explores guided wellness routines and an
+              offline-first approach intended for community
+              settings with limited connectivity.
+            </p>
+
+            <p class="stack">
+              Built with React Native, Expo, Mobile UX,
+              Offline-first.
+            </p>
+
+            <div class="project-links">
+
+              <span class="muted">GSTEP 2023 finalist</span>
+
+              <a
+                href="https://github.com/Philemon-Osae/healthyHabits"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                GitHub ↗
+              </a>
+
+            </div>
+
+          </article>
+
+
+
+          <!-- PHIL TECH -->
+          <article
+            class="project"
+            data-category="website"
+          >
+
+            <div class="project-top">
+
+              <span class="project-kind">Booking</span>
+
+              <span class="status live">Live</span>
+
+            </div>
+
+            <h3>Phil Tech — Campus Business Booking</h3>
+
+            <p>
+              Service site that presents packages clearly
+              and routes prospective customers into a direct
+              WhatsApp booking conversation.
+            </p>
+
+            <p class="stack">
+              Built with HTML, CSS, JavaScript, WhatsApp.
+            </p>
+
+            <div class="project-links">
+
+              <a
+                href="https://phil-tech-two.vercel.app"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Live site ↗
+              </a>
+
+              <a
+                href="https://github.com/Philemon-Osae/phil-tech"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                GitHub ↗
+              </a>
+
+            </div>
+
+          </article>
+
+
+
+          <!-- PHIL JAZZY -->
+          <article
+            class="project"
+            data-category="website"
+          >
+
+            <div class="project-top">
+
+              <span class="project-kind">Interactive</span>
+
+              <span class="status live">Live</span>
+
+            </div>
+
+            <h3>Phil Jazzy — Drummer Portfolio</h3>
+
+            <p>
+              Musician portfolio that combines booking
+              presence with browser-based audio experiences
+              built on the Web Audio API.
+            </p>
+
+            <p class="stack">
+              Built with JavaScript, Web Audio API, HTML, CSS.
+            </p>
+
+            <div class="project-links">
+
+              <a
+                href="https://phil-jazzy.netlify.app"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Live site ↗
+              </a>
+
+              <a
+                href="https://github.com/Philemon-Osae/Phil-Jazzy"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                GitHub ↗
+              </a>
+
+            </div>
+
+          </article>
+
+
+
+          <!-- KWAMEPAPAA -->
+          <article
+            class="project"
+            data-category="webapp"
+          >
+
+            <div class="project-top">
+
+              <span class="project-kind">Booking system</span>
+
+              <span class="status live">Live</span>
+
+            </div>
+
+            <h3>Kwamepapaa — Booking &amp; Rental</h3>
+
+            <p>
+              Booking and rental site with a quote calculator,
+              bundle discounts and a WhatsApp-led enquiry flow.
+            </p>
+
+            <p class="stack">
+              Built with HTML, CSS, JavaScript, WhatsApp.
+            </p>
+
+            <div class="project-links">
+
+              <a
+                href="https://kwamepapaa.netlify.app"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Live site ↗
+              </a>
+
+              <a
+                href="https://github.com/Philemon-Osae/Kwamepapa-s-site"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                GitHub ↗
+              </a>
+
+            </div>
+
+          </article>
+
+
+
+          <!-- WEDDING V1 -->
+          <article
+            class="project"
+            data-category="invite"
+          >
+
+            <div class="project-top">
+
+              <span class="project-kind">Event</span>
+
+              <span class="status live">Live</span>
+
+            </div>
+
+            <h3>Wedding Invitation GH — V1</h3>
+
+            <p>
+              Digital wedding invitation with event information
+              and guest-friendly planning details.
+            </p>
+
+            <p class="stack">
+              Built with HTML, CSS, JavaScript.
+            </p>
+
+            <div class="project-links">
+
+              <a
+                href="https://weddinginvitation-gh.netlify.app"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Live site ↗
+              </a>
+
+              <a
+                href="https://github.com/Philemon-Osae/wed"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                GitHub ↗
+              </a>
+
+            </div>
+
+          </article>
+
+
+
+          <!-- WEDDING V2 -->
+          <article
+            class="project"
+            data-category="invite"
+          >
+
+            <div class="project-top">
+
+              <span class="project-kind">Event</span>
+
+              <span class="status live">Live</span>
+
+            </div>
+
+            <h3>Wedding Invitation GH — V2</h3>
+
+            <p>
+              Second iteration of the digital invitation,
+              refining presentation and guest experience.
+            </p>
+
+            <p class="stack">
+              Built with HTML, CSS, JavaScript.
+            </p>
+
+            <div class="project-links">
+
+              <a
+                href="https://wedding-invitation-gh.netlify.app"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Live site ↗
+              </a>
+
+            </div>
+
+          </article>
+
+
+
+          <!-- ADOM -->
+          <article
+            class="project"
+            data-category="website"
+          >
+
+            <div class="project-top">
+
+              <span class="project-kind">Musician</span>
+
+              <span class="status live">Live</span>
+
+            </div>
+
+            <h3>Adom Trombonist</h3>
+
+            <p>
+              Portfolio site for a trombonist — introduces
+              the musician and makes it easy for visitors
+              to get in touch.
+            </p>
+
+            <p class="stack">
+              Built with HTML, CSS, JavaScript.
+            </p>
+
+            <div class="project-links">
+
+              <a
+                href="https://adom-the-trombonist-gh.netlify.app"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Live site ↗
+              </a>
+
+              <a
+                href="https://github.com/Philemon-Osae/Adom-s-site"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                GitHub ↗
+              </a>
+
+            </div>
+
+          </article>
+
+
+        </div>
+
+      </section>
+
+
+
+      <!-- SKILLS -->
+      <section id="skills" class="page">
+
+        <div class="page-head">
+
+          <h1>Tools I work with</h1>
+
+          <p>
+            Practical stack built through training,
+            university study and independent project work.
+          </p>
+
+        </div>
+
+
+        <div class="skills-grid">
+
+
+          <div class="skill-group">
+
+            <h3>Frontend</h3>
+
+            <p>
+              HTML5<br>
+              CSS3<br>
+              JavaScript<br>
+              React fundamentals<br>
+              Responsive, mobile-first interfaces
+            </p>
+
+          </div>
+
+
+          <div class="skill-group">
+
+            <h3>Mobile</h3>
+
+            <p>
+              React Native<br>
+              Expo<br>
+              React Navigation<br>
+              Mobile application workflows<br>
+              Offline-first concepts
+            </p>
+
+          </div>
+
+
+          <div class="skill-group">
+
+            <h3>Backend</h3>
+
+            <p>
+              Node.js<br>
+              Express.js<br>
+              REST API fundamentals<br>
+              Authentication concepts
+            </p>
+
+          </div>
+
+
+          <div class="skill-group">
+
+            <h3>Databases</h3>
+
+            <p>
+              Supabase<br>
+              PostgreSQL<br>
+              Row Level Security (RLS)<br>
+              MySQL<br>
+              Firebase
+            </p>
+
+          </div>
+
+
+          <div class="skill-group">
+
+            <h3>Engineering foundations</h3>
+
+            <p>
+              C++ fundamentals<br>
+              Arduino programming<br>
+              Hardware and software interaction<br>
+              Problem solving
+            </p>
+
+          </div>
+
+
+          <div class="skill-group">
+
+            <h3>Tools &amp; integrations</h3>
+
+            <p>
+              Git &amp; GitHub<br>
+              Vercel &amp; Netlify<br>
+              Web Audio API<br>
+              WhatsApp links<br>
+              Expo Go
+            </p>
+
+          </div>
+
+
+        </div>
+
+
+        <div
+          class="page-head"
+          style="margin-top:44px;margin-bottom:20px"
+        >
+
+          <h1 style="font-size:clamp(1.4rem,2.8vw,1.95rem)">
+            What I build
+          </h1>
+
+        </div>
+
+
+        <div class="service-grid">
+
+
+          <article class="service">
+
+            <h3>Websites &amp; landing pages</h3>
+
+            <p>
+              Responsive sites for individuals, creatives,
+              small businesses and organisations.
+            </p>
+
+          </article>
+
+
+          <article class="service">
+
+            <h3>Booking experiences</h3>
+
+            <p>
+              Service and booking flows that present
+              information clearly and help customers enquire.
+            </p>
+
+          </article>
+
+
+          <article class="service">
+
+            <h3>Web &amp; mobile applications</h3>
+
+            <p>
+              Practical interfaces and data-backed features
+              using JavaScript, React Native and Supabase.
+            </p>
+
+          </article>
+
+
+        </div>
+
+      </section>
+
+
+
+      <!-- CONTACT -->
+      <section id="contact" class="page">
+
+
+        <div class="contact-panel">
+
+          <div>
+
+            <h2>
+              Open to opportunities and collaborations.
+            </h2>
+
+            <p>
+              If you have a project, internship, or role
+              that fits, feel free to reach out.
+            </p>
+
+          </div>
+
+
+          <a
+            class="btn"
+            href="mailto:philemonosae1@gmail.com"
+          >
+
+            Email me
+
+            <svg
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M3 8h10M9 4l4 4-4 4"/>
+            </svg>
+
+          </a>
+
+        </div>
+
+
+        <div class="contact-links">
+
+
+          <a href="mailto:philemonosae1@gmail.com">
+
+            <strong>Email</strong>
+
+            <span>philemonosae1@gmail.com</span>
+
+          </a>
+
+
+          <a
+            href="https://github.com/Philemon-Osae"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+
+            <strong>GitHub</strong>
+
+            <span>@Philemon-Osae</span>
+
+          </a>
+
+
+          <a
+            href="https://www.linkedin.com/in/philemon-osae-hienno-kodua-650492304"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+
+            <strong>LinkedIn</strong>
+
+            <span>Philemon Osae-Hienno Kodua</span>
+
+          </a>
+
+
+        </div>
+
+      </section>
+
+
+    </div>
+
+  </main>
+
+
+
+  <!-- FOOTER -->
+  <footer>
+
+    <div class="wrap footer-inner">
+
+      <span>
+        © <span id="year"></span> Philemon Osae-Hienno Kodua
+      </span>
+
+      <span>
+        Built in Accra, Ghana
+      </span>
+
+      <span>
+
+        <a
+          href="https://github.com/Philemon-Osae"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GitHub
+        </a>
+
+        ·
+
+        <a
+          href="https://www.linkedin.com/in/philemon-osae-hienno-kodua-650492304"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          LinkedIn
+        </a>
+
+      </span>
+
+    </div>
+
+  </footer>
+
+
+  <!-- JAVASCRIPT -->
+  <script src="script.js" defer></script>
+
 </body>
 </html>
