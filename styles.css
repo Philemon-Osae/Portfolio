@@ -1,40 +1,827 @@
-:root{color-scheme:dark;--bg:#0C1116;--surface:#141A21;--surface-2:#1A212B;--text:#EDF1EE;--muted:#A8B3AD;--subtle:#7A857F;--line:rgba(237,241,238,.12);--line-strong:rgba(237,241,238,.22);--accent:#2FA36B;--accent-soft:rgba(47,163,107,.14);--accent-ink:#06281A;--mark:#FFD83D;--max:1040px;--radius:14px;--radius-lg:18px;--ease:cubic-bezier(.22,1,.36,1)}
-html[data-theme="light"]{color-scheme:light;--bg:#EEF2F0;--surface:#FFFFFF;--surface-2:#E6ECE8;--text:#122019;--muted:#52615A;--subtle:#77847D;--line:rgba(18,32,25,.12);--line-strong:rgba(18,32,25,.22);--accent:#0E7A4E;--accent-soft:rgba(14,122,78,.12);--accent-ink:#FFFFFF;--mark:#FFD83D}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:"Source Sans 3",system-ui,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden;min-height:100vh;display:flex;flex-direction:column}
-a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}img{max-width:100%;display:block}
-:focus-visible{outline:3px solid var(--mark);outline-offset:3px}
-.wrap{width:min(var(--max),calc(100% - 48px));margin-inline:auto}
-.muted{color:var(--muted)}
-.topbar{position:sticky;top:0;z-index:100;border-bottom:1px solid var(--line);background:var(--bg)}
-.nav{min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.brand{display:inline-flex;align-items:center;gap:10px;font:700 .92rem "Libre Franklin",sans-serif;letter-spacing:-.02em}.brand-mark{width:32px;height:32px;display:grid;place-items:center;border-radius:8px;background:var(--accent);color:#fff;font:800 .75rem "Libre Franklin",sans-serif}
-.nav-links{display:flex;gap:2px}.nav-links button{color:var(--muted);font-size:.83rem;font-weight:600;padding:7px 12px;border-radius:7px}.nav-links button:hover{color:var(--text);background:var(--surface-2)}.nav-links button[aria-current="page"]{color:var(--text);background:var(--accent-soft)}
-.nav-actions{display:flex;gap:8px}.icon-btn,.menu-btn{width:44px;height:44px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;background:var(--surface)}.menu-btn{display:none;border-radius:9px}.icon-btn svg,.menu-btn svg{width:15px;height:15px}
-.nav-drawer{display:none;position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.55)}.nav-drawer.open{display:block}.nav-panel{position:absolute;top:0;right:0;bottom:0;width:min(290px,84vw);background:var(--bg);border-left:1px solid var(--line);padding:18px 16px;display:flex;flex-direction:column;gap:2px;transform:translateX(100%);transition:transform .28s var(--ease)}.nav-drawer.open .nav-panel{transform:none}.nav-panel button{text-align:left;padding:13px 14px;border-radius:9px;color:var(--muted);font-size:.93rem;font-weight:600}.nav-panel button[aria-current="page"]{color:var(--text);background:var(--accent-soft)}.nav-close{align-self:flex-end;width:44px;height:44px;display:grid;place-items:center;border-radius:9px;background:var(--surface);border:1px solid var(--line);margin-bottom:10px}
-main{flex:1;padding:40px 0 56px}.page{display:none}.page.active{display:block}
-.page-head{margin-bottom:32px}.page-head h1{margin:0 0 10px;font:800 clamp(1.8rem,3.8vw,2.55rem)/1.12 "Libre Franklin",sans-serif;letter-spacing:-.03em}.page-head p{max-width:560px;color:var(--muted);font-size:.95rem}
-.card{padding:22px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(220px,.6fr);gap:48px;align-items:center}.hero h1{max-width:680px;margin:0 0 16px;font:800 clamp(2.4rem,5.2vw,3.9rem)/1.06 "Libre Franklin",sans-serif;letter-spacing:-.04em}.hero-copy{max-width:500px;color:var(--muted);font-size:clamp(.95rem,1.2vw,1.05rem)}.hero-copy strong{color:var(--text)}
-.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}.btn{min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0 17px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-size:.86rem;font-weight:700}.btn-primary{background:var(--accent);color:#fff;border-color:var(--accent)}.btn svg{width:13px;height:13px}
-.hero-note{margin-top:22px;font-size:.88rem;color:var(--muted)}.hero-note::before{content:"— ";color:var(--accent);font-weight:700}
-.portrait-wrap{max-width:280px;justify-self:end;width:100%}.portrait{aspect-ratio:4/5;overflow:hidden;border-radius:var(--radius-lg);border:1px solid var(--line);background:var(--surface-2)}.portrait img{width:100%;height:100%;object-fit:cover;object-position:center 28%}.portrait-placeholder{height:100%;display:grid;place-items:center;color:var(--subtle);font:800 3.2rem "Libre Franklin",sans-serif;background:var(--surface-2)}.portrait-caption{margin-top:10px;font-size:.84rem}.portrait-caption strong{display:block}
-.home-highlights{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:36px}.home-highlights .card{padding:18px}.home-highlights b{display:block;font:700 .92rem "Libre Franklin",sans-serif;margin-bottom:3px}.home-highlights span{color:var(--muted);font-size:.82rem}
-.about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:36px;align-items:start}.about-copy p{margin:0 0 15px;color:var(--muted);font-size:.94rem}.about-copy strong{color:var(--text)}
-.principles{display:grid;gap:10px}.principle{padding:15px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}.principle b{display:block;margin-bottom:2px;font:700 .9rem "Libre Franklin",sans-serif}.principle span{color:var(--muted);font-size:.82rem}
-.journey{display:grid;grid-template-columns:1fr 1fr;gap:12px}.journey-card{padding:20px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}.journey-card .meta{color:var(--muted);font:600 .72rem "IBM Plex Mono",monospace}.journey-card h3{margin:7px 0 2px;font:700 1.02rem "Libre Franklin",sans-serif}.journey-card .role{color:var(--muted);font-size:.82rem}.journey-card p{margin:11px 0 0;color:var(--muted);font-size:.85rem}
-.project-toolbar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}.filter{padding:9px 14px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--muted);font-size:.78rem;font-weight:600;min-height:44px}.filter[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
-.projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.project{display:flex;flex-direction:column;min-height:250px;padding:20px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}.project.featured{grid-column:1/-1;min-height:210px;background:var(--surface-2)}
-.project-top{display:flex;justify-content:space-between;gap:10px}.project-kind{color:var(--muted);font:600 .72rem "IBM Plex Mono",monospace}.status{padding:4px 8px;border-radius:999px;background:var(--surface-2);color:var(--muted);font:600 .68rem "IBM Plex Mono",monospace}.status.live{color:var(--accent);background:var(--accent-soft)}
-.project h3{margin:12px 0 5px;font:700 1.12rem "Libre Franklin",sans-serif}.project p{color:var(--muted);font-size:.85rem}.project .detail{margin-top:7px;font-size:.8rem}.project .stack{margin-top:10px;color:var(--text);font-size:.83rem;font-weight:600}.project-links{display:flex;flex-wrap:wrap;gap:14px;margin-top:auto;padding-top:14px}.project-links a{font-size:.8rem;font-weight:700}.project-links a:hover{color:var(--accent)}
-.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.skill-group{padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}.skill-group h3{margin:0 0 8px;font:700 .9rem "Libre Franklin",sans-serif}.skill-group p{color:var(--muted);font-size:.82rem;line-height:1.75}
-.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px}.service{padding:20px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}.service h3{margin:0 0 5px;font:700 .98rem "Libre Franklin",sans-serif}.service p{color:var(--muted);font-size:.83rem}
-.contact-panel{padding:clamp(26px,4.5vw,42px);border-radius:var(--radius-lg);background:var(--accent);color:#fff;display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:24px}.contact-panel h2{max-width:480px;margin:0 0 6px;font:800 clamp(1.65rem,3.6vw,2.6rem)/1.08 "Libre Franklin",sans-serif}.contact-panel p{max-width:400px;opacity:.9;font-size:.9rem}.contact-panel .btn{background:#fff;color:#0C1116;border-color:#fff}
-.contact-links{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.contact-links a{display:flex;flex-direction:column;gap:3px;padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}.contact-links strong{font:700 .9rem "Libre Franklin",sans-serif}.contact-links span{color:var(--muted);font-size:.8rem}
-footer{padding:20px 0 28px;color:var(--subtle);font-size:.76rem;border-top:1px solid var(--line)}.footer-inner{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}footer a{color:var(--muted)}footer a:hover{color:var(--accent)}
-[hidden]{display:none!important}
-@media(max-width:900px){.skills-grid,.service-grid,.contact-links{grid-template-columns:repeat(2,1fr)}.home-highlights{grid-template-columns:1fr}}
-@media(max-width:720px){.wrap{width:min(100% - 32px,var(--max))}.nav-links{display:none}.menu-btn{display:grid}.hero-grid{grid-template-columns:1fr;gap:28px}.portrait-wrap{justify-self:start;max-width:200px}.about-grid,.journey{grid-template-columns:1fr}.projects{grid-template-columns:1fr}.project.featured{grid-column:auto}.skills-grid,.service-grid,.contact-links{grid-template-columns:1fr 1fr}.contact-panel{flex-direction:column;align-items:start}}
-@media(max-width:440px){.skills-grid,.service-grid,.contact-links{grid-template-columns:1fr}.project{padding:16px}.journey-card{padding:16px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+:root {
+  color-scheme: dark;
+  --bg: #0C1116;
+  --surface: #141A21;
+  --surface-2: #1A212B;
+  --text: #EDF1EE;
+  --muted: #A8B3AD;
+  --subtle: #7A857F;
+  --line: rgba(237,241,238,.12);
+  --line-strong: rgba(237,241,238,.22);
+  --accent: #2FA36B;
+  --accent-soft: rgba(47,163,107,.14);
+  --accent-ink: #06281A;
+  --mark: #FFD83D;
+  --max: 1040px;
+  --radius: 14px;
+  --radius-lg: 18px;
+  --ease: cubic-bezier(.22,1,.36,1);
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+  --bg: #EEF2F0;
+  --surface: #FFFFFF;
+  --surface-2: #E6ECE8;
+  --text: #122019;
+  --muted: #52615A;
+  --subtle: #77847D;
+  --line: rgba(18,32,25,.12);
+  --line-strong: rgba(18,32,25,.22);
+  --accent: #0E7A4E;
+  --accent-soft: rgba(14,122,78,.12);
+  --accent-ink: #FFFFFF;
+  --mark: #FFD83D;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Source Sans 3", system-ui, sans-serif;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border: 0;
+  background: none;
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+:focus-visible {
+  outline: 3px solid var(--mark);
+  outline-offset: 3px;
+}
+
+.wrap {
+  width: min(var(--max), calc(100% - 48px));
+  margin-inline: auto;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+/* HEADER AND NAVIGATION */
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.nav {
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font: 700 .92rem "Libre Franklin", sans-serif;
+  letter-spacing: -.02em;
+}
+
+.brand-mark {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  font: 800 .75rem "Libre Franklin", sans-serif;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2px;
+}
+
+.nav-links button {
+  color: var(--muted);
+  font-size: .83rem;
+  font-weight: 600;
+  padding: 7px 12px;
+  border-radius: 7px;
+}
+
+.nav-links button:hover {
+  color: var(--text);
+  background: var(--surface-2);
+}
+
+.nav-links button[aria-current="page"] {
+  color: var(--text);
+  background: var(--accent-soft);
+}
+
+.nav-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.icon-btn,
+.menu-btn {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--surface);
+}
+
+.menu-btn {
+  display: none;
+  border-radius: 9px;
+}
+
+.icon-btn svg,
+.menu-btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* MOBILE DRAWER */
+
+.nav-drawer {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(0,0,0,.55);
+}
+
+.nav-drawer.open {
+  display: block;
+}
+
+.nav-panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(290px, 84vw);
+  background: var(--bg);
+  border-left: 1px solid var(--line);
+  padding: 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  transform: translateX(100%);
+  transition: transform .28s var(--ease);
+  overflow-y: auto;
+}
+
+.nav-drawer.open .nav-panel {
+  transform: none;
+}
+
+.nav-panel button {
+  text-align: left;
+  padding: 13px 14px;
+  border-radius: 9px;
+  color: var(--muted);
+  font-size: .93rem;
+  font-weight: 600;
+}
+
+.nav-panel button[aria-current="page"] {
+  color: var(--text);
+  background: var(--accent-soft);
+}
+
+.nav-close {
+  align-self: flex-end;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  margin-bottom: 10px;
+}
+
+/* MAIN CONTENT */
+
+main {
+  flex: 1;
+  padding: 40px 0 56px;
+}
+
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+}
+
+.page-head {
+  margin-bottom: 32px;
+}
+
+.page-head h1 {
+  margin: 0 0 10px;
+  font: 800 clamp(1.8rem, 3.8vw, 2.55rem)/1.12 "Libre Franklin", sans-serif;
+  letter-spacing: -.03em;
+}
+
+.page-head p {
+  max-width: 560px;
+  color: var(--muted);
+  font-size: .95rem;
+}
+
+.card {
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+/* HERO */
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(220px, .6fr);
+  gap: 48px;
+  align-items: center;
+}
+
+.hero h1 {
+  max-width: 680px;
+  margin: 0 0 16px;
+  font: 800 clamp(2.4rem, 5.2vw, 3.9rem)/1.06 "Libre Franklin", sans-serif;
+  letter-spacing: -.04em;
+}
+
+.hero-copy {
+  max-width: 500px;
+  color: var(--muted);
+  font-size: clamp(.95rem, 1.2vw, 1.05rem);
+}
+
+.hero-copy strong {
+  color: var(--text);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 26px;
+}
+
+.btn {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 17px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-size: .86rem;
+  font-weight: 700;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+.btn svg {
+  width: 13px;
+  height: 13px;
+}
+
+.hero-note {
+  margin-top: 22px;
+  font-size: .88rem;
+  color: var(--muted);
+}
+
+.hero-note::before {
+  content: "— ";
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* PORTRAIT */
+
+.portrait-wrap {
+  max-width: 280px;
+  justify-self: end;
+  width: 100%;
+}
+
+.portrait {
+  aspect-ratio: 4/5;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+}
+
+.portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 28%;
+}
+
+.portrait-placeholder {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  color: var(--subtle);
+  font: 800 3.2rem "Libre Franklin", sans-serif;
+  background: var(--surface-2);
+}
+
+.portrait-caption {
+  margin-top: 10px;
+  font-size: .84rem;
+}
+
+.portrait-caption strong {
+  display: block;
+}
+
+/* HOME HIGHLIGHTS */
+
+.home-highlights {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 36px;
+}
+
+.home-highlights .card {
+  padding: 18px;
+}
+
+.home-highlights b {
+  display: block;
+  font: 700 .92rem "Libre Franklin", sans-serif;
+  margin-bottom: 3px;
+}
+
+.home-highlights span {
+  color: var(--muted);
+  font-size: .82rem;
+}
+
+/* ABOUT */
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 36px;
+  align-items: start;
+}
+
+.about-copy p {
+  margin: 0 0 15px;
+  color: var(--muted);
+  font-size: .94rem;
+}
+
+.about-copy strong {
+  color: var(--text);
+}
+
+.principles {
+  display: grid;
+  gap: 10px;
+}
+
+.principle {
+  padding: 15px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.principle b {
+  display: block;
+  margin-bottom: 2px;
+  font: 700 .9rem "Libre Franklin", sans-serif;
+}
+
+.principle span {
+  color: var(--muted);
+  font-size: .82rem;
+}
+
+/* EXPERIENCE */
+
+.journey {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.journey-card {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.journey-card .meta {
+  color: var(--muted);
+  font: 600 .72rem "IBM Plex Mono", monospace;
+}
+
+.journey-card h3 {
+  margin: 7px 0 2px;
+  font: 700 1.02rem "Libre Franklin", sans-serif;
+}
+
+.journey-card .role {
+  color: var(--muted);
+  font-size: .82rem;
+}
+
+.journey-card p {
+  margin: 11px 0 0;
+  color: var(--muted);
+  font-size: .85rem;
+}
+
+/* PROJECTS */
+
+.project-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+.filter {
+  padding: 9px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-size: .78rem;
+  font-weight: 600;
+  min-height: 44px;
+}
+
+.filter[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.projects {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.project {
+  display: flex;
+  flex-direction: column;
+  min-height: 250px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.project.featured {
+  grid-column: 1/-1;
+  min-height: 210px;
+  background: var(--surface-2);
+}
+
+.project-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.project-kind {
+  color: var(--muted);
+  font: 600 .72rem "IBM Plex Mono", monospace;
+}
+
+.status {
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--muted);
+  font: 600 .68rem "IBM Plex Mono", monospace;
+}
+
+.status.live {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.project h3 {
+  margin: 12px 0 5px;
+  font: 700 1.12rem "Libre Franklin", sans-serif;
+}
+
+.project p {
+  color: var(--muted);
+  font-size: .85rem;
+}
+
+.project .detail {
+  margin-top: 7px;
+  font-size: .8rem;
+}
+
+.project .stack {
+  margin-top: 10px;
+  color: var(--text);
+  font-size: .83rem;
+  font-weight: 600;
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: auto;
+  padding-top: 14px;
+}
+
+.project-links a {
+  font-size: .8rem;
+  font-weight: 700;
+}
+
+.project-links a:hover {
+  color: var(--accent);
+}
+
+/* SKILLS */
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.skill-group {
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.skill-group h3 {
+  margin: 0 0 8px;
+  font: 700 .9rem "Libre Franklin", sans-serif;
+}
+
+.skill-group p {
+  color: var(--muted);
+  font-size: .82rem;
+  line-height: 1.75;
+}
+
+/* SERVICES */
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.service {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.service h3 {
+  margin: 0 0 5px;
+  font: 700 .98rem "Libre Franklin", sans-serif;
+}
+
+.service p {
+  color: var(--muted);
+  font-size: .83rem;
+}
+
+/* CONTACT */
+
+.contact-panel {
+  padding: clamp(26px, 4.5vw, 42px);
+  border-radius: var(--radius-lg);
+  background: var(--accent);
+  color: #fff;
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.contact-panel h2 {
+  max-width: 480px;
+  margin: 0 0 6px;
+  font: 800 clamp(1.65rem, 3.6vw, 2.6rem)/1.08 "Libre Franklin", sans-serif;
+}
+
+.contact-panel p {
+  max-width: 400px;
+  opacity: .9;
+  font-size: .9rem;
+}
+
+.contact-panel .btn {
+  background: #fff;
+  color: #0C1116;
+  border-color: #fff;
+}
+
+.contact-links {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.contact-links a {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.contact-links strong {
+  font: 700 .9rem "Libre Franklin", sans-serif;
+}
+
+.contact-links span {
+  color: var(--muted);
+  font-size: .8rem;
+  overflow-wrap: anywhere;
+}
+
+/* FOOTER */
+
+footer {
+  padding: 20px 0 28px;
+  color: var(--subtle);
+  font-size: .76rem;
+  border-top: 1px solid var(--line);
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+footer a {
+  color: var(--muted);
+}
+
+footer a:hover {
+  color: var(--accent);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+  .skills-grid,
+  .service-grid,
+  .contact-links {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .home-highlights {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .wrap {
+    width: min(100% - 32px, var(--max));
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .menu-btn {
+    display: grid;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .portrait-wrap {
+    justify-self: start;
+    max-width: 200px;
+  }
+
+  .about-grid,
+  .journey {
+    grid-template-columns: 1fr;
+  }
+
+  .projects {
+    grid-template-columns: 1fr;
+  }
+
+  .project.featured {
+    grid-column: auto;
+  }
+
+  .skills-grid,
+  .service-grid,
+  .contact-links {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .contact-panel {
+    flex-direction: column;
+    align-items: start;
+  }
+}
+
+@media (max-width: 440px) {
+  .skills-grid,
+  .service-grid,
+  .contact-links {
+    grid-template-columns: 1fr;
+  }
+
+  .project {
+    padding: 16px;
+  }
+
+  .journey-card {
+    padding: 16px;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}
