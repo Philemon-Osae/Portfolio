@@ -1,7 +1,8 @@
 {
   "name": "Phil's Dev Quiz",
   "short_name": "Phil Quiz",
-  "description": "Learn dev terms and take quizzes - 100 terms, 500 questions",
+  "description": "Learn dev terms and take quizzes - 110 terms, 550 questions",
+  "id": "./quiz.html",
   "start_url": "./quiz.html",
   "scope": "./",
   "display": "standalone",
