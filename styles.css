@@ -86,6 +86,27 @@ img {
   color: var(--muted);
 }
 
+/* Unvibe: one creative highlight, used once in the whole site */
+.highlight-mark {
+  position: relative;
+  display: inline-block;
+  padding: 0 0.08em;
+  white-space: nowrap;
+}
+
+.highlight-mark::after {
+  content: "";
+  position: absolute;
+  left: -4%;
+  right: -4%;
+  top: -8%;
+  bottom: -12%;
+  border: 2px solid var(--mark);
+  border-radius: 48% 52% 50% 50% / 58% 55% 45% 42%;
+  transform: rotate(-1.5deg);
+  pointer-events: none;
+}
+
 /* HEADER AND NAVIGATION */
 
 .topbar {
