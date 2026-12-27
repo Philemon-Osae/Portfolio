@@ -8,9 +8,9 @@
   --subtle: #7A857F;
   --line: rgba(237,241,238,.12);
   --line-strong: rgba(237,241,238,.22);
-  --accent: #2FA36B;
-  --accent-soft: rgba(47,163,107,.14);
-  --accent-ink: #06281A;
+  --accent: #2F6BFF;
+  --accent-soft: rgba(47,107,255,.16);
+  --accent-ink: #071A3D;
   --mark: #FFD83D;
   --max: 1040px;
   --radius: 14px;
@@ -28,8 +28,8 @@ html[data-theme="light"] {
   --subtle: #77847D;
   --line: rgba(18,32,25,.12);
   --line-strong: rgba(18,32,25,.22);
-  --accent: #0E7A4E;
-  --accent-soft: rgba(14,122,78,.12);
+  --accent: #1D4ED8;
+  --accent-soft: rgba(29,78,216,.12);
   --accent-ink: #FFFFFF;
   --mark: #FFD83D;
 }
