@@ -2,926 +2,176 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="google-site-verification" content="0HbvH3y8K9LVNw4N03w8s2Kt68m1pDJk0kqI4JJmb9I">
-<meta name="description" content="PlumbNet H2O Engineering: over two decades of traditional and modern plumbing in Accra. Sales, installation and maintenance.">
-<meta name="theme-color" content="#04202F">
-<title>PlumbNet H2O Engineering | Sales, Installation & Maintenance | Accra</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Neon Rain Racer - Phil</title>
 <style>
-:root {
-  --ink: #04202F;
-  --tide: #0B5C7A;
-  --aqua: #19B5C9;
-  --foam: #EAF4F6;
-  --copper: #C8742C;
-  --paper: #F7FAFB;
-  --text: #14293A;
-  --muted: #5B6F7D;
-  --line: #D7E3E8;
-  --wa: #1FAF5A;
-  --r: 16px;
-  --shadow-sm: 0 1px 2px rgba(4,32,47,.04);
-  --shadow: 0 4px 20px rgba(4,32,47,.06);
-  --shadow-lg: 0 12px 40px rgba(4,32,47,.1);
-  --head: 'Bricolage Grotesque', 'Trebuchet MS', system-ui, sans-serif;
-  --body: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
-}
-*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
-body {
-  font-family: var(--body);
-  background: var(--paper);
-  color: var(--text);
-  line-height: 1.65;
-  overflow-x: hidden;
-  -webkit-font-smoothing: antialiased;
-}
-/* Hide Netlify badges */
-a[href*="netlify.com"]:not([data-keep]), .netlify-badge,
-[class*="netlify-badge"], [id*="netlify-badge"], iframe[src*="netlify"],
-a[href*="netlify"], div[class*="netlify"], div[id*="netlify"], [data-netlify-badge] {
-  display: none !important; visibility: hidden !important; opacity: 0 !important;
-  pointer-events: none !important; width: 0 !important; height: 0 !important;
-  position: absolute !important; left: -9999px !important;
-}
-#water { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
-.shell { position: relative; z-index: 1; }
-.wrap { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
-:focus-visible { outline: 3px solid var(--aqua); outline-offset: 3px; }
-h1, h2, h3 { font-family: var(--head); line-height: 1.12; letter-spacing: -0.025em; }
-
-/* ── Header ── */
-.bar {
-  background: rgba(4, 32, 47, 0.94);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  position: sticky; top: 0; z-index: 50;
-  border-bottom: 1px solid rgba(255,255,255,.07);
-}
-.bar .wrap {
-  display: flex; align-items: center; justify-content: space-between;
-  gap: 16px; height: 64px;
-}
-.brand {
-  display: flex; align-items: center; gap: 11px;
-  color: #fff; text-decoration: none;
-  font-family: var(--head); font-weight: 800; font-size: 17px;
-  letter-spacing: -0.015em;
-}
-.mark {
-  width: 36px; height: 36px; border-radius: 10px;
-  background: #fff; display: grid; place-items: center;
-  overflow: hidden; flex: none;
-  box-shadow: 0 2px 8px rgba(0,0,0,.15);
-}
-.mark img { width: 100%; height: 100%; object-fit: cover; }
-nav { display: flex; gap: 4px; }
-nav button {
-  border: 0; background: none; color: #A8C2D0;
-  font: 600 14px var(--body); padding: 8px 14px;
-  border-radius: 9px; cursor: pointer;
-  transition: color .2s, background .2s;
-}
-nav button:hover { color: #fff; background: rgba(255,255,255,.06); }
-nav button[aria-current="page"] {
-  color: #fff; background: rgba(25,181,201,.22);
-}
-.menu-btn {
-  display: none; border: 0; background: none; color: #fff;
-  width: 42px; height: 42px; border-radius: 10px; cursor: pointer;
-  align-items: center; justify-content: center;
-}
-.menu-btn:hover { background: rgba(255,255,255,.08); }
-.menu-btn svg { width: 22px; height: 22px; }
-
-/* ── Hero ── */
-.hero {
-  background: linear-gradient(165deg, rgba(4,32,47,.96) 0%, rgba(11,92,122,.9) 100%);
-  color: #fff; padding: 72px 0 80px; position: relative;
-}
-.hero h1 {
-  font-size: clamp(36px, 6.5vw, 58px); font-weight: 800;
-  max-width: 14ch; letter-spacing: -0.03em;
-}
-.hero p.lead {
-  margin-top: 20px; max-width: 48ch; color: #B8D0DC;
-  font-size: 17.5px; line-height: 1.6;
-}
-.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
-.btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 9px;
-  border: 0; border-radius: 11px; padding: 14px 22px;
-  font: 600 15px var(--body); text-decoration: none; cursor: pointer;
-  transition: transform .18s cubic-bezier(.2,.8,.2,1), box-shadow .2s, background .2s, border-color .2s;
-}
-.btn:hover { transform: translateY(-2px); }
-.btn:active { transform: translateY(0); }
-.btn-wa {
-  background: var(--wa); color: #fff;
-  box-shadow: 0 6px 20px rgba(31,175,90,.3);
-}
-.btn-wa:hover { box-shadow: 0 8px 28px rgba(31,175,90,.4); }
-.btn-copper { background: var(--copper); color: #fff; }
-.btn-ghost {
-  background: rgba(255,255,255,.1); color: #fff;
-  border: 1.5px solid rgba(255,255,255,.25);
-}
-.btn-ghost:hover { background: rgba(255,255,255,.16); border-color: rgba(255,255,255,.4); }
-.btn-ink { background: var(--ink); color: #fff; }
-.btn-ink:hover { background: #0a3348; }
-.btn-line {
-  background: #fff; color: var(--ink);
-  border: 1.5px solid var(--ink);
-}
-.btn-line:hover { background: var(--foam); }
-.facts {
-  display: flex; flex-wrap: wrap; gap: 10px 28px;
-  margin-top: 40px; padding-top: 26px;
-  border-top: 1px solid rgba(255,255,255,.14);
-  font-size: 14px; color: #A8C2D0;
-}
-.facts b { color: #fff; font-weight: 600; }
-.live {
-  display: inline-flex; align-items: center; gap: 9px;
-  font-size: 13.5px; color: #B0E8F0; margin-bottom: 20px;
-  font-weight: 500;
-}
-.live i {
-  width: 8px; height: 8px; border-radius: 50%;
-  background: #4ADE80;
-  box-shadow: 0 0 0 0 rgba(74,222,128,.55);
-  animation: pulse 2.4s infinite;
-}
-@keyframes pulse {
-  70% { box-shadow: 0 0 0 10px rgba(74,222,128,0); }
-  100% { box-shadow: 0 0 0 0 rgba(74,222,128,0); }
-}
-
-/* ── Pages ── */
-main { padding: 40px 0 28px; }
-.page { display: none; animation: fadeIn .35s ease; }
-.page.active { display: block; }
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: none; }
-}
-.sec {
-  background: rgba(255,255,255,.92);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid var(--line);
-  border-radius: var(--r);
-  padding: 28px 28px 26px;
-  margin-bottom: 18px;
-  box-shadow: var(--shadow-sm);
-  transition: box-shadow .25s;
-}
-.sec:hover { box-shadow: var(--shadow); }
-.sec h2 {
-  font-size: clamp(22px, 3.8vw, 28px); font-weight: 800;
-  margin-bottom: 12px; color: var(--ink);
-}
-.sec h3 {
-  font-size: 17px; font-weight: 700; margin-bottom: 6px;
-  color: var(--ink);
-}
-.sec p { color: #33485A; max-width: 70ch; font-size: 15.5px; }
-.sec p + p { margin-top: 12px; }
-.tint { background: rgba(234,244,246,.95); }
-.split {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 18px;
-}
-.three {
-  display: grid; grid-template-columns: repeat(3, 1fr);
-  gap: 0; margin-top: 22px;
-  border-top: 1px solid var(--line); padding-top: 4px;
-}
-.three div { padding: 20px 20px 6px 0; }
-.three div + div { padding-left: 22px; border-left: 1px solid var(--line); }
-.three b {
-  display: block; font-family: var(--head); font-size: 18px;
-  margin-bottom: 5px; color: var(--ink);
-}
-.three span { font-size: 14px; color: var(--muted); line-height: 1.5; }
-.quote {
-  padding: 16px 0; border-top: 1px solid var(--line);
-}
-.quote:first-of-type { border-top: 0; padding-top: 2px; }
-.quote q {
-  display: block; font-size: 15.5px; color: var(--text);
-  quotes: none; line-height: 1.55;
-}
-.quote small { color: var(--muted); font-size: 13px; font-weight: 500; }
-
-/* ── Services ── */
-.svc { list-style: none; margin-top: 4px; }
-.svc li {
-  display: grid; grid-template-columns: 48px 1fr; gap: 14px;
-  padding: 15px 0; border-top: 1px solid var(--line);
-  align-items: center;
-}
-.svc li:first-child { border-top: 0; }
-.svc .ic {
-  width: 48px; height: 48px; border-radius: 13px;
-  background: var(--foam); display: grid; place-items: center;
-  font-size: 22px; flex: none;
-  transition: transform .2s, background .2s;
-}
-.svc li:hover .ic { transform: scale(1.06); background: #d8eef2; }
-.svc b { display: block; font-weight: 600; font-size: 15.5px; color: var(--ink); }
-.svc span { font-size: 13.5px; color: var(--muted); }
-
-/* ── Forms ── */
-label {
-  display: block; font-size: 13px; font-weight: 600;
-  margin-top: 18px; color: var(--ink);
-}
-select, input, textarea {
-  width: 100%; margin-top: 7px; padding: 13px 14px;
-  border: 1.5px solid #C4D3DB; border-radius: 11px;
-  font: 400 15px var(--body); background: #fff; color: var(--text);
-  transition: border-color .2s, box-shadow .2s;
-}
-select:focus, input:focus, textarea:focus {
-  outline: 0; border-color: var(--tide);
-  box-shadow: 0 0 0 4px rgba(25,181,201,.18);
-}
-.row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.form .btn { width: 100%; margin-top: 22px; }
-.note { font-size: 13.5px; color: var(--muted); margin-top: 10px; line-height: 1.5; }
-.hp { position: absolute; left: -9999px; }
-#result {
-  display: none; margin-top: 18px; padding: 18px 18px 16px;
-  border-radius: 13px; background: var(--foam);
-  border-left: 4px solid var(--aqua); font-size: 14.5px;
-}
-#result strong {
-  font-family: var(--head); font-size: 26px;
-  display: block; margin: 6px 0 4px; color: var(--ink);
-}
-.msg {
-  display: none; margin-top: 16px; padding: 15px 16px;
-  border-radius: 11px; font-weight: 600; font-size: 14.5px;
-}
-.msg.ok {
-  background: #E8F8EE; color: #14663A;
-  border: 1px solid #A8E2BF;
-}
-.msg.err {
-  background: #FDEDEA; color: #9B2C1A;
-  border: 1px solid #F3BEB5;
-}
-.roles {
-  display: flex; flex-wrap: wrap; gap: 8px;
-  margin: 14px 0 6px;
-}
-.roles span {
-  background: var(--foam); border: 1px solid var(--line);
-  padding: 6px 14px; border-radius: 999px;
-  font-size: 13px; font-weight: 500; color: var(--tide);
-}
-
-/* ── Contact + Footer ── */
-.contact {
-  display: grid; grid-template-columns: repeat(4, 1fr);
-  gap: 12px; margin: 32px 0 12px;
-}
-.contact .btn { padding: 15px 12px; font-size: 14px; }
-.links { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 8px; }
-.links a {
-  color: var(--tide); font-weight: 600; font-size: 14.5px;
-  text-decoration: none; transition: color .2s;
-}
-.links a:hover { color: var(--ink); text-decoration: underline; }
-footer {
-  background: var(--ink); color: #8FAABB;
-  text-align: center; font-size: 13.5px;
-  padding: 32px 20px; line-height: 1.85;
-  position: relative; z-index: 1;
-}
-footer b { color: #fff; }
-
-/* ── Mobile nav ── */
-.nav-drawer {
-  display: none; position: fixed; inset: 0; z-index: 60;
-  background: rgba(4,32,47,.5); backdrop-filter: blur(4px);
-}
-.nav-drawer.open { display: block; }
-.nav-panel {
-  position: absolute; top: 0; right: 0; bottom: 0;
-  width: min(300px, 85vw); background: var(--ink);
-  padding: 24px 20px; display: flex; flex-direction: column; gap: 6px;
-  transform: translateX(100%); transition: transform .3s cubic-bezier(.2,.8,.2,1);
-  box-shadow: -8px 0 30px rgba(0,0,0,.25);
-}
-.nav-drawer.open .nav-panel { transform: none; }
-.nav-panel button {
-  border: 0; background: none; color: #B0C8D4;
-  font: 600 16px var(--body); padding: 14px 16px;
-  border-radius: 11px; cursor: pointer; text-align: left;
-  transition: color .2s, background .2s;
-}
-.nav-panel button:hover,
-.nav-panel button[aria-current="page"] {
-  color: #fff; background: rgba(25,181,201,.2);
-}
-.nav-close {
-  align-self: flex-end; width: 40px; height: 40px;
-  display: grid; place-items: center; margin-bottom: 12px;
-  border-radius: 10px; color: #fff; background: rgba(255,255,255,.08);
-  border: 0; cursor: pointer;
-}
-
-/* ── Responsive ── */
-@media (max-width: 800px) {
-  .split, .three, .row { grid-template-columns: 1fr; }
-  .three div + div {
-    padding-left: 0; border-left: 0;
-    border-top: 1px solid var(--line);
-  }
-  .contact { grid-template-columns: 1fr 1fr; }
-  .brand span { display: none; }
-  nav { display: none; }
-  .menu-btn { display: flex; }
-  .hero { padding: 52px 0 60px; }
-  .sec { padding: 22px 20px 20px; }
-  .svc .ic { width: 44px; height: 44px; font-size: 20px; }
-}
-@media (max-width: 480px) {
-  .contact { grid-template-columns: 1fr; }
-  .facts { gap: 8px 18px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation: none !important; transition: none !important;
-    scroll-behavior: auto !important;
-  }
-}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#05060f;overflow:hidden;font-family:system-ui,sans-serif;color:#fff;touch-action:none}
+#game{position:fixed;inset:0;width:100%;height:100%;display:block}
+.hud{position:fixed;left:0;right:0;top:0;padding:14px 16px;display:flex;justify-content:space-between;pointer-events:none;z-index:5;text-shadow:0 2px 10px #000}
+.hud b{font-size:22px;letter-spacing:.05em}
+.hud small{display:block;opacity:.7;font-size:11px;letter-spacing:.2em}
+.speed{position:fixed;left:16px;bottom:18px;z-index:5;pointer-events:none;text-shadow:0 2px 12px #000}
+.speed b{font-size:44px;line-height:1}
+.speed span{font-size:14px;opacity:.8}
+.bar{width:150px;height:8px;background:#ffffff22;border-radius:99px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#ff2d55,#ff9500,#ffe600);width:50%}
+.center{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;z-index:10;background:radial-gradient(ellipse at center,#0a0a22cc 0%,#000000d9 100%);padding:20px}
+.center h1{font-size:42px;letter-spacing:-.03em;line-height:.95}
+.center h1 span{color:#ff5a00}
+.center p{opacity:.75;margin:14px 0 22px;max-width:340px;line-height:1.5}
+button{border:0;background:#ff5a00;color:#fff;font-weight:800;padding:15px 28px;border-radius:999px;font-size:17px;cursor:pointer;box-shadow:0 10px 30px #ff5a0055}
+button:active{transform:scale(.97)}
+.controls{position:fixed;bottom:16px;right:16px;display:flex;gap:10px;z-index:6}
+.controls button{width:62px;height:62px;padding:0;border-radius:50%;background:#ffffff1a;border:1px solid #ffffff33;backdrop-filter:blur(6px);font-size:22px}
+@media(min-width:700px){.controls{display:none}}
+.hidden{display:none!important}
 </style>
 </head>
 <body>
-<canvas id="water" aria-hidden="true"></canvas>
-
-<div class="shell">
-  <!-- Header -->
-  <div class="bar">
-    <div class="wrap">
-      <a class="brand" href="#home" data-go="home">
-        <div class="mark">
-          <img src="logo.png" alt="" onerror="this.parentElement.textContent='💧'">
-        </div>
-        <span>PlumbNet H2O</span>
-      </a>
-      <nav aria-label="Main">
-        <button data-go="home" aria-current="page">Home</button>
-        <button data-go="about">About</button>
-        <button data-go="services">Services</button>
-        <button data-go="book">Book</button>
-        <button data-go="apply">Apply</button>
-      </nav>
-      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-          <path d="M4 7h16M4 12h16M4 17h16"/>
-        </svg>
-      </button>
-    </div>
-  </div>
-
-  <!-- Mobile drawer -->
-  <div class="nav-drawer" id="navDrawer" hidden>
-    <div class="nav-panel">
-      <button class="nav-close" id="navClose" aria-label="Close menu">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
-      </button>
-      <button data-go="home" aria-current="page">Home</button>
-      <button data-go="about">About</button>
-      <button data-go="services">Services</button>
-      <button data-go="book">Book</button>
-      <button data-go="apply">Apply</button>
-    </div>
-  </div>
-
-  <!-- Hero -->
-  <header class="hero">
-    <div class="wrap">
-      <div class="live"><i></i>Taking bookings in Accra today</div>
-      <h1>Plumbing that is done right the first time.</h1>
-      <p class="lead">Over two decades of traditional and modern plumbing. We sell, install and maintain for houses, shops, estates and offices.</p>
-      <div class="cta">
-        <a class="btn btn-wa" href="https://wa.me/233244993997?text=Hello%20PlumbNet%20H2O,%20I%20found%20your%20website.">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-          Chat on WhatsApp
-        </a>
-        <button class="btn btn-ghost" data-go="book">Book a visit</button>
-      </div>
-      <div class="facts">
-        <span><b>20+ years</b> in the trade</span>
-        <span><b>PLUMBNET LIMITED</b></span>
-        <span><b>Dansoman</b>, Accra</span>
-        <span>Mon to Sat, 7am to 7pm</span>
-      </div>
-    </div>
-  </header>
-
-  <main>
-    <div class="wrap">
-
-      <!-- HOME -->
-      <section id="home" class="page active">
-        <div class="sec">
-          <h2>One company. One call. The whole job.</h2>
-          <p>Buying the right equipment, fitting it properly and keeping it running are three different skills. We do all three, so nobody has to chase three different people.</p>
-          <div class="three">
-            <div>
-              <b>Sales</b>
-              <span>Genuine pumps, tanks, heaters and fittings at fair prices.</span>
-            </div>
-            <div>
-              <b>Installation</b>
-              <span>Neat, correct work that holds up after we leave.</span>
-            </div>
-            <div>
-              <b>Maintenance</b>
-              <span>We service and repair what we install, for years.</span>
-            </div>
-          </div>
-        </div>
-        <div class="split">
-          <div class="sec tint">
-            <h3>Meet the founder</h3>
-            <p>David Adjei leads PlumbNet H2O Engineering, working with PLUMBNET LIMITED. Follow the work and talk to the team online.</p>
-            <div class="links" style="margin-top:16px">
-              <a href="https://www.linkedin.com/in/david-adjei-28b6b1285" target="_blank" rel="noopener">LinkedIn</a>
-              <a href="https://www.facebook.com/KingDaveEkomepe" target="_blank" rel="noopener">David on Facebook</a>
-              <a href="https://www.facebook.com/plumbneteng" target="_blank" rel="noopener">PlumbNet H2O on Facebook</a>
-            </div>
-          </div>
-          <div class="sec">
-            <h3>What customers say</h3>
-            <div class="quote">
-              <q>They fixed our hidden leak in 1 hour. Very neat work.</q>
-              <small>Ama, Dansoman</small>
-            </div>
-            <div class="quote">
-              <q>They installed 3 water heaters for our hostel. Professional.</q>
-              <small>Mr. Mensah, Lapaz</small>
-            </div>
-            <div class="quote">
-              <q>Affordable and honest. I recommend them.</q>
-              <small>Kofi, Kaneshie</small>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ABOUT -->
-      <section id="about" class="page">
-        <div class="sec">
-          <h2>A Ghanaian building services company</h2>
-          <p>PlumbNet H2O Engineering is based in Dansoman, Accra, with over two decades in both traditional and modern plumbing. It started with plumbing and grew into plumbing, electrical, solar, borehole and water systems, drainage and general construction.</p>
-          <p><b>Our promise:</b> we supply genuine materials, install them correctly and maintain them for years.</p>
-        </div>
-        <div class="split">
-          <div class="sec tint">
-            <h3>Traditional work</h3>
-            <p>Galvanized pipes, cast iron, old house piping and manual repairs.</p>
-            <h3 style="margin-top:20px">Modern systems</h3>
-            <p>PPR and HDPE piping, borehole drilling, solar water heating, water treatment plants and electric pumps.</p>
-          </div>
-          <div class="sec">
-            <h3>Why customers trust us</h3>
-            <p>We do it right the first time, price honestly, use genuine materials, handle everything under one roof and come back for maintenance and after-service.</p>
-            <h3 style="margin-top:20px">Who we serve</h3>
-            <p>Houses, shops, estates, hostels, schools, churches and offices across Accra. Mon to Sat 7am to 7pm. Sunday for emergencies only.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- SERVICES -->
-      <section id="services" class="page">
-        <div class="split">
-          <div class="sec">
-            <h2>Traditional plumbing</h2>
-            <ul class="svc">
-              <li>
-                <div class="ic">🚰</div>
-                <div><b>Leak repair</b><span>Hidden leaks and pipe bursts</span></div>
-              </li>
-              <li>
-                <div class="ic">🚽</div>
-                <div><b>WC and bathroom</b><span>Toilet, shower and basin</span></div>
-              </li>
-              <li>
-                <div class="ic">🏠</div>
-                <div><b>Full house piping</b><span>Old and new buildings</span></div>
-              </li>
-              <li>
-                <div class="ic">🛠️</div>
-                <div><b>Blocked pipes</b><span>Drain and sewer unblocking</span></div>
-              </li>
-            </ul>
-          </div>
-          <div class="sec">
-            <h2>Modern services</h2>
-            <ul class="svc">
-              <li>
-                <div class="ic">⛏️</div>
-                <div><b>Borehole drilling</b><span>Drilling, pump and polytank</span></div>
-              </li>
-              <li>
-                <div class="ic">💦</div>
-                <div><b>Water treatment</b><span>Filtration and clean water</span></div>
-              </li>
-              <li>
-                <div class="ic">🔥</div>
-                <div><b>Water heaters</b><span>Sales, installation and maintenance</span></div>
-              </li>
-              <li>
-                <div class="ic">☀️</div>
-                <div><b>Solar</b><span>Solar power and heating</span></div>
-              </li>
-              <li>
-                <div class="ic">⚡</div>
-                <div><b>Electrical</b><span>Wiring and installations</span></div>
-              </li>
-              <li>
-                <div class="ic">🕳️</div>
-                <div><b>Drainage</b><span>Drains and sewers</span></div>
-              </li>
-              <li>
-                <div class="ic">🏗️</div>
-                <div><b>Construction</b><span>General construction</span></div>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <!-- BOOK -->
-      <section id="book" class="page">
-        <div class="split">
-          <div class="sec form">
-            <h2>Price estimator</h2>
-            <p class="note" style="margin-top:0">A guide only. The final price is confirmed after inspection. Materials are not included.</p>
-            <label for="job">What do you need?</label>
-            <select id="job">
-              <option value="150">Fix leaking pipe, from GH¢150</option>
-              <option value="350">Install WC / toilet, from GH¢350</option>
-              <option value="300">Install water heater, from GH¢300</option>
-              <option value="500">Full bathroom piping, from GH¢500</option>
-              <option value="800">Borehole and pump setup, from GH¢800</option>
-            </select>
-            <label for="area">Your area (transport)</label>
-            <select id="area">
-              <option value="0">Dansoman / Kaneshie / Lapaz: GH¢0</option>
-              <option value="50">East Legon / Spintex / Madina: GH¢50</option>
-              <option value="80">Kasoa / Weija / Achimota: GH¢80</option>
-              <option value="120">Tema / Adenta / Pokuase: GH¢120</option>
-            </select>
-            <button type="button" class="btn btn-ink" id="calc">Show estimate</button>
-            <div id="result" role="status"></div>
-          </div>
-
-          <div class="sec form">
-            <h2>Book PlumbNet H2O</h2>
-            <p class="note" style="margin-top:0">Fill in the form and we will call you. Urgent? <a href="https://wa.me/233244993997" style="color:var(--tide);font-weight:600">WhatsApp 024 499 3997</a>.</p>
-            <form name="book" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="bookForm">
-              <input type="hidden" name="form-name" value="book">
-              <p class="hp"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
-              <label for="bName">Your name</label>
-              <input type="text" name="name" id="bName" required autocomplete="name" placeholder="e.g. Ama Serwaa">
-              <label for="bPhone">Phone number</label>
-              <input type="tel" name="phone" id="bPhone" required autocomplete="tel" placeholder="e.g. 024 123 4567">
-              <label for="bService">Work needed</label>
-              <select name="service" id="bService">
-                <option>Sales: buy pump / tank / heater</option>
-                <option>Installation: new installation</option>
-                <option>Maintenance / repair</option>
-                <option>Fix leaking pipe</option>
-                <option>Install WC / toilet</option>
-                <option>Borehole drilling</option>
-                <option>Water treatment</option>
-                <option>Electrical work</option>
-                <option>Solar installation</option>
-                <option>Drainage / construction</option>
-                <option>Other</option>
-              </select>
-              <div class="row">
-                <div>
-                  <label for="bDate">Preferred date</label>
-                  <input type="date" name="date" id="bDate" required>
-                </div>
-                <div>
-                  <label for="bTime">Preferred time</label>
-                  <select name="time" id="bTime">
-                    <option>Morning (7am to 11am)</option>
-                    <option>Afternoon (12pm to 4pm)</option>
-                    <option>Evening (4pm to 7pm)</option>
-                    <option>Emergency: come now</option>
-                  </select>
-                </div>
-              </div>
-              <label for="bLocation">Location / address</label>
-              <input type="text" name="location" id="bLocation" required placeholder="e.g. Dansoman, near Keep Fit">
-              <label for="bDesc">Describe the problem</label>
-              <textarea name="details" id="bDesc" rows="3" placeholder="e.g. Water is leaking under my sink"></textarea>
-              <button type="submit" class="btn btn-wa" id="bookBtn">Send booking</button>
-              <div class="msg ok" id="bookOk" role="status">Booking sent. PlumbNet H2O will call you soon.</div>
-              <div class="msg err" id="bookErr" role="alert">Could not send. Please WhatsApp us on 024 499 3997.</div>
-            </form>
-          </div>
-        </div>
-      </section>
-
-      <!-- APPLY -->
-      <section id="apply" class="page">
-        <div class="sec form" style="max-width:640px;margin:0 auto">
-          <h2>Work with PlumbNet H2O</h2>
-          <p>We are accepting applications for these roles only:</p>
-          <div class="roles">
-            <span>Plumber</span>
-            <span>Plumber apprentice / helper</span>
-            <span>Electrician</span>
-            <span>Solar technician</span>
-            <span>Borehole / water treatment technician</span>
-            <span>Office / customer support</span>
-          </div>
-          <form name="apply" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="applyForm">
-            <input type="hidden" name="form-name" value="apply">
-            <p class="hp"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
-            <label for="aName">Full name</label>
-            <input type="text" name="name" id="aName" required autocomplete="name" placeholder="e.g. Kwame Mensah">
-            <label for="aPhone">Phone / WhatsApp</label>
-            <input type="tel" name="phone" id="aPhone" required autocomplete="tel" placeholder="e.g. 024 123 4567">
-            <label for="aLocation">Your location</label>
-            <input type="text" name="location" id="aLocation" required placeholder="e.g. Dansoman, Accra">
-            <div class="row">
-              <div>
-                <label for="aRole">Role</label>
-                <select name="role" id="aRole">
-                  <option>Plumber</option>
-                  <option>Plumber apprentice / helper</option>
-                  <option>Electrician</option>
-                  <option>Solar technician</option>
-                  <option>Borehole / water treatment technician</option>
-                  <option>Office / customer support</option>
-                </select>
-              </div>
-              <div>
-                <label for="aExp">Experience</label>
-                <select name="experience" id="aExp">
-                  <option>Less than 1 year</option>
-                  <option>1 to 3 years</option>
-                  <option>3 to 5 years</option>
-                  <option>5+ years</option>
-                  <option>10+ years</option>
-                </select>
-              </div>
-            </div>
-            <label for="aMsg">About you and your skills</label>
-            <textarea name="message" id="aMsg" rows="4" required placeholder="e.g. I have worked on house piping for 3 years"></textarea>
-            <button type="submit" class="btn btn-ink" id="applyBtn">Send application</button>
-            <div class="msg ok" id="applyOk" role="status">Application sent. Thank you.</div>
-            <div class="msg err" id="applyErr" role="alert">Could not send. Please email plumbnet10@gmail.com.</div>
-          </form>
-          <p class="note">Prefer email? Send your CV to plumbnet10@gmail.com.</p>
-        </div>
-      </section>
-
-      <!-- Contact bar -->
-      <div class="contact">
-        <a class="btn btn-wa" href="https://wa.me/233244993997?text=Hello%20PlumbNet%20H2O,%20I%20found%20your%20website.">WhatsApp</a>
-        <a class="btn btn-ink" href="tel:+233244833576">Call 024 483 3576</a>
-        <a class="btn btn-ink" href="tel:+233244993997">Call 024 499 3997</a>
-        <a class="btn btn-line" href="mailto:plumbnet10@gmail.com">Email us</a>
-      </div>
-
-    </div>
-  </main>
-
-  <footer>
-    <b>PlumbNet H2O Engineering</b> · Accra, Ghana<br>
-    Sales, installation and maintenance · Over 20 years of experience<br>
-    Mon to Sat 7am to 7pm · Sunday emergencies only · CEO: David Adjei
-  </footer>
+<canvas id="game"></canvas>
+<div class="hud"><div><small>SCORE</small><b id="score">0</b></div><div style="text-align:right"><small>BEST</small><b id="best">0</b></div></div>
+<div class="speed"><b><span id="kmh">0</span></b> <span>km/h</span><div class="bar"><i id="speedBar"></i></div><small id="status" style="opacity:.8">TAP START • HOLD ↑ TO DRIVE</small></div>
+<div class="controls"><button id="leftBtn">◀</button><button id="rightBtn">▶</button></div>
+<div class="center" id="menu">
+  <h1>NEON RAIN<br><span>RACER</span></h1>
+  <p>Rainy Tokyo street. Orange car. Neon everywhere.<br>Dodge traffic. Chase 200 km/h.</p>
+  <button id="startBtn">▶ START ENGINE</button>
+  <p style="font-size:13px;opacity:.6;margin-top:16px">← → steer &nbsp;•&nbsp; ↑ speed &nbsp;•&nbsp; ↓ brake<br>Phone: use ◀ ▶ buttons</p>
 </div>
-
+<div class="center hidden" id="over">
+  <h1 style="font-size:34px">CRASHED 💥</h1>
+  <p id="overText">You went far.</p>
+  <button id="retryBtn">↻ DRIVE AGAIN</button>
+</div>
 <script>
-(function () {
-  /* ── Netlify badge removal ── */
-  function noBadge() {
-    document.querySelectorAll('a[href*="netlify.com"],.netlify-badge,[class*="netlify-badge"],[id*="netlify-badge"],iframe[src*="netlify"]').forEach(function (el) { el.remove(); });
+const canvas=document.getElementById('game'),ctx=canvas.getContext('2d');
+let W,H,DPR;function resize(){DPR=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;canvas.width=W*DPR;canvas.height=H*DPR;canvas.style.width=W+'px';canvas.style.height=H+'px';ctx.setTransform(DPR,0,0,DPR,0,0)}addEventListener('resize',resize);resize();
+const signs=['PIZZA','HOTEL','NEON','LOTUS','DINER','BAR','ARCADE','SUSHI','CLUB','24H','TOKYO','NIGHT','DRIVE','RAMEN'];
+const colors=['#ff2d95','#00e5ff','#ffe600','#ff5a00','#a259ff','#00ff88','#ff2d55'];
+let running=false,gameOver=false,score=0,best=+(localStorage.getItem('neonBest')||0);
+let speed=0,playerX=0,playerVX=0,distance=0,shake=0,nearMiss=0;
+let traffic=[],buildings=[],rain=[],neons=[];
+document.getElementById('best').textContent=best;
+function reset(){
+  score=0;speed=0;playerX=0;playerVX=0;distance=0;traffic=[];buildings=[];rain=[];neons=[];
+  for(let i=0;i<160;i++) rain.push({x:Math.random()*W,y:Math.random()*H,l:12+Math.random()*22,s:14+Math.random()*12});
+  for(let side of [-1,1]) for(let i=0;i<14;i++){
+    buildings.push({side, z:i/14, w:70+Math.random()*70, h:180+Math.random()*220, hue:colors[Math.floor(Math.random()*colors.length)], sign: signs[Math.floor(Math.random()*signs.length)]});
   }
-  noBadge();
-  new MutationObserver(noBadge).observe(document.body, { childList: true, subtree: true });
-  function hidePoweredBy() {
-    document.querySelectorAll('a,div,span').forEach(function (el) {
-      if (el.textContent && el.textContent.trim().toLowerCase() === 'powered by netlify') el.remove();
-    });
+  for(let i=0;i<6;i++) neons.push({x:Math.random()*W,y:60+Math.random()*(H*.4),c:colors[Math.floor(Math.random()*colors.length)],t:signs[Math.floor(Math.random()*signs.length)]});
+}
+function spawnTraffic(){
+  if(Math.random()<0.02+speed/6000){
+    const lanes=[-0.62,-0.21,0.21,0.62];
+    const lane=lanes[Math.floor(Math.random()*lanes.length)];
+    // don't spawn on top of another car in same lane
+    if(!traffic.some(t=>Math.abs(t.lane-lane)<0.05 && t.z>0.85)) traffic.push({lane,z:1, speed:0.35+Math.random()*0.35, col:['#ffd60a','#fff','#00e5ff','#ff2d55'][Math.floor(Math.random()*4)]});
   }
-  hidePoweredBy();
-  setTimeout(hidePoweredBy, 500);
-  setTimeout(hidePoweredBy, 2000);
-
-  /* ── Navigation ── */
-  var pages = ['home', 'about', 'services', 'book', 'apply'];
-  var drawer = document.getElementById('navDrawer');
-  var menuBtn = document.getElementById('menuBtn');
-
-  function show(id, push) {
-    if (pages.indexOf(id) < 0) id = 'home';
-    pages.forEach(function (p) {
-      document.getElementById(p).classList.toggle('active', p === id);
-    });
-    document.querySelectorAll('nav button, .nav-panel button[data-go]').forEach(function (b) {
-      if (b.dataset.go === id) b.setAttribute('aria-current', 'page');
-      else b.removeAttribute('aria-current');
-    });
-    if (push) history.replaceState(null, '', '#' + id);
-    var top = document.querySelector('main').getBoundingClientRect().top + window.scrollY - 72;
-    window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
-    closeDrawer();
-  }
-
-  function openDrawer() {
-    drawer.hidden = false;
-    requestAnimationFrame(function () { drawer.classList.add('open'); });
-    menuBtn.setAttribute('aria-expanded', 'true');
-    document.body.style.overflow = 'hidden';
-  }
-  function closeDrawer() {
-    drawer.classList.remove('open');
-    menuBtn.setAttribute('aria-expanded', 'false');
-    document.body.style.overflow = '';
-    setTimeout(function () { drawer.hidden = true; }, 300);
-  }
-
-  menuBtn.addEventListener('click', openDrawer);
-  document.getElementById('navClose').addEventListener('click', closeDrawer);
-  drawer.addEventListener('click', function (e) {
-    if (e.target === drawer) closeDrawer();
-  });
-
-  document.addEventListener('click', function (e) {
-    var t = e.target.closest('[data-go]');
-    if (t) { e.preventDefault(); show(t.dataset.go, true); }
-  });
-  window.addEventListener('hashchange', function () { show(location.hash.slice(1)); });
-  if (location.hash) show(location.hash.slice(1));
-
-  /* ── Estimator ── */
-  document.getElementById('calc').addEventListener('click', function () {
-    var j = document.getElementById('job');
-    var a = document.getElementById('area');
-    var total = +j.value + +a.value;
-    var r = document.getElementById('result');
-    r.style.display = 'block';
-    r.innerHTML =
-      '<span>' + j.options[j.selectedIndex].text.split(', from')[0] + ' + transport</span>' +
-      '<strong>GH¢' + total + ' to GH¢' + (total + 150) + '</strong>' +
-      '<span style="color:#5B6F7D">Materials not included. Final price after inspection.</span>';
-  });
-  var d = document.getElementById('bDate');
-  d.min = new Date().toISOString().split('T')[0];
-
-  /* ── Forms ── */
-  function wire(formId, btnId, okId, errId, label) {
-    var f = document.getElementById(formId);
-    var b = document.getElementById(btnId);
-    var ok = document.getElementById(okId);
-    var er = document.getElementById(errId);
-    f.addEventListener('submit', function (e) {
-      e.preventDefault();
-      ok.style.display = er.style.display = 'none';
-      b.disabled = true;
-      b.textContent = 'Sending...';
-      fetch('/', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams(new FormData(f)).toString()
-      })
-        .then(function (r) { if (!r.ok) throw 0; ok.style.display = 'block'; f.reset(); })
-        .catch(function () { er.style.display = 'block'; })
-        .then(function () { b.disabled = false; b.textContent = label; });
-    });
-  }
-  wire('bookForm', 'bookBtn', 'bookOk', 'bookErr', 'Send booking');
-  wire('applyForm', 'applyBtn', 'applyOk', 'applyErr', 'Send application');
-
-  /* ── Water background ── */
-  var cv = document.getElementById('water');
-  var cx = cv.getContext('2d');
-  var W, H, dpr, waves = [], bubbles = [], rings = [], drops = [], last = 0;
-  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  function size() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
-    W = innerWidth; H = innerHeight;
-    cv.width = W * dpr; cv.height = H * dpr;
-    cx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    waves = [0, 1, 2, 3].map(function (i) {
-      return {
-        y: H * (0.62 + i * 0.1),
-        a: 14 + i * 6,
-        f: 0.006 - i * 0.0007,
-        s: 0.0007 + i * 0.0003,
-        p: i * 1.7,
-        c: ['rgba(25,181,201,.14)', 'rgba(11,92,122,.12)', 'rgba(25,181,201,.09)', 'rgba(4,32,47,.08)'][i]
-      };
-    });
-    bubbles = [];
-    var n = W < 600 ? 12 : 22;
-    for (var i = 0; i < n; i++) {
-      bubbles.push({
-        x: Math.random() * W,
-        y: Math.random() * H,
-        r: 2 + Math.random() * 4.5,
-        v: 0.12 + Math.random() * 0.4,
-        w: Math.random() * 6
-      });
+}
+function draw(){
+  // sky + colour grading
+  const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#05081f');g.addColorStop(.45,'#1a0b2e');g.addColorStop(.62,'#2a0f3a');g.addColorStop(1,'#05060f');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  const horizon=H*0.34;
+  // fog
+  ctx.fillStyle='rgba(180,160,255,0.10)';ctx.fillRect(0,horizon-30,W,90);
+  // buildings - detailed geometry, windows
+  const roadW=W*0.78;
+  for(let b of buildings){
+    b.z-=speed/9000; if(b.z<0.02){b.z=1;b.sign=signs[Math.floor(Math.random()*signs.length)];b.hue=colors[Math.floor(Math.random()*colors.length)]}
+    const y=horizon+ (H-horizon)*(1-b.z)*(1-b.z)*0.2;
+    const scale=0.15+b.z*0.95;
+    const bw=b.w*scale, bh=b.h*scale;
+    const cx=W/2 + b.side*(roadW/2 + bw/2 + (1-b.z)*80);
+    const x=cx-bw/2;
+    ctx.fillStyle='#0a0d22';ctx.fillRect(x,y-bh,bw,bh);
+    // windows
+    ctx.fillStyle=b.hue;
+    for(let wy=y-bh+8;wy<y-10;wy+=14*scale+6){for(let wx=x+5;wx<x+bw-8;wx+=12*scale+6){if(Math.random()<0.4){ctx.globalAlpha=0.35+Math.random()*0.5;ctx.fillRect(wx,wy,6*scale+3,7*scale+3)}}}
+    ctx.globalAlpha=1;
+    // neon sign
+    if(b.z>0.35){
+      ctx.save();ctx.shadowColor=b.hue;ctx.shadowBlur=18;ctx.fillStyle=b.hue;ctx.font=`800 ${10+scale*14}px system-ui`;ctx.textAlign='center';ctx.fillText(b.sign,cx,y-bh-8);ctx.restore();
+      // reflection on wet road
+      ctx.save();ctx.globalAlpha=0.18;ctx.fillStyle=b.hue;ctx.fillRect(cx-bw*0.2,y+8,bw*0.4,60*scale);ctx.restore();
     }
   }
-
-  function ripple(x, y) {
-    rings.push({ x: x, y: y, t: 0, m: Math.max(W, H) * 0.3 });
-    rings.push({ x: x, y: y, t: -10, m: Math.max(W, H) * 0.2 });
-    for (var i = 0; i < 8; i++) {
-      var an = Math.random() * Math.PI * 2;
-      var sp = 1.8 + Math.random() * 3;
-      drops.push({
-        x: x, y: y,
-        vx: Math.cos(an) * sp,
-        vy: Math.sin(an) * sp - 2.5,
-        l: 1, r: 1.2 + Math.random() * 2.2
-      });
-    }
+  // road - perspective + wet reflection
+  ctx.fillStyle='#11131f';
+  ctx.beginPath();ctx.moveTo(W/2-roadW*0.12,horizon);ctx.lineTo(W/2+roadW*0.12,horizon);ctx.lineTo(W/2+roadW/2,H);ctx.lineTo(W/2-roadW/2,H);ctx.closePath();ctx.fill();
+  // wet sheen
+  const wg=ctx.createLinearGradient(0,horizon,0,H);wg.addColorStop(0,'rgba(0,229,255,0)');wg.addColorStop(1,'rgba(0,229,255,0.16)');ctx.fillStyle=wg;ctx.beginPath();ctx.moveTo(W/2-roadW*0.12,horizon);ctx.lineTo(W/2+roadW*0.12,horizon);ctx.lineTo(W/2+roadW/2,H);ctx.lineTo(W/2-roadW/2,H);ctx.closePath();ctx.fill();
+  // lane lines moving
+  ctx.strokeStyle='rgba(255,255,255,0.75)';ctx.lineWidth=3;ctx.setLineDash([28,22]);ctx.lineDashOffset=-distance*1.8;
+  for(let l of [-0.33,0,0.33]){ctx.beginPath();ctx.moveTo(W/2+l*roadW*0.18,horizon);ctx.lineTo(W/2+l*roadW,H);ctx.stroke()}
+  ctx.setLineDash([]);
+  // traffic
+  for(let t of traffic){
+    t.z-= (speed/180 - t.speed*0.35)/900; // relative speed
+    const scale=0.12+t.z*0.95;
+    const y=horizon+(H-horizon)*(1-(1-t.z)*(1-t.z));
+    const x=W/2 + t.lane*roadW*0.78*scale + (t.lane*W*0.05);
+    const w=74*scale+18, h=44*scale+12;
+    if(t.z<0.06){traffic.splice(traffic.indexOf(t),1);score+=12;continue}
+    // collision
+    const px=W/2+playerX*W*0.22, py=H-92;
+    if(Math.abs(x-px)<w*0.7 && Math.abs(y-py)<h*0.7 && t.z>0.72 && t.z<0.92){crash();return}
+    if(Math.abs(x-px)<w*1.1 && t.z>0.72 && t.z<0.92 && !t.counted){t.counted=true;score+=25;nearMiss++;document.getElementById('status').textContent='NEAR MISS +25 🔥'}
+    ctx.fillStyle='rgba(0,0,0,0.45)';ctx.beginPath();ctx.ellipse(x,y+h*0.55,w*0.6,10*scale,0,0,7);ctx.fill();
+    ctx.fillStyle=t.col;roundRect(x-w/2,y,w,h,10);ctx.fill();
+    ctx.fillStyle='#0a0a14';roundRect(x-w/2+8,y+6,w-16,h*0.4,6);ctx.fill();
+    ctx.fillStyle='#ff2d55';ctx.fillRect(x-w/2+6,y+h-6,12,4);ctx.fillRect(x+w/2-18,y+h-6,12,4);
   }
-
-  function frame(now) {
-    var dt = Math.min(now - last, 50) / 16.7;
-    last = now;
-    cx.clearRect(0, 0, W, H);
-    waves.forEach(function (w) {
-      cx.beginPath();
-      cx.moveTo(0, H);
-      for (var x = 0; x <= W; x += 14) {
-        cx.lineTo(x, w.y + Math.sin(x * w.f + now * w.s + w.p) * w.a + Math.sin(x * w.f * 2.3 - now * w.s * 0.7) * w.a * 0.35);
-      }
-      cx.lineTo(W, H);
-      cx.closePath();
-      cx.fillStyle = w.c;
-      cx.fill();
-    });
-    cx.fillStyle = 'rgba(25,181,201,.18)';
-    bubbles.forEach(function (b) {
-      b.y -= b.v * dt;
-      b.x += Math.sin(now * 0.001 + b.w) * 0.22;
-      if (b.y < -10) { b.y = H + 10; b.x = Math.random() * W; }
-      cx.beginPath();
-      cx.arc(b.x, b.y, b.r, 0, 6.283);
-      cx.fill();
-    });
-    rings = rings.filter(function (r) {
-      r.t += dt * 1.5;
-      if (r.t < 0) return true;
-      var p = r.t / 55;
-      if (p >= 1) return false;
-      var rad = r.m * (1 - Math.pow(1 - p, 3));
-      var al = (1 - p) * 0.7;
-      cx.lineWidth = 2.5 * (1 - p) + 0.6;
-      cx.strokeStyle = 'rgba(25,181,201,' + al + ')';
-      cx.beginPath(); cx.arc(r.x, r.y, rad, 0, 6.283); cx.stroke();
-      cx.strokeStyle = 'rgba(11,92,122,' + al * 0.45 + ')';
-      cx.beginPath(); cx.arc(r.x, r.y, rad * 0.82, 0, 6.283); cx.stroke();
-      return true;
-    });
-    drops = drops.filter(function (p) {
-      p.x += p.vx * dt;
-      p.y += p.vy * dt;
-      p.vy += 0.2 * dt;
-      p.l -= 0.02 * dt;
-      if (p.l <= 0) return false;
-      cx.fillStyle = 'rgba(25,181,201,' + p.l * 0.75 + ')';
-      cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 6.283); cx.fill();
-      return true;
-    });
-    if (!still && !document.hidden) requestAnimationFrame(frame);
-  }
-
-  size();
-  addEventListener('resize', size);
-  document.addEventListener('visibilitychange', function () {
-    if (!document.hidden && !still) requestAnimationFrame(frame);
-  });
-  document.addEventListener('pointerdown', function (e) {
-    ripple(e.clientX, e.clientY);
-    if (still) requestAnimationFrame(frame);
-  }, { passive: true });
-  requestAnimationFrame(frame);
-})();
+  // player car - detailed
+  const px=W/2+playerX*W*0.22, py=H-92;
+  ctx.save();ctx.translate(px+ (Math.random()-0.5)*shake,py);ctx.shadowColor='#ff5a00';ctx.shadowBlur=24;
+  ctx.fillStyle='#ff5a00';roundRect(-46,-18,92,58,12);ctx.fill();ctx.shadowBlur=0;
+  ctx.fillStyle='#111';roundRect(-34,-10,68,22,6);ctx.fill();
+  ctx.fillStyle='#00e5ff';ctx.fillRect(-30,2,60,5);
+  ctx.fillStyle='#ff2d55';ctx.fillRect(-42,28,18,5);ctx.fillRect(24,28,18,5);
+  ctx.fillStyle='#fff';ctx.font='700 10px monospace';ctx.textAlign='center';ctx.fillText('LVL-06',0,22);
+  // spoiler
+  ctx.fillStyle='#111';ctx.fillRect(-50,-22,100,7);
+  ctx.restore();
+  // headlight glow / bloom
+  ctx.save();ctx.globalAlpha=0.18;ctx.fillStyle='#ffe600';ctx.beginPath();ctx.ellipse(px,py+10,90,28,0,0,7);ctx.fill();ctx.restore();
+  // rain
+  ctx.strokeStyle='rgba(180,210,255,0.55)';ctx.lineWidth=1;
+  for(let r of rain){r.y+=r.s+speed/12;r.x-=2;if(r.y>H){r.y=-20;r.x=Math.random()*W}ctx.beginPath();ctx.moveTo(r.x,r.y);ctx.lineTo(r.x-3,r.y+r.l);ctx.stroke()}
+  // vignette + grading
+  const vg=ctx.createRadialGradient(W/2,H/2,H*0.3,W/2,H/2,H*0.95);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,0.55)');ctx.fillStyle=vg;ctx.fillRect(0,0,W,H);
+  ctx.fillStyle='rgba(255,80,0,0.05)';ctx.fillRect(0,0,W,H);
+}
+function roundRect(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+function crash(){running=false;gameOver=true;shake=18;best=Math.max(best,score);localStorage.setItem('neonBest',best);document.getElementById('best').textContent=best;document.getElementById('overText').textContent=`Score ${score} • Best ${best} • You hit ${Math.round(speed)} km/h`;document.getElementById('over').classList.remove('hidden');setTimeout(()=>draw(),10)}
+function loop(){
+  if(!running) return;
+  if(keys.ArrowUp||keys.KeyW||touchGas) speed=Math.min(215,speed+1.1);
+  else if(keys.ArrowDown||keys.KeyS) speed=Math.max(0,speed-2.2);
+  else speed=Math.max(0,speed-0.35);
+  if(keys.ArrowLeft||touchLeft) playerVX=Math.max(-2.2,playerVX-0.18);
+  if(keys.ArrowRight||touchRight) playerVX=Math.min(2.2,playerVX+0.18);
+  playerVX*=0.92;playerX+=playerVX*0.028;playerX=Math.max(-1.35,Math.min(1.35,playerX));
+  if(Math.abs(playerX)>1.3){speed=Math.max(60,speed-3);shake=4}
+  distance+=speed/100;score+=Math.floor(speed/90);spawnTraffic();
+  document.getElementById('kmh').textContent=Math.round(speed);
+  document.getElementById('speedBar').style.width=(speed/215*100)+'%';
+  document.getElementById('score').textContent=score;
+  if(speed>180) document.getElementById('status').textContent='200 CLUB 🔥 NEON MODE';
+  else if(speed>100) document.getElementById('status').textContent='HOLD ↑ FOR SPEED';
+  shake*=0.9;
+  draw();requestAnimationFrame(loop);
+}
+let keys={},touchLeft=false,touchRight=false,touchGas=false;
+addEventListener('keydown',e=>{keys[e.code]=true;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code))e.preventDefault()});
+addEventListener('keyup',e=>keys[e.code]=false);
+function bindBtn(id,fn){const el=document.getElementById(id);el.addEventListener('touchstart',e=>{e.preventDefault();fn(true)},{passive:false});el.addEventListener('touchend',()=>fn(false));el.addEventListener('mousedown',()=>fn(true));el.addEventListener('mouseup',()=>fn(false))}
+bindBtn('leftBtn',v=>touchLeft=v);bindBtn('rightBtn',v=>touchRight=v);
+addEventListener('touchstart',e=>{if(e.target.closest('button'))return;touchGas=true});
+addEventListener('touchend',()=>touchGas=false);
+function start(){reset();document.getElementById('menu').classList.add('hidden');document.getElementById('over').classList.add('hidden');running=true;gameOver=false;loop()}
+document.getElementById('startBtn').onclick=start;document.getElementById('retryBtn').onclick=start;
+reset();draw();
 </script>
 </body>
 </html>
