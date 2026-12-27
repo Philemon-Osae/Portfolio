@@ -1,4 +1,4 @@
-const CACHE = "phil-quiz-v11-0";
+const CACHE = "phil-quiz-v11-1";
 const CORE = ["./", "./quiz.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./profile.jpg"];
 self.addEventListener("install", (e) => {
   self.skipWaiting();
