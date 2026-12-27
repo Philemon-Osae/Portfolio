@@ -33,6 +33,28 @@
 
   <link rel="stylesheet" href="styles.css">
 
+  <style>
+    /* Unvibe: one creative highlight, used once in the whole site */
+    .highlight-mark {
+      position: relative;
+      display: inline-block;
+      padding: 0 0.08em;
+      white-space: nowrap;
+    }
+    .highlight-mark::after {
+      content: "";
+      position: absolute;
+      left: -4%;
+      right: -4%;
+      top: -8%;
+      bottom: -12%;
+      border: 2px solid #FFD23F;
+      border-radius: 48% 52% 50% 50% / 58% 55% 45% 42%;
+      transform: rotate(-1.5deg);
+      pointer-events: none;
+    }
+  </style>
+
   <!-- Person structured data -->
   <script type="application/ld+json">
   {
@@ -159,7 +181,6 @@
 
   </header>
 
-
   <!-- MOBILE NAVIGATION DRAWER -->
   <div
     class="nav-drawer"
@@ -200,12 +221,10 @@
 
   </div>
 
-
   <!-- MAIN CONTENT -->
   <main>
 
     <div class="wrap">
-
 
       <!-- HOME -->
       <section id="home" class="page active">
@@ -217,7 +236,7 @@
             <div>
 
               <h1>
-                Building web and mobile applications that people actually use.
+                Building web and mobile applications that people <span class="highlight-mark">actually</span> use.
               </h1>
 
               <p class="hero-copy">
@@ -270,7 +289,6 @@
 
             </div>
 
-
             <!-- PORTRAIT -->
             <div class="portrait-wrap">
 
@@ -305,18 +323,17 @@
 
           </div>
 
-
           <!-- HOME HIGHLIGHTS -->
           <div class="home-highlights">
 
             <div class="card">
               <b>Software Development Intern</b>
-              <span>Techten Planets · 2026 – Present</span>
+              <span>Techten Planets, 2026 – Present</span>
             </div>
 
             <div class="card">
               <b>BSc Web Application Development</b>
-              <span>GCTU · Level 100</span>
+              <span>GCTU, Level 100</span>
             </div>
 
             <div class="card">
@@ -329,8 +346,6 @@
         </div>
 
       </section>
-
-
 
       <!-- ABOUT -->
       <section id="about" class="page">
@@ -348,7 +363,6 @@
           </p>
 
         </div>
-
 
         <div class="about-grid">
 
@@ -382,7 +396,6 @@
 
           </div>
 
-
           <div class="principles">
 
             <div class="principle">
@@ -415,8 +428,6 @@
 
       </section>
 
-
-
       <!-- EXPERIENCE -->
       <section id="experience" class="page">
 
@@ -432,9 +443,7 @@
 
         </div>
 
-
         <div class="journey">
-
 
           <article class="journey-card">
 
@@ -452,7 +461,6 @@
             </p>
 
           </article>
-
 
           <article class="journey-card">
 
@@ -473,7 +481,6 @@
 
           </article>
 
-
           <article class="journey-card">
 
             <div class="meta">Oct 2026 — Present</div>
@@ -481,7 +488,7 @@
             <h3>Ghana Communication Technology University</h3>
 
             <div class="role">
-              BSc Web Application Development · Level 100
+              BSc Web Application Development, Level 100
             </div>
 
             <p>
@@ -491,7 +498,6 @@
             </p>
 
           </article>
-
 
           <article class="journey-card">
 
@@ -508,7 +514,6 @@
             </p>
 
           </article>
-
 
           <article class="journey-card">
 
@@ -529,15 +534,14 @@
 
           </article>
 
-
           <article class="journey-card">
 
-            <div class="meta">2025 · Year 4 Cohort</div>
+            <div class="meta">2025, Year 4 Cohort</div>
 
             <h3>GSTEP Youth Steering Group</h3>
 
             <div class="role">
-              Eastern Region Communications Coordinator · Youth Ambassador
+              Eastern Region Communications Coordinator, Youth Ambassador
             </div>
 
             <p>
@@ -549,12 +553,9 @@
 
           </article>
 
-
         </div>
 
       </section>
-
-
 
       <!-- PROJECTS -->
       <section id="work" class="page">
@@ -572,7 +573,6 @@
           </p>
 
         </div>
-
 
         <!-- PROJECT FILTERS -->
         <div
@@ -628,10 +628,8 @@
 
         </div>
 
-
         <!-- PROJECT GRID -->
         <div class="projects" id="projectGrid">
-
 
           <!-- CLASSHUB -->
           <article
@@ -641,7 +639,7 @@
 
             <div class="project-top">
               <span class="project-kind">
-                Flagship · Web app
+                Flagship Web app
               </span>
 
               <span class="status live">Live</span>
@@ -689,8 +687,6 @@
 
           </article>
 
-
-
           <!-- PLUMBNET -->
           <article
             class="project featured"
@@ -700,7 +696,7 @@
             <div class="project-top">
 
               <span class="project-kind">
-                Business Website · Booking · Client Project
+                Business Website, Booking, Client Project
               </span>
 
               <span class="status live">Live</span>
@@ -756,8 +752,6 @@
 
           </article>
 
-
-
           <!-- HEALTHY HABITS -->
           <article
             class="project"
@@ -807,8 +801,6 @@
 
           </article>
 
-
-
           <!-- PHIL TECH -->
           <article
             class="project"
@@ -856,8 +848,6 @@
             </div>
 
           </article>
-
-
 
           <!-- PHIL JAZZY -->
           <article
@@ -907,8 +897,6 @@
 
           </article>
 
-
-
           <!-- KWAMEPAPAA -->
           <article
             class="project"
@@ -955,8 +943,6 @@
             </div>
 
           </article>
-
-
 
           <!-- WEDDING V1 -->
           <article
@@ -1005,8 +991,6 @@
 
           </article>
 
-
-
           <!-- WEDDING V2 -->
           <article
             class="project"
@@ -1045,8 +1029,6 @@
             </div>
 
           </article>
-
-
 
           <!-- ADOM -->
           <article
@@ -1096,12 +1078,9 @@
 
           </article>
 
-
         </div>
 
       </section>
-
-
 
       <!-- SKILLS -->
       <section id="skills" class="page">
@@ -1117,9 +1096,7 @@
 
         </div>
 
-
         <div class="skills-grid">
-
 
           <div class="skill-group">
 
@@ -1135,7 +1112,6 @@
 
           </div>
 
-
           <div class="skill-group">
 
             <h3>Mobile</h3>
@@ -1150,7 +1126,6 @@
 
           </div>
 
-
           <div class="skill-group">
 
             <h3>Backend</h3>
@@ -1163,7 +1138,6 @@
             </p>
 
           </div>
-
 
           <div class="skill-group">
 
@@ -1179,7 +1153,6 @@
 
           </div>
 
-
           <div class="skill-group">
 
             <h3>Engineering foundations</h3>
@@ -1192,7 +1165,6 @@
             </p>
 
           </div>
-
 
           <div class="skill-group">
 
@@ -1208,9 +1180,7 @@
 
           </div>
 
-
         </div>
-
 
         <div
           class="page-head"
@@ -1223,9 +1193,7 @@
 
         </div>
 
-
         <div class="service-grid">
-
 
           <article class="service">
 
@@ -1236,8 +1204,9 @@
               small businesses and organisations.
             </p>
 
-          </article>
+            <p class="muted">Example: PlumbNet, built for Mr David Adjei in Accra.</p>
 
+          </article>
 
           <article class="service">
 
@@ -1248,8 +1217,9 @@
               information clearly and help customers enquire.
             </p>
 
-          </article>
+            <p class="muted">Example: Kwamepapaa, with quote calculator and WhatsApp enquiry.</p>
 
+          </article>
 
           <article class="service">
 
@@ -1260,18 +1230,16 @@
               using JavaScript, React Native and Supabase.
             </p>
 
-          </article>
+            <p class="muted">Example: ClassHub, with auth and Row Level Security.</p>
 
+          </article>
 
         </div>
 
       </section>
 
-
-
       <!-- CONTACT -->
       <section id="contact" class="page">
-
 
         <div class="contact-panel">
 
@@ -1287,7 +1255,6 @@
             </p>
 
           </div>
-
 
           <a
             class="btn"
@@ -1311,9 +1278,7 @@
 
         </div>
 
-
         <div class="contact-links">
-
 
           <a href="mailto:philemonosae1@gmail.com">
 
@@ -1322,7 +1287,6 @@
             <span>philemonosae1@gmail.com</span>
 
           </a>
-
 
           <a
             href="https://github.com/Philemon-Osae"
@@ -1336,7 +1300,6 @@
 
           </a>
 
-
           <a
             href="https://www.linkedin.com/in/philemon-osae-hienno-kodua-650492304"
             target="_blank"
@@ -1349,17 +1312,13 @@
 
           </a>
 
-
         </div>
 
       </section>
 
-
     </div>
 
   </main>
-
-
 
   <!-- FOOTER -->
   <footer>
@@ -1374,7 +1333,7 @@
         Built in Accra, Ghana
       </span>
 
-      <span>
+      <span class="footer-links">
 
         <a
           href="https://github.com/Philemon-Osae"
@@ -1383,8 +1342,6 @@
         >
           GitHub
         </a>
-
-        ·
 
         <a
           href="https://www.linkedin.com/in/philemon-osae-hienno-kodua-650492304"
@@ -1399,7 +1356,6 @@
     </div>
 
   </footer>
-
 
   <!-- JAVASCRIPT -->
   <script src="script.js" defer></script>
